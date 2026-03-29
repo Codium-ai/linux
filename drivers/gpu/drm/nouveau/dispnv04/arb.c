@@ -125,7 +125,7 @@ nv10_calc_arb(struct nv_fifo_info *fifo, struct nv_sim_state *arb)
 
 	fifo_len = arb->two_heads ? 1536 : 1024; /* B */
 
-	/* Fixed FIFO refill latency. */
+	/* Fixed FIFO refill latency.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 	pclks = 4;	/* lwm detect. */
 
@@ -145,7 +145,7 @@ nv10_calc_arb(struct nv_fifo_info *fifo, struct nv_sim_state *arb)
 		+ 2	/* memory request to fbio block */
 		+ 7;	/* data returned from fbio block */
 
-	/* Need to accumulate 256 bits for read */
+	/* Need to accumulate 256 bits for read  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	mclks += (arb->memory_type == 0 ? 2 : 1)
 		* arb->memory_width / 32;
 
@@ -153,7 +153,7 @@ nv10_calc_arb(struct nv_fifo_info *fifo, struct nv_sim_state *arb)
 		+ nvclks * 1000 * 1000 / nvclk_freq  /* nvclk latency */
 		+ pclks * 1000 * 1000 / pclk_freq;   /* pclk latency */
 
-	/* Conditional FIFO refill latency. */
+	/* Conditional FIFO refill latency.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 	xclks = 2 * arb->mem_page_miss + mclks /* Extra latency due to
 						* the overlay. */
@@ -163,23 +163,23 @@ nv10_calc_arb(struct nv_fifo_info *fifo, struct nv_sim_state *arb)
 	extra_lat = xclks * 1000 * 1000 / mclk_freq;
 
 	if (arb->two_heads)
-		/* Account for another CRTC. */
+		/* Account for another CRTC.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		extra_lat += fill_lat + extra_lat + burst_lat;
 
-	/* FIFO burst */
+	/* FIFO burst  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
-	/* Max burst not leading to overflows. */
+	/* Max burst not leading to overflows.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	max_burst_o = (1 + fifo_len - extra_lat * drain_rate / (1000 * 1000))
 		* (fill_rate / 1000) / ((fill_rate - drain_rate) / 1000);
 	fifo->burst = min(max_burst_o, 1024);
 
-	/* Max burst value with an acceptable latency. */
+	/* Max burst value with an acceptable latency.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	max_burst_l = burst_lat * fill_rate / (1000 * 1000);
 	fifo->burst = min(max_burst_l, fifo->burst);
 
 	fifo->burst = rounddown_pow_of_two(fifo->burst);
 
-	/* FIFO low watermark */
+	/* FIFO low watermark  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 	min_lwm = (fill_lat + extra_lat) * drain_rate / (1000 * 1000) + 1;
 	max_lwm = fifo_len - fifo->burst

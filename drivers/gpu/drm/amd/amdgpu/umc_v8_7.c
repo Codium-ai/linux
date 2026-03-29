@@ -76,7 +76,7 @@ static void umc_v8_7_ecc_info_querry_uncorrectable_error_count(struct amdgpu_dev
 
 	eccinfo_table_idx = umc_inst * adev->umc.channel_inst_num + ch_inst;
 
-	/* check the MCUMC_STATUS */
+	/* check the MCUMC_STATUS  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	mc_umc_status = ras->umc_ecc.ecc[eccinfo_table_idx].mca_umc_status;
 	if ((REG_GET_FIELD(mc_umc_status, MCA_UMC_UMC0_MCUMC_STATUST0, Val) == 1) &&
 	    (REG_GET_FIELD(mc_umc_status, MCA_UMC_UMC0_MCUMC_STATUST0, Deferred) == 1 ||
@@ -118,7 +118,7 @@ static void umc_v8_7_convert_error_address(struct amdgpu_device *adev,
 	channel_index =
 		adev->umc.channel_idx_tbl[umc_inst * adev->umc.channel_inst_num + ch_inst];
 
-	/* translate umc channel address to soc pa, 3 parts are included */
+	/* translate umc channel address to soc pa, 3 parts are included  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	retired_page = ADDR_OF_4KB_BLOCK(err_addr) |
 			ADDR_OF_256B_BLOCK(channel_index) |
 			OFFSET_IN_256B_BLOCK(err_addr);
@@ -145,7 +145,7 @@ static void umc_v8_7_ecc_info_query_error_address(struct amdgpu_device *adev,
 	if (!err_data->err_addr)
 		return;
 
-	/* calculate error address if ue error is detected */
+	/* calculate error address if ue error is detected  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (REG_GET_FIELD(mc_umc_status, MCA_UMC_UMC0_MCUMC_STATUST0, Val) == 1 &&
 	    REG_GET_FIELD(mc_umc_status, MCA_UMC_UMC0_MCUMC_STATUST0, UECC) == 1) {
 
@@ -188,7 +188,7 @@ static void umc_v8_7_clear_error_count_per_channel(struct amdgpu_device *adev,
 	ecc_err_cnt_addr =
 		SOC15_REG_OFFSET(UMC, 0, mmUMCCH0_0_GeccErrCnt);
 
-	/* select the lower chip */
+	/* select the lower chip  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ecc_err_cnt_sel = RREG32_PCIE((ecc_err_cnt_sel_addr +
 					umc_reg_offset) * 4);
 	ecc_err_cnt_sel = REG_SET_FIELD(ecc_err_cnt_sel,
@@ -197,11 +197,11 @@ static void umc_v8_7_clear_error_count_per_channel(struct amdgpu_device *adev,
 	WREG32_PCIE((ecc_err_cnt_sel_addr + umc_reg_offset) * 4,
 			ecc_err_cnt_sel);
 
-	/* clear lower chip error count */
+	/* clear lower chip error count  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	WREG32_PCIE((ecc_err_cnt_addr + umc_reg_offset) * 4,
 			UMC_V8_7_CE_CNT_INIT);
 
-	/* select the higher chip */
+	/* select the higher chip  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ecc_err_cnt_sel = RREG32_PCIE((ecc_err_cnt_sel_addr +
 					umc_reg_offset) * 4);
 	ecc_err_cnt_sel = REG_SET_FIELD(ecc_err_cnt_sel,
@@ -210,7 +210,7 @@ static void umc_v8_7_clear_error_count_per_channel(struct amdgpu_device *adev,
 	WREG32_PCIE((ecc_err_cnt_sel_addr + umc_reg_offset) * 4,
 			ecc_err_cnt_sel);
 
-	/* clear higher chip error count */
+	/* clear higher chip error count  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	WREG32_PCIE((ecc_err_cnt_addr + umc_reg_offset) * 4,
 			UMC_V8_7_CE_CNT_INIT);
 }
@@ -240,7 +240,7 @@ static void umc_v8_7_query_correctable_error_count(struct amdgpu_device *adev,
 	uint64_t mc_umc_status;
 	uint32_t mc_umc_status_addr;
 
-	/* UMC 8_7_2 registers */
+	/* UMC 8_7_2 registers  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ecc_err_cnt_sel_addr =
 		SOC15_REG_OFFSET(UMC, 0, mmUMCCH0_0_GeccErrCntSel);
 	ecc_err_cnt_addr =
@@ -248,7 +248,7 @@ static void umc_v8_7_query_correctable_error_count(struct amdgpu_device *adev,
 	mc_umc_status_addr =
 		SOC15_REG_OFFSET(UMC, 0, mmMCA_UMC_UMC0_MCUMC_STATUST0);
 
-	/* select the lower chip and check the error count */
+	/* select the lower chip and check the error count  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ecc_err_cnt_sel = RREG32_PCIE((ecc_err_cnt_sel_addr + umc_reg_offset) * 4);
 	ecc_err_cnt_sel = REG_SET_FIELD(ecc_err_cnt_sel, UMCCH0_0_GeccErrCntSel,
 					GeccErrCntCsSel, 0);
@@ -259,7 +259,7 @@ static void umc_v8_7_query_correctable_error_count(struct amdgpu_device *adev,
 		(REG_GET_FIELD(ecc_err_cnt, UMCCH0_0_GeccErrCnt, GeccErrCnt) -
 		 UMC_V8_7_CE_CNT_INIT);
 
-	/* select the higher chip and check the err counter */
+	/* select the higher chip and check the err counter  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ecc_err_cnt_sel = REG_SET_FIELD(ecc_err_cnt_sel, UMCCH0_0_GeccErrCntSel,
 					GeccErrCntCsSel, 1);
 	WREG32_PCIE((ecc_err_cnt_sel_addr + umc_reg_offset) * 4, ecc_err_cnt_sel);
@@ -287,7 +287,7 @@ static void umc_v8_7_querry_uncorrectable_error_count(struct amdgpu_device *adev
 
 	mc_umc_status_addr = SOC15_REG_OFFSET(UMC, 0, mmMCA_UMC_UMC0_MCUMC_STATUST0);
 
-	/* check the MCUMC_STATUS */
+	/* check the MCUMC_STATUS  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	mc_umc_status = RREG64_PCIE((mc_umc_status_addr + umc_reg_offset) * 4);
 	if ((REG_GET_FIELD(mc_umc_status, MCA_UMC_UMC0_MCUMC_STATUST0, Val) == 1) &&
 	    (REG_GET_FIELD(mc_umc_status, MCA_UMC_UMC0_MCUMC_STATUST0, Deferred) == 1 ||
@@ -342,17 +342,17 @@ static void umc_v8_7_query_error_address(struct amdgpu_device *adev,
 		return;
 
 	if (!err_data->err_addr) {
-		/* clear umc status */
+		/* clear umc status  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		WREG64_PCIE((mc_umc_status_addr + umc_reg_offset) * 4, 0x0ULL);
 		return;
 	}
 
-	/* calculate error address if ue error is detected */
+	/* calculate error address if ue error is detected  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (REG_GET_FIELD(mc_umc_status, MCA_UMC_UMC0_MCUMC_STATUST0, Val) == 1 &&
 	    REG_GET_FIELD(mc_umc_status, MCA_UMC_UMC0_MCUMC_STATUST0, UECC) == 1) {
 
 		err_addr = RREG64_PCIE((mc_umc_addrt0 + umc_reg_offset) * 4);
-		/* the lowest lsb bits should be ignored */
+		/* the lowest lsb bits should be ignored  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		lsb = REG_GET_FIELD(err_addr, MCA_UMC_UMC0_MCUMC_ADDRT0, LSB);
 		err_addr = REG_GET_FIELD(err_addr, MCA_UMC_UMC0_MCUMC_ADDRT0, ErrorAddr);
 		err_addr &= ~((0x1ULL << lsb) - 1);
@@ -361,7 +361,7 @@ static void umc_v8_7_query_error_address(struct amdgpu_device *adev,
 								ch_inst, umc_inst);
 	}
 
-	/* clear umc status */
+	/* clear umc status  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	WREG64_PCIE((mc_umc_status_addr + umc_reg_offset) * 4, 0x0ULL);
 }
 

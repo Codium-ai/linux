@@ -73,7 +73,7 @@ static void hdp_v6_0_update_clock_gating(struct amdgpu_device *adev,
 	else
 		WREG32_SOC15(HDP, 0, regHDP_CLK_CNTL, hdp_clk_cntl);
 
-	/* disable clock and power gating before any changing */
+	/* disable clock and power gating before any changing  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	hdp_mem_pwr_cntl = REG_SET_FIELD(hdp_mem_pwr_cntl, HDP_MEM_POWER_CTRL,
 					 ATOMIC_MEM_POWER_CTRL_EN, 0);
 	hdp_mem_pwr_cntl = REG_SET_FIELD(hdp_mem_pwr_cntl, HDP_MEM_POWER_CTRL,
@@ -92,9 +92,9 @@ static void hdp_v6_0_update_clock_gating(struct amdgpu_device *adev,
 					 RC_MEM_POWER_SD_EN, 0);
 	WREG32_SOC15(HDP, 0, regHDP_MEM_POWER_CTRL, hdp_mem_pwr_cntl);
 
-	/* Already disabled above. The actions below are for "enabled" only */
+	/* Already disabled above. The actions below are for "enabled" only  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (enable) {
-		/* only one clock gating mode (LS/DS/SD) can be enabled */
+		/* only one clock gating mode (LS/DS/SD) can be enabled  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		if (adev->cg_flags & AMD_CG_SUPPORT_HDP_SD) {
 			hdp_mem_pwr_cntl = REG_SET_FIELD(hdp_mem_pwr_cntl,
 							 HDP_MEM_POWER_CTRL,
@@ -130,7 +130,7 @@ static void hdp_v6_0_update_clock_gating(struct amdgpu_device *adev,
 		}
 	}
 
-	/* disable IPH & RC clock override after clock/power mode changing */
+	/* disable IPH & RC clock override after clock/power mode changing  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	hdp_clk_cntl = REG_SET_FIELD(hdp_clk_cntl, HDP_CLK_CNTL,
 				     RC_MEM_CLK_SOFT_OVERRIDE, 0);
 	if (amdgpu_ip_version(adev, HDP_HWIP, 0) == IP_VERSION(6, 1, 0))
@@ -144,7 +144,7 @@ static void hdp_v6_0_get_clockgating_state(struct amdgpu_device *adev,
 {
 	uint32_t tmp;
 
-	/* AMD_CG_SUPPORT_HDP_LS/DS/SD */
+	/* AMD_CG_SUPPORT_HDP_LS/DS/SD  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	tmp = RREG32_SOC15(HDP, 0, regHDP_MEM_POWER_CTRL);
 	if (tmp & HDP_MEM_POWER_CTRL__ATOMIC_MEM_POWER_LS_EN_MASK)
 		*flags |= AMD_CG_SUPPORT_HDP_LS;

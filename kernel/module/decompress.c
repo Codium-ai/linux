@@ -21,6 +21,13 @@ static int module_extend_max_pages(struct load_info *info, unsigned int extent)
 	new_pages = kvmalloc_array(info->max_pages + extent,
 				   sizeof(info->pages), GFP_KERNEL);
 	if (!new_pages)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOMEM;
 
 	memcpy(new_pages, info->pages, info->max_pages * sizeof(info->pages));
@@ -94,6 +101,13 @@ static ssize_t module_gzip_decompress(struct load_info *info,
 	gzip_hdr_len = module_gzip_header_len(buf, size);
 	if (!gzip_hdr_len) {
 		pr_err("not a gzip compressed module\n");
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 	}
 
@@ -102,6 +116,13 @@ static ssize_t module_gzip_decompress(struct load_info *info,
 
 	s.workspace = kvmalloc(zlib_inflate_workspacesize(), GFP_KERNEL);
 	if (!s.workspace)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOMEM;
 
 	rc = zlib_inflateInit2(&s, -MAX_WBITS);
@@ -159,11 +180,25 @@ static ssize_t module_xz_decompress(struct load_info *info,
 	if (size < sizeof(signature) ||
 	    memcmp(buf, signature, sizeof(signature))) {
 		pr_err("not an xz compressed module\n");
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 	}
 
 	xz_dec = xz_dec_init(XZ_DYNALLOC, (u32)-1);
 	if (!xz_dec)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOMEM;
 
 	xz_buf.in_size = size;
@@ -221,6 +256,13 @@ static ssize_t module_zstd_decompress(struct load_info *info,
 	if (size < sizeof(signature) ||
 	    memcmp(buf, signature, sizeof(signature))) {
 		pr_err("not a zstd compressed module\n");
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 	}
 

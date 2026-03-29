@@ -32,6 +32,13 @@ gf100_volt_speedo_read(struct nvkm_volt *volt)
 	struct nvkm_fuse *fuse = device->fuse;
 
 	if (!fuse)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 
 	return nvkm_fuse_read(fuse, 0x1cc);

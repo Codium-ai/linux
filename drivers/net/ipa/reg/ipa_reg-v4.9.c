@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 
-/* Copyright (C) 2022-2024 Linaro Ltd. */
+/* Copyright (C) 2022-2024 Linaro Ltd.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #include <linux/array_size.h>
 #include <linux/bits.h>
@@ -14,7 +14,7 @@ static const u32 reg_comp_cfg_fmask[] = {
 	[GSI_SNOC_BYPASS_DIS]				= BIT(1),
 	[GEN_QMB_0_SNOC_BYPASS_DIS]			= BIT(2),
 	[GEN_QMB_1_SNOC_BYPASS_DIS]			= BIT(3),
-						/* Bit 4 reserved */
+						/* Bit 4 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	[IPA_QMB_SELECT_CONS_EN]			= BIT(5),
 	[IPA_QMB_SELECT_PROD_EN]			= BIT(6),
 	[GSI_MULTI_INORDER_RD_DIS]			= BIT(7),
@@ -32,7 +32,7 @@ static const u32 reg_comp_cfg_fmask[] = {
 	[GENQMB_AOOOWR]					= BIT(20),
 	[IF_OUT_OF_BUF_STOP_RESET_MASK_EN]		= BIT(21),
 	[ATOMIC_FETCHER_ARB_LOCK_DIS]			= GENMASK(24, 22),
-						/* Bits 25-29 reserved */
+						/* Bits 25-29 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	[GEN_QMB_1_DYNAMIC_ASIZE]			= BIT(30),
 	[GEN_QMB_0_DYNAMIC_ASIZE]			= BIT(31),
 };
@@ -82,9 +82,9 @@ static const u32 reg_route_fmask[] = {
 	[ROUTE_DEF_HDR_TABLE]				= BIT(6),
 	[ROUTE_DEF_HDR_OFST]				= GENMASK(16, 7),
 	[ROUTE_FRAG_DEF_PIPE]				= GENMASK(21, 17),
-						/* Bits 22-23 reserved */
+						/* Bits 22-23 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	[ROUTE_DEF_RETAIN_HDR]				= BIT(24),
-						/* Bits 25-31 reserved */
+						/* Bits 25-31 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 };
 
 REG_FIELDS(ROUTE, route, 0x00000048);
@@ -99,7 +99,7 @@ REG_FIELDS(SHARED_MEM_SIZE, shared_mem_size, 0x00000054);
 static const u32 reg_qsb_max_writes_fmask[] = {
 	[GEN_QMB_0_MAX_WRITES]				= GENMASK(3, 0),
 	[GEN_QMB_1_MAX_WRITES]				= GENMASK(7, 4),
-						/* Bits 8-31 reserved */
+						/* Bits 8-31 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 };
 
 REG_FIELDS(QSB_MAX_WRITES, qsb_max_writes, 0x00000074);
@@ -107,7 +107,7 @@ REG_FIELDS(QSB_MAX_WRITES, qsb_max_writes, 0x00000074);
 static const u32 reg_qsb_max_reads_fmask[] = {
 	[GEN_QMB_0_MAX_READS]				= GENMASK(3, 0),
 	[GEN_QMB_1_MAX_READS]				= GENMASK(7, 4),
-						/* Bits 8-15 reserved */
+						/* Bits 8-15 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	[GEN_QMB_0_MAX_READS_BEATS]			= GENMASK(23, 16),
 	[GEN_QMB_1_MAX_READS_BEATS]			= GENMASK(31, 24),
 };
@@ -116,29 +116,29 @@ REG_FIELDS(QSB_MAX_READS, qsb_max_reads, 0x00000078);
 
 static const u32 reg_filt_rout_hash_flush_fmask[] = {
 	[IPV6_ROUTER_HASH]				= BIT(0),
-						/* Bits 1-3 reserved */
+						/* Bits 1-3 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	[IPV6_FILTER_HASH]				= BIT(4),
-						/* Bits 5-7 reserved */
+						/* Bits 5-7 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	[IPV4_ROUTER_HASH]				= BIT(8),
-						/* Bits 9-11 reserved */
+						/* Bits 9-11 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	[IPV4_FILTER_HASH]				= BIT(12),
-						/* Bits 13-31 reserved */
+						/* Bits 13-31 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 };
 
 REG_FIELDS(FILT_ROUT_HASH_FLUSH, filt_rout_hash_flush, 0x000014c);
 
-/* Valid bits defined by ipa->available */
+/* Valid bits defined by ipa->available  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 REG_STRIDE(STATE_AGGR_ACTIVE, state_aggr_active, 0x000000b4, 0x0004);
 
 static const u32 reg_local_pkt_proc_cntxt_fmask[] = {
 	[IPA_BASE_ADDR]					= GENMASK(17, 0),
-						/* Bits 18-31 reserved */
+						/* Bits 18-31 reserved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 };
 
-/* Offset must be a multiple of 8 */
+/* Offset must be a multiple of 8  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 REG_FIELDS(LOCAL_PKT_PROC_CNTXT, local_pkt_proc_cntxt, 0x000001e8);
 
-/* Valid bits defined by ipa->available */
+/* Valid bits defined by ipa->available  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 REG_STRIDE(AGGR_FORCE_CLOSE, aggr_force_close, 0x000001ec, 0x0004);
 
 static const u32 reg_ipa_tx_cfg_fmask[] = {

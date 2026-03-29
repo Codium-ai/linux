@@ -83,6 +83,13 @@ int intel_ggtt_gmch_probe(struct i915_ggtt *ggtt)
 	ret = intel_gmch_probe(i915->gmch.pdev, to_pci_dev(i915->drm.dev), NULL);
 	if (!ret) {
 		drm_err(&i915->drm, "failed to set up gmch\n");
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EIO;
 	}
 
@@ -120,6 +127,13 @@ int intel_ggtt_gmch_probe(struct i915_ggtt *ggtt)
 int intel_ggtt_gmch_enable_hw(struct drm_i915_private *i915)
 {
 	if (!intel_gmch_enable_gtt())
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EIO;
 
 	return 0;

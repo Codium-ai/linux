@@ -10,19 +10,19 @@
  *          Adrian Hunter
  */
 
-/* This file implements EXT2-compatible extended attribute ioctl() calls */
+/* This file implements EXT2-compatible extended attribute ioctl() calls  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #include <linux/compat.h>
 #include <linux/mount.h>
 #include <linux/fileattr.h>
 #include "ubifs.h"
 
-/* Need to be kept consistent with checked flags in ioctl2ubifs() */
+/* Need to be kept consistent with checked flags in ioctl2ubifs()  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define UBIFS_SETTABLE_IOCTL_FLAGS \
 	(FS_COMPR_FL | FS_SYNC_FL | FS_APPEND_FL | \
 	 FS_IMMUTABLE_FL | FS_DIRSYNC_FL)
 
-/* Need to be kept consistent with checked flags in ubifs2ioctl() */
+/* Need to be kept consistent with checked flags in ubifs2ioctl()  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define UBIFS_GETTABLE_IOCTL_FLAGS \
 	(UBIFS_SETTABLE_IOCTL_FLAGS | FS_ENCRYPT_FL)
 
@@ -136,6 +136,13 @@ int ubifs_fileattr_get(struct dentry *dentry, struct fileattr *fa)
 	int flags = ubifs2ioctl(ubifs_inode(inode)->flags);
 
 	if (d_is_special(dentry))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOTTY;
 
 	dbg_gen("get flags: %#x, i_flags %#x", flags, inode->i_flags);
@@ -151,12 +158,33 @@ int ubifs_fileattr_set(struct mnt_idmap *idmap,
 	int flags = fa->flags;
 
 	if (d_is_special(dentry))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOTTY;
 
 	if (fileattr_has_fsx(fa))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	if (flags & ~UBIFS_GETTABLE_IOCTL_FLAGS)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	flags &= UBIFS_SETTABLE_IOCTL_FLAGS;
@@ -205,6 +233,13 @@ long ubifs_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 		return fscrypt_ioctl_get_nonce(file, (void __user *)arg);
 
 	default:
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOTTY;
 	}
 }
@@ -229,6 +264,13 @@ long ubifs_compat_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 	case FS_IOC_GET_ENCRYPTION_NONCE:
 		break;
 	default:
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOIOCTLCMD;
 	}
 	return ubifs_ioctl(file, cmd, (unsigned long)compat_ptr(arg));

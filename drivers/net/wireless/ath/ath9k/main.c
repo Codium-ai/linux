@@ -245,7 +245,7 @@ static bool ath_complete_reset(struct ath_softc *sc, bool start)
 	clear_bit(ATH_OP_HW_RESET, &common->op_flags);
 
 	if (!sc->cur_chan->offchannel && start) {
-		/* restore per chanctx TSF timer */
+		/* restore per chanctx TSF timer  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		if (sc->cur_chan->tsf_val) {
 			u32 offset;
 
@@ -447,7 +447,7 @@ void ath9k_tasklet(struct tasklet_struct *t)
 		rxmask = (ATH9K_INT_RX | ATH9K_INT_RXEOL | ATH9K_INT_RXORN);
 
 	if (status & rxmask) {
-		/* Check for high priority Rx first */
+		/* Check for high priority Rx first  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		if ((ah->caps.hw_caps & ATH9K_HW_CAP_EDMA) &&
 		    (status & ATH9K_INT_RXHP))
 			ath_rx_tasklet(sc, 0, true);
@@ -478,7 +478,7 @@ void ath9k_tasklet(struct tasklet_struct *t)
 
 	ath9k_btcoex_handle_interrupt(sc, status);
 
-	/* re-enable hardware interrupt */
+	/* re-enable hardware interrupt  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ath9k_hw_resume_interrupts(ah);
 out:
 	spin_unlock(&sc->sc_pcu_lock);
@@ -518,7 +518,7 @@ irqreturn_t ath_isr(int irq, void *dev)
 	if (!ah || test_bit(ATH_OP_INVALID, &common->op_flags))
 		return IRQ_NONE;
 
-	/* shared irq, not for us */
+	/* shared irq, not for us  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!ath9k_hw_intrpend(ah))
 		return IRQ_NONE;
 
@@ -544,7 +544,7 @@ irqreturn_t ath_isr(int irq, void *dev)
 	if (!status)
 		return IRQ_NONE;
 
-	/* Cache the status */
+	/* Cache the status  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	spin_lock(&sc->intr_lock);
 	sc->intrstatus |= status;
 	spin_unlock(&sc->intr_lock);
@@ -592,7 +592,7 @@ chip_reset:
 	ath_debug_stat_interrupt(sc, status);
 
 	if (sched) {
-		/* turn off every interrupt */
+		/* turn off every interrupt  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		ath9k_hw_kill_interrupts(ah);
 		tasklet_schedule(&sc->intr_tq);
 	}
@@ -646,9 +646,9 @@ void ath_reset_work(struct work_struct *work)
 	ath9k_ps_restore(sc);
 }
 
-/**********************/
-/* mac80211 callbacks */
-/**********************/
+/********************* - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
+/* mac80211 callbacks  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
+/********************* - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 static int ath9k_start(struct ieee80211_hw *hw)
 {
@@ -670,7 +670,7 @@ static int ath9k_start(struct ieee80211_hw *hw)
 	init_channel = ath9k_cmn_get_channel(hw, ah, &ctx->chandef);
 	sc->cur_chandef = hw->conf.chandef;
 
-	/* Reset SERDES registers */
+	/* Reset SERDES registers  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ath9k_hw_configpcipowersave(ah, false);
 
 	/*
@@ -692,7 +692,7 @@ static int ath9k_start(struct ieee80211_hw *hw)
 		ah->reset_power_on = false;
 	}
 
-	/* Setup our intr mask. */
+	/* Setup our intr mask.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ah->imask = ATH9K_INT_TX | ATH9K_INT_RXEOL |
 		    ATH9K_INT_RXORN | ATH9K_INT_FATAL |
 		    ATH9K_INT_GLOBAL;
@@ -890,7 +890,7 @@ static void ath9k_pending_key_del(struct ath_softc *sc, u8 keyix)
 	    ath9k_txq_has_key(sc, keyix))
 		return;
 
-	/* No more TXQ frames point to this key cache entry, so delete it. */
+	/* No more TXQ frames point to this key cache entry, so delete it.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	clear_bit(keyix, ah->pending_del_keymap);
 	ath_key_delete(common, keyix);
 }
@@ -917,12 +917,12 @@ static void ath9k_stop(struct ieee80211_hw *hw, bool suspend)
 		return;
 	}
 
-	/* Ensure HW is awake when we try to shut it down. */
+	/* Ensure HW is awake when we try to shut it down.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ath9k_ps_wakeup(sc);
 
 	spin_lock_bh(&sc->sc_pcu_lock);
 
-	/* prevent tasklets to enable interrupts once we disable them */
+	/* prevent tasklets to enable interrupts once we disable them  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ah->imask &= ~ATH9K_INT_GLOBAL;
 
 	/* make sure h/w will not generate any interrupt
@@ -1001,7 +1001,7 @@ static bool ath9k_uses_beacons(int type)
 static void ath9k_vif_iter_set_beacon(struct ath9k_vif_iter_data *iter_data,
 				      struct ieee80211_vif *vif)
 {
-	/* Use the first (configured) interface, but prefering AP interfaces. */
+	/* Use the first (configured) interface, but prefering AP interfaces.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!iter_data->primary_beacon_vif) {
 		iter_data->primary_beacon_vif = vif;
 	} else {

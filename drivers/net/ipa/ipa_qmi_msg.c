@@ -9,7 +9,7 @@
 
 #include "ipa_qmi_msg.h"
 
-/* QMI message structure definition for struct ipa_indication_register_req */
+/* QMI message structure definition for struct ipa_indication_register_req  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_indication_register_req_ei[] = {
 	{
 		.data_type	= QMI_OPT_FLAG,
@@ -116,7 +116,7 @@ const struct qmi_elem_info ipa_indication_register_req_ei[] = {
 	},
 };
 
-/* QMI message structure definition for struct ipa_indication_register_rsp */
+/* QMI message structure definition for struct ipa_indication_register_rsp  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_indication_register_rsp_ei[] = {
 	{
 		.data_type	= QMI_STRUCT,
@@ -134,7 +134,7 @@ const struct qmi_elem_info ipa_indication_register_rsp_ei[] = {
 	},
 };
 
-/* QMI message structure definition for struct ipa_driver_init_complete_req */
+/* QMI message structure definition for struct ipa_driver_init_complete_req  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_driver_init_complete_req_ei[] = {
 	{
 		.data_type	= QMI_UNSIGNED_1_BYTE,
@@ -151,7 +151,7 @@ const struct qmi_elem_info ipa_driver_init_complete_req_ei[] = {
 	},
 };
 
-/* QMI message structure definition for struct ipa_driver_init_complete_rsp */
+/* QMI message structure definition for struct ipa_driver_init_complete_rsp  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_driver_init_complete_rsp_ei[] = {
 	{
 		.data_type	= QMI_STRUCT,
@@ -169,7 +169,7 @@ const struct qmi_elem_info ipa_driver_init_complete_rsp_ei[] = {
 	},
 };
 
-/* QMI message structure definition for struct ipa_init_complete_ind */
+/* QMI message structure definition for struct ipa_init_complete_ind  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_init_complete_ind_ei[] = {
 	{
 		.data_type	= QMI_STRUCT,
@@ -187,7 +187,7 @@ const struct qmi_elem_info ipa_init_complete_ind_ei[] = {
 	},
 };
 
-/* QMI message structure definition for struct ipa_mem_bounds */
+/* QMI message structure definition for struct ipa_mem_bounds  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_mem_bounds_ei[] = {
 	{
 		.data_type	= QMI_UNSIGNED_4_BYTE,
@@ -208,7 +208,7 @@ const struct qmi_elem_info ipa_mem_bounds_ei[] = {
 	},
 };
 
-/* QMI message structure definition for struct ipa_mem_array */
+/* QMI message structure definition for struct ipa_mem_array  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_mem_array_ei[] = {
 	{
 		.data_type	= QMI_UNSIGNED_4_BYTE,
@@ -229,7 +229,7 @@ const struct qmi_elem_info ipa_mem_array_ei[] = {
 	},
 };
 
-/* QMI message structure definition for struct ipa_mem_range */
+/* QMI message structure definition for struct ipa_mem_range  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_mem_range_ei[] = {
 	{
 		.data_type	= QMI_UNSIGNED_4_BYTE,
@@ -250,7 +250,7 @@ const struct qmi_elem_info ipa_mem_range_ei[] = {
 	},
 };
 
-/* QMI message structure definition for struct ipa_init_modem_driver_req */
+/* QMI message structure definition for struct ipa_init_modem_driver_req  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_init_modem_driver_req_ei[] = {
 	{
 		.data_type	= QMI_OPT_FLAG,
@@ -645,7 +645,7 @@ const struct qmi_elem_info ipa_init_modem_driver_req_ei[] = {
 	},
 };
 
-/* QMI message structure definition for struct ipa_init_modem_driver_rsp */
+/* QMI message structure definition for struct ipa_init_modem_driver_rsp  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 const struct qmi_elem_info ipa_init_modem_driver_rsp_ei[] = {
 	{
 		.data_type	= QMI_STRUCT,

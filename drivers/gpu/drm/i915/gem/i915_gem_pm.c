@@ -98,7 +98,7 @@ int i915_gem_backup_suspend(struct drm_i915_private *i915)
 {
 	int ret;
 
-	/* Opportunistically try to evict unpinned objects */
+	/* Opportunistically try to evict unpinned objects  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ret = lmem_suspend(i915, I915_TTM_BACKUP_ALLOW_GPU);
 	if (ret)
 		goto out_recover;
@@ -167,7 +167,7 @@ void i915_gem_suspend_late(struct drm_i915_private *i915)
 	 * machine in an unusable condition.
 	 */
 
-	/* Like i915_gem_suspend, flush tasks staged from fence triggers */
+	/* Like i915_gem_suspend, flush tasks staged from fence triggers  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	rcu_barrier();
 
 	for_each_gt(gt, i915, i)

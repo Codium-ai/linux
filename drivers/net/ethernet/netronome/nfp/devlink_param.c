@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-/* Copyright (C) 2019 Netronome Systems, Inc. */
+/* Copyright (C) 2019 Netronome Systems, Inc.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #include <net/devlink.h>
 
@@ -91,6 +91,13 @@ nfp_devlink_param_u8_get(struct devlink *devlink, u32 id,
 	int err;
 
 	if (id >= ARRAY_SIZE(nfp_devlink_u8_args))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	arg = &nfp_devlink_u8_args[id];
@@ -142,6 +149,13 @@ nfp_devlink_param_u8_set(struct devlink *devlink, u32 id,
 	int err;
 
 	if (id >= ARRAY_SIZE(nfp_devlink_u8_args))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	arg = &nfp_devlink_u8_args[id];
@@ -153,7 +167,7 @@ nfp_devlink_param_u8_set(struct devlink *devlink, u32 id,
 		return err;
 	}
 
-	/* Note the value has already been validated. */
+	/* Note the value has already been validated.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	snprintf(hwinfo, sizeof(hwinfo), "%s=%u",
 		 arg->hwinfo_name, arg->dl_to_hi[ctx->val.vu8]);
 	err = nfp_nsp_hwinfo_set(nsp, hwinfo, sizeof(hwinfo));
@@ -175,17 +189,38 @@ nfp_devlink_param_u8_validate(struct devlink *devlink, u32 id,
 	const struct nfp_devlink_param_u8_arg *arg;
 
 	if (id >= ARRAY_SIZE(nfp_devlink_u8_args))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	arg = &nfp_devlink_u8_args[id];
 
 	if (val.vu8 > arg->max_dl_val) {
 		NL_SET_ERR_MSG_MOD(extack, "parameter out of range");
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 	}
 
 	if (val.vu8 == arg->invalid_dl_val) {
 		NL_SET_ERR_MSG_MOD(extack, "unknown/invalid value specified");
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 	}
 

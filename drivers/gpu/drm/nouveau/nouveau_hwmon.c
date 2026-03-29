@@ -68,6 +68,13 @@ nouveau_hwmon_set_temp1_auto_point1_temp(struct device *d,
 	long value;
 
 	if (kstrtol(buf, 10, &value))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 
 	therm->attr_set(therm, NVKM_THERM_ATTR_THRS_FAN_BOOST,
@@ -101,6 +108,13 @@ nouveau_hwmon_set_temp1_auto_point1_temp_hyst(struct device *d,
 	long value;
 
 	if (kstrtol(buf, 10, &value))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 
 	therm->attr_set(therm, NVKM_THERM_ATTR_THRS_FAN_BOOST_HYST,
@@ -155,6 +169,13 @@ nouveau_hwmon_set_pwm1_min(struct device *d, struct device_attribute *a,
 	int ret;
 
 	if (kstrtol(buf, 10, &value))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 
 	ret = therm->attr_set(therm, NVKM_THERM_ATTR_FAN_MIN_DUTY, value);
@@ -178,6 +199,13 @@ nouveau_hwmon_set_pwm1_max(struct device *d, struct device_attribute *a,
 	int ret;
 
 	if (kstrtol(buf, 10, &value))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 
 	ret = therm->attr_set(therm, NVKM_THERM_ATTR_FAN_MAX_DUTY, value);
@@ -356,6 +384,13 @@ nouveau_chip_read(struct device *dev, u32 attr, int channel, long *val)
 		*val = 1000;
 		break;
 	default:
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 	}
 
@@ -371,11 +406,25 @@ nouveau_temp_read(struct device *dev, u32 attr, int channel, long *val)
 	int ret;
 
 	if (!therm || !therm->attr_get)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	switch (attr) {
 	case hwmon_temp_input:
 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 			return -EINVAL;
 		ret = nvkm_therm_temp_get(therm);
 		*val = ret < 0 ? ret : (ret * 1000);
@@ -405,6 +454,13 @@ nouveau_temp_read(struct device *dev, u32 attr, int channel, long *val)
 					* 1000;
 		break;
 	default:
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 	}
 
@@ -419,15 +475,36 @@ nouveau_fan_read(struct device *dev, u32 attr, int channel, long *val)
 	struct nvkm_therm *therm = nvxx_therm(drm);
 
 	if (!therm)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	switch (attr) {
 	case hwmon_fan_input:
 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 			return -EINVAL;
 		*val = nvkm_therm_fan_sense(therm);
 		break;
 	default:
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 	}
 
@@ -443,6 +520,13 @@ nouveau_in_read(struct device *dev, u32 attr, int channel, long *val)
 	int ret;
 
 	if (!volt)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	switch (attr) {

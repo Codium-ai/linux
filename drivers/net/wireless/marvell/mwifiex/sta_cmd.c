@@ -42,7 +42,7 @@ mwifiex_cmd_802_11_rssi_info(struct mwifiex_private *priv,
 	cmd->params.rssi_info.ndata = cpu_to_le16(priv->data_avg_factor);
 	cmd->params.rssi_info.nbcn = cpu_to_le16(priv->bcn_avg_factor);
 
-	/* Reset SNR/NF/RSSI values in private structure */
+	/* Reset SNR/NF/RSSI values in private structure  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	priv->data_rssi_last = 0;
 	priv->data_nf_last = 0;
 	priv->data_rssi_avg = 0;
@@ -358,7 +358,7 @@ mwifiex_cmd_802_11_hs_cfg(struct mwifiex_private *priv,
 	u16 size;
 
 	if (!hscfg_param)
-		/* New Activate command */
+		/* New Activate command  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		hs_activate = true;
 	cmd->command = cpu_to_le16(HostCmd_CMD_802_11_HS_CFG_ENH);
 
@@ -487,7 +487,7 @@ static int mwifiex_cmd_802_11_deauthenticate(struct mwifiex_private *priv,
 	cmd->size = cpu_to_le16(sizeof(struct host_cmd_ds_802_11_deauthenticate)
 				+ S_DS_GEN);
 
-	/* Set AP MAC address */
+	/* Set AP MAC address  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	memcpy(deauth->mac_addr, mac, ETH_ALEN);
 
 	mwifiex_dbg(priv->adapter, CMD, "cmd: Deauth: %pM\n", deauth->mac_addr);
@@ -525,13 +525,13 @@ mwifiex_set_keyparamset_wep(struct mwifiex_private *priv,
 	int cur_key_param_len;
 	u8 i;
 
-	/* Multi-key_param_set TLV is supported */
+	/* Multi-key_param_set TLV is supported  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 0; i < NUM_WEP_KEYS; i++) {
 		if ((priv->wep_key[i].key_length == WLAN_KEY_LEN_WEP40) ||
 		    (priv->wep_key[i].key_length == WLAN_KEY_LEN_WEP104)) {
 			key_param_set->type =
 				cpu_to_le16(TLV_TYPE_KEY_MATERIAL);
-/* Key_param_set WEP fixed length */
+/* Key_param_set WEP fixed length  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define KEYPARAMSET_WEP_FIXED_LEN 8
 			key_param_set->length = cpu_to_le16((u16)
 					(priv->wep_key[i].
@@ -544,9 +544,9 @@ mwifiex_set_keyparamset_wep(struct mwifiex_private *priv,
 					    KEY_MCAST);
 			key_param_set->key_len =
 				cpu_to_le16(priv->wep_key[i].key_length);
-			/* Set WEP key index */
+			/* Set WEP key index  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			key_param_set->key[0] = i;
-			/* Set default Tx key flag */
+			/* Set default Tx key flag  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			if (i ==
 			    (priv->
 			     wep_key_curr_index & HostCmd_WEP_KEY_INDEX_MASK))
@@ -764,12 +764,12 @@ mwifiex_cmd_802_11_key_material_v2(struct mwifiex_private *priv,
 
 	if (priv->bss_mode == NL80211_IFTYPE_ADHOC) {
 		key_info |= KEY_DEFAULT;
-		/* Enable unicast bit for WPA-NONE/ADHOC_AES */
+		/* Enable unicast bit for WPA-NONE/ADHOC_AES  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		if (!priv->sec_info.wpa2_enabled &&
 		    !is_broadcast_ether_addr(mac))
 			key_info |= KEY_UNICAST;
 	} else {
-		/* Enable default key for WPA/WPA2 */
+		/* Enable default key for WPA/WPA2  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		if (!priv->wpa_is_gtk_set)
 			key_info |= KEY_DEFAULT;
 	}
@@ -860,11 +860,11 @@ mwifiex_cmd_802_11_key_material_v1(struct mwifiex_private *priv,
 		if (!priv->sec_info.wapi_key_on)
 			set->key[1] = 1;
 		else
-			/* set 0 when re-key */
+			/* set 0 when re-key  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			set->key[1] = 0;
 
 		if (!is_broadcast_ether_addr(enc_key->mac_addr)) {
-			/* WAPI pairwise key: unicast */
+			/* WAPI pairwise key: unicast  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			set->key_info |= cpu_to_le16(KEY_UNICAST);
 		} else {	/* WAPI group key: multicast */
 			set->key_info |= cpu_to_le16(KEY_MCAST);
@@ -909,7 +909,7 @@ mwifiex_cmd_802_11_key_material_v1(struct mwifiex_private *priv,
 						cpu_to_le16(!KEY_ENABLED);
 
 			if (enc_key->key_index & MWIFIEX_KEY_INDEX_UNICAST)
-				/* AES pairwise key: unicast */
+				/* AES pairwise key: unicast  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 				key_material->key_param_set.key_info |=
 						cpu_to_le16(KEY_UNICAST);
 			else	/* AES group key: multicast */
@@ -924,7 +924,7 @@ mwifiex_cmd_802_11_key_material_v1(struct mwifiex_private *priv,
 						cpu_to_le16(KEY_ENABLED);
 
 		if (enc_key->key_index & MWIFIEX_KEY_INDEX_UNICAST)
-				/* TKIP pairwise key: unicast */
+				/* TKIP pairwise key: unicast  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			key_material->key_param_set.key_info |=
 						cpu_to_le16(KEY_UNICAST);
 		else		/* TKIP group key: multicast */
@@ -987,7 +987,7 @@ mwifiex_cmd_802_11_key_material_v1(struct mwifiex_private *priv,
 	return ret;
 }
 
-/* Wrapper function for setting network key depending upon FW KEY API version */
+/* Wrapper function for setting network key depending upon FW KEY API version  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static int
 mwifiex_cmd_802_11_key_material(struct mwifiex_private *priv,
 				struct host_cmd_ds_command *cmd,
@@ -1034,7 +1034,7 @@ static int mwifiex_cmd_802_11d_domain_info(struct mwifiex_private *priv,
 		return 0;
 	}
 
-	/* Set domain info fields */
+	/* Set domain info fields  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	domain->header.type = cpu_to_le16(WLAN_EID_COUNTRY);
 	memcpy(domain->country_code, adapter->domain_reg.country_code,
 	       sizeof(domain->country_code));

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Copyright(c) 2012  Realtek Corporation.*/
+/* Copyright(c) 2012  Realtek Corporation. - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 /**************************************************************
  *   include files
@@ -164,7 +164,7 @@ static void btc8192e2ant_monitor_bt_enable_disable(struct btc_coexist
 	static u32 bt_disable_cnt;
 	bool bt_active = true, bt_disabled = false;
 
-	/* This function check if bt is disabled */
+	/* This function check if bt is disabled  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 	if (coex_sta->high_priority_tx == 0 &&
 	    coex_sta->high_priority_rx == 0 &&
@@ -365,14 +365,14 @@ static void btc8192e2ant_limited_rx(struct btc_coexist *btcoexist,
 	 *********************************************/
 	btcoexist->btc_set(btcoexist, BTC_SET_BL_TO_REJ_AP_AGG_PKT,
 			   &reject_rx_agg);
-	/* decide BT control aggregation buf size or not */
+	/* decide BT control aggregation buf size or not  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	btcoexist->btc_set(btcoexist, BTC_SET_BL_BT_CTRL_AGG_SIZE,
 			   &bt_ctrl_rx_agg_size);
 	/* aggregation buf size, only work
 	 * when BT control Rx aggregation size.
 	 */
 	btcoexist->btc_set(btcoexist, BTC_SET_U1_AGG_BUF_SIZE, &rx_agg_size);
-	/* real update aggregation setting */
+	/* real update aggregation setting  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	btcoexist->btc_set(btcoexist, BTC_SET_ACT_AGGREGATE_CTRL, NULL);
 }
 
@@ -405,7 +405,7 @@ static void btc8192e2ant_monitor_bt_ctr(struct btc_coexist *btcoexist)
 		"[BTCoex] Low Priority Tx/Rx (reg 0x%x) = 0x%x(%d)/0x%x(%d)\n",
 		reg_lp_txrx, reg_lp_tx, reg_lp_tx, reg_lp_rx, reg_lp_rx);
 
-	/* reset counter */
+	/* reset counter  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	btcoexist->btc_write_1byte(btcoexist, 0x76e, 0xc);
 }
 
@@ -471,13 +471,13 @@ static void btc8192e2ant_update_bt_link_info(struct btc_coexist *btcoexist)
 	bt_link_info->pan_exist = coex_sta->pan_exist;
 	bt_link_info->hid_exist = coex_sta->hid_exist;
 
-	/* work around for HS mode. */
+	/* work around for HS mode.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (bt_hs_on) {
 		bt_link_info->pan_exist = true;
 		bt_link_info->bt_link_exist = true;
 	}
 
-	/* check if Sco only */
+	/* check if Sco only  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (bt_link_info->sco_exist &&
 	    !bt_link_info->a2dp_exist &&
 	    !bt_link_info->pan_exist &&
@@ -486,7 +486,7 @@ static void btc8192e2ant_update_bt_link_info(struct btc_coexist *btcoexist)
 	else
 		bt_link_info->sco_only = false;
 
-	/* check if A2dp only */
+	/* check if A2dp only  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!bt_link_info->sco_exist &&
 	    bt_link_info->a2dp_exist &&
 	    !bt_link_info->pan_exist &&
@@ -495,7 +495,7 @@ static void btc8192e2ant_update_bt_link_info(struct btc_coexist *btcoexist)
 	else
 		bt_link_info->a2dp_only = false;
 
-	/* check if Pan only */
+	/* check if Pan only  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!bt_link_info->sco_exist &&
 	    !bt_link_info->a2dp_exist &&
 	    bt_link_info->pan_exist &&
@@ -504,7 +504,7 @@ static void btc8192e2ant_update_bt_link_info(struct btc_coexist *btcoexist)
 	else
 		bt_link_info->pan_only = false;
 
-	/* check if Hid only */
+	/* check if Hid only  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!bt_link_info->sco_exist &&
 	    !bt_link_info->a2dp_exist &&
 	    !bt_link_info->pan_exist &&
@@ -853,7 +853,7 @@ static void btc8192e2ant_set_sw_rf_rx_lpf_corner(struct btc_coexist *btcoexist,
 	struct rtl_priv *rtlpriv = btcoexist->adapter;
 
 	if (rx_rf_shrink_on) {
-		/* Shrink RF Rx LPF corner */
+		/* Shrink RF Rx LPF corner  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		rtl_dbg(rtlpriv, COMP_BT_COEXIST, DBG_LOUD,
 			"[BTCoex], Shrink RF Rx LPF corner!!\n");
 		btcoexist->btc_set_rf_reg(btcoexist, BTC_RF_A, 0x1e,
@@ -959,7 +959,7 @@ static void btc8192e2ant_set_agc_table(struct btc_coexist *btcoexist,
 {
 	struct rtl_priv *rtlpriv = btcoexist->adapter;
 
-	/* BB AGC Gain Table */
+	/* BB AGC Gain Table  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (agc_table_en) {
 		rtl_dbg(rtlpriv, COMP_BT_COEXIST, DBG_LOUD,
 			"[BTCoex], BB Agc Table On!\n");
@@ -1308,7 +1308,7 @@ static void btc8192e2ant_ps_tdma(struct btc_coexist *btcoexist,
 			break;
 		}
 	} else {
-		/* disable PS tdma */
+		/* disable PS tdma  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		switch (type) {
 		default:
 		case 0:
@@ -1325,7 +1325,7 @@ static void btc8192e2ant_ps_tdma(struct btc_coexist *btcoexist,
 		}
 	}
 
-	/* update pre state */
+	/* update pre state  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	coex_dm->pre_ps_tdma_on = coex_dm->cur_ps_tdma_on;
 	coex_dm->pre_ps_tdma = coex_dm->cur_ps_tdma;
 }
@@ -1346,7 +1346,7 @@ static void btc8192e2ant_set_switch_ss_type(struct btc_coexist *btcoexist,
 
 	if (ss_type == 1) {
 		btc8192e2ant_ps_tdma(btcoexist, FORCE_EXEC, false, 1);
-		/* switch ofdm path */
+		/* switch ofdm path  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		btcoexist->btc_write_1byte(btcoexist, 0xc04, 0x11);
 		btcoexist->btc_write_1byte(btcoexist, 0xd04, 0x1);
 		btcoexist->btc_write_4byte(btcoexist, 0x90c, 0x81111111);

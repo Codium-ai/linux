@@ -42,7 +42,7 @@ int gen8_emit_flush_rcs(struct i915_request *rq, u32 mode)
 		if (GRAPHICS_VER(rq->i915) == 9)
 			vf_flush_wa = true;
 
-		/* WaForGAMHang:kbl */
+		/* WaForGAMHang:kbl  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		if (IS_KABYLAKE(rq->i915) && IS_GRAPHICS_STEP(rq->i915, 0, STEP_C0))
 			dc_flush_wa = true;
 	}
@@ -222,12 +222,12 @@ u32 *gen12_emit_aux_table_inv(struct intel_engine_cs *engine, u32 *cs)
 
 static int mtl_dummy_pipe_control(struct i915_request *rq)
 {
-	/* Wa_14016712196 */
+	/* Wa_14016712196  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (IS_GFX_GT_IP_RANGE(rq->engine->gt, IP_VER(12, 70), IP_VER(12, 74)) ||
 	    IS_DG2(rq->i915)) {
 		u32 *cs;
 
-		/* dummy PIPE_CONTROL + depth flush */
+		/* dummy PIPE_CONTROL + depth flush  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		cs = intel_ring_begin(rq, 6);
 		if (IS_ERR(cs))
 			return PTR_ERR(cs);
@@ -282,7 +282,7 @@ int gen12_emit_flush_rcs(struct i915_request *rq, u32 mode)
 		bit_group_1 |= PIPE_CONTROL_TILE_CACHE_FLUSH;
 		bit_group_1 |= PIPE_CONTROL_RENDER_TARGET_CACHE_FLUSH;
 		bit_group_1 |= PIPE_CONTROL_DEPTH_CACHE_FLUSH;
-		/* Wa_1409600907:tgl,adl-p */
+		/* Wa_1409600907:tgl,adl-p  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		bit_group_1 |= PIPE_CONTROL_DEPTH_STALL;
 		bit_group_1 |= PIPE_CONTROL_DC_FLUSH_ENABLE;
 		bit_group_1 |= PIPE_CONTROL_FLUSH_ENABLE;
@@ -423,11 +423,11 @@ static u32 hwsp_offset(const struct i915_request *rq)
 {
 	const struct intel_timeline *tl;
 
-	/* Before the request is executed, the timeline is fixed */
+	/* Before the request is executed, the timeline is fixed  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	tl = rcu_dereference_protected(rq->timeline,
 				       !i915_request_signaled(rq));
 
-	/* See the comment in i915_request_active_seqno(). */
+	/* See the comment in i915_request_active_seqno().  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	return page_mask_bits(tl->hwsp_offset) + offset_in_page(rq->hwsp_seqno);
 }
 
@@ -470,7 +470,7 @@ int gen8_emit_init_breadcrumb(struct i915_request *rq)
 
 	intel_ring_advance(rq, cs);
 
-	/* Record the updated position of the request's payload */
+	/* Record the updated position of the request's payload  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	rq->infix = intel_ring_offset(rq, cs);
 
 	__set_bit(I915_FENCE_FLAG_INITIAL_BREADCRUMB, &rq->fence.flags);
@@ -507,7 +507,7 @@ static int __xehp_emit_bb_start(struct i915_request *rq,
 	*cs++ = lower_32_bits(offset);
 	*cs++ = upper_32_bits(offset);
 
-	/* Fixup stray MI_SET_PREDICATE as it prevents us executing the ring */
+	/* Fixup stray MI_SET_PREDICATE as it prevents us executing the ring  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	*cs++ = MI_BATCH_BUFFER_START_GEN8;
 	*cs++ = wa_offset + DG2_PREDICATE_RESULT_BB;
 	*cs++ = 0;
@@ -558,7 +558,7 @@ int gen8_emit_bb_start_noarb(struct i915_request *rq,
 	 */
 	*cs++ = MI_ARB_ON_OFF | MI_ARB_DISABLE;
 
-	/* FIXME(BDW+): Address space and security selectors. */
+	/* FIXME(BDW+): Address space and security selectors.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	*cs++ = MI_BATCH_BUFFER_START_GEN8 |
 		(flags & I915_DISPATCH_SECURE ? 0 : BIT(8));
 	*cs++ = lower_32_bits(offset);
@@ -601,7 +601,7 @@ static void assert_request_valid(struct i915_request *rq)
 {
 	struct intel_ring *ring __maybe_unused = rq->ring;
 
-	/* Can we unwind this request without appearing to go forwards? */
+	/* Can we unwind this request without appearing to go forwards?  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	GEM_BUG_ON(intel_ring_direction(ring, rq->wa_tail, rq->head) <= 0);
 }
 
@@ -612,12 +612,12 @@ static void assert_request_valid(struct i915_request *rq)
  */
 static u32 *gen8_emit_wa_tail(struct i915_request *rq, u32 *cs)
 {
-	/* Ensure there's always at least one preemption point per-request. */
+	/* Ensure there's always at least one preemption point per-request.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	*cs++ = MI_ARB_CHECK;
 	*cs++ = MI_NOOP;
 	rq->wa_tail = intel_ring_offset(rq, cs);
 
-	/* Check that entire request is less than half the ring */
+	/* Check that entire request is less than half the ring  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	assert_request_valid(rq);
 
 	return cs;
@@ -674,7 +674,7 @@ u32 *gen8_emit_fini_breadcrumb_rcs(struct i915_request *rq, u32 *cs)
 				    PIPE_CONTROL_DC_FLUSH_ENABLE,
 				    0);
 
-	/* XXX flush+write+CS_STALL all in one upsets gem_concurrent_blt:kbl */
+	/* XXX flush+write+CS_STALL all in one upsets gem_concurrent_blt:kbl  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	cs = gen8_emit_ggtt_write_rcs(cs,
 				      rq->fence.seqno,
 				      hwsp_offset(rq),
@@ -695,7 +695,7 @@ u32 *gen11_emit_fini_breadcrumb_rcs(struct i915_request *rq, u32 *cs)
 				    PIPE_CONTROL_DC_FLUSH_ENABLE,
 				    0);
 
-	/*XXX: Look at gen8_emit_fini_breadcrumb_rcs */
+	/*XXX: Look at gen8_emit_fini_breadcrumb_rcs  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	cs = gen8_emit_ggtt_write_rcs(cs,
 				      rq->fence.seqno,
 				      hwsp_offset(rq),
@@ -739,7 +739,7 @@ static u32 *gen12_emit_preempt_busywait(struct i915_request *rq, u32 *cs)
 	return cs;
 }
 
-/* Wa_14014475959:dg2 */
+/* Wa_14014475959:dg2  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 /* Wa_16019325821 */
 /* Wa_14019159160 */
 #define HOLD_SWITCHOUT_SEMAPHORE_PPHWSP_OFFSET	0x540

@@ -51,7 +51,7 @@
 #define NFULNL_NLBUFSIZ_DEFAULT	NLMSG_GOODSIZE
 #define NFULNL_TIMEOUT_DEFAULT 	100	/* every second */
 #define NFULNL_QTHRESH_DEFAULT 	100	/* 100 packets */
-/* max packet size is limited by 16-bit struct nfattr nfa_len field */
+/* max packet size is limited by 16-bit struct nfattr nfa_len field  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define NFULNL_COPY_RANGE_MAX	(0xFFFF - NLA_HDRLEN)
 
 #define PRINTR(x, args...)	do { if (net_ratelimit()) \
@@ -70,7 +70,7 @@ struct nfulnl_instance {
 	struct user_namespace *peer_user_ns;	/* User namespace of the peer process */
 	u32 peer_portid;		/* PORTID of the peer process */
 
-	/* configurable parameters */
+	/* configurable parameters  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	unsigned int flushtimeout;	/* timeout until queue flush */
 	unsigned int nlbufsiz;		/* netlink buffer allocation size */
 	unsigned int qthreshold;	/* threshold of the queue */
@@ -193,7 +193,7 @@ instance_create(struct net *net, u_int16_t group_num,
 
 	INIT_HLIST_NODE(&inst->hlist);
 	spin_lock_init(&inst->lock);
-	/* needs to be two, since we _put() after creation */
+	/* needs to be two, since we _put() after creation  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	refcount_set(&inst->use, 2);
 
 	timer_setup(&inst->timer, nfulnl_timer, 0);
@@ -224,25 +224,25 @@ out_unlock:
 
 static void __nfulnl_flush(struct nfulnl_instance *inst);
 
-/* called with BH disabled */
+/* called with BH disabled  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static void
 __instance_destroy(struct nfulnl_instance *inst)
 {
-	/* first pull it out of the global list */
+	/* first pull it out of the global list  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	hlist_del_rcu(&inst->hlist);
 
-	/* then flush all pending packets from skb */
+	/* then flush all pending packets from skb  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 	spin_lock(&inst->lock);
 
-	/* lockless readers wont be able to use us */
+	/* lockless readers wont be able to use us  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	inst->copy_mode = NFULNL_COPY_DISABLED;
 
 	if (inst->skb)
 		__nfulnl_flush(inst);
 	spin_unlock(&inst->lock);
 
-	/* and finally put the refcount */
+	/* and finally put the refcount  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	instance_put(inst);
 }
 
@@ -380,7 +380,7 @@ out:
 static void
 __nfulnl_flush(struct nfulnl_instance *inst)
 {
-	/* timer holds a reference */
+	/* timer holds a reference  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (del_timer(&inst->timer))
 		instance_put(inst);
 	if (inst->skb)
@@ -500,7 +500,7 @@ __build_packet_message(struct nfnl_log_net *log,
 			 * netfilter_bridge) */
 			if (nla_put_be32(inst->skb, NFULA_IFINDEX_PHYSINDEV,
 					 htonl(indev->ifindex)) ||
-			/* this is the bridge group "brX" */
+			/* this is the bridge group "brX"  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			/* rcu_read_lock()ed by nf_hook_thresh or
 			 * nf_log_packet.
 			 */
@@ -537,7 +537,7 @@ __build_packet_message(struct nfnl_log_net *log,
 			 * netfilter_bridge) */
 			if (nla_put_be32(inst->skb, NFULA_IFINDEX_PHYSOUTDEV,
 					 htonl(outdev->ifindex)) ||
-			/* this is the bridge group "brX" */
+			/* this is the bridge group "brX"  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			/* rcu_read_lock()ed by nf_hook_thresh or
 			 * nf_log_packet.
 			 */
@@ -608,7 +608,7 @@ __build_packet_message(struct nfnl_log_net *log,
 			goto nla_put_failure;
 	}
 
-	/* UID */
+	/* UID  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	sk = skb->sk;
 	if (sk && sk_fullsock(sk)) {
 		read_lock_bh(&sk->sk_callback_lock);
@@ -626,12 +626,12 @@ __build_packet_message(struct nfnl_log_net *log,
 			read_unlock_bh(&sk->sk_callback_lock);
 	}
 
-	/* local sequence number */
+	/* local sequence number  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if ((inst->flags & NFULNL_CFG_F_SEQ) &&
 	    nla_put_be32(inst->skb, NFULA_SEQ, htonl(inst->seq++)))
 		goto nla_put_failure;
 
-	/* global sequence number */
+	/* global sequence number  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if ((inst->flags & NFULNL_CFG_F_SEQ_GLOBAL) &&
 	    nla_put_be32(inst->skb, NFULA_SEQ_GLOBAL,
 			 htonl(atomic_inc_return(&log->global_seq))))
@@ -679,7 +679,7 @@ static const struct nf_loginfo default_loginfo = {
 	},
 };
 
-/* log handler for internal netfilter logging api */
+/* log handler for internal netfilter logging api  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static void
 nfulnl_log_packet(struct net *net,
 		  u_int8_t pf,

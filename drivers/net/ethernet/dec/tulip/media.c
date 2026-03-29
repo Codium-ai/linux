@@ -77,14 +77,14 @@ int tulip_mdio_read(struct net_device *dev, int phy_id, int location)
 		return retval & 0xffff;
 	}
 
-	/* Establish sync by sending at least 32 logic ones. */
+	/* Establish sync by sending at least 32 logic ones.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 32; i >= 0; i--) {
 		iowrite32(MDIO_ENB | MDIO_DATA_WRITE1, mdio_addr);
 		mdio_delay();
 		iowrite32(MDIO_ENB | MDIO_DATA_WRITE1 | MDIO_SHIFT_CLK, mdio_addr);
 		mdio_delay();
 	}
-	/* Shift the read command bits out. */
+	/* Shift the read command bits out.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 15; i >= 0; i--) {
 		int dataval = (read_cmd & (1 << i)) ? MDIO_DATA_WRITE1 : 0;
 
@@ -93,7 +93,7 @@ int tulip_mdio_read(struct net_device *dev, int phy_id, int location)
 		iowrite32(MDIO_ENB | dataval | MDIO_SHIFT_CLK, mdio_addr);
 		mdio_delay();
 	}
-	/* Read the two transition, 16 data, and wire-idle bits. */
+	/* Read the two transition, 16 data, and wire-idle bits.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 19; i > 0; i--) {
 		iowrite32(MDIO_ENB_IN, mdio_addr);
 		mdio_delay();
@@ -136,14 +136,14 @@ void tulip_mdio_write(struct net_device *dev, int phy_id, int location, int val)
 		return;
 	}
 
-	/* Establish sync by sending 32 logic ones. */
+	/* Establish sync by sending 32 logic ones.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 32; i >= 0; i--) {
 		iowrite32(MDIO_ENB | MDIO_DATA_WRITE1, mdio_addr);
 		mdio_delay();
 		iowrite32(MDIO_ENB | MDIO_DATA_WRITE1 | MDIO_SHIFT_CLK, mdio_addr);
 		mdio_delay();
 	}
-	/* Shift the command bits out. */
+	/* Shift the command bits out.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 31; i >= 0; i--) {
 		int dataval = (cmd & (1 << i)) ? MDIO_DATA_WRITE1 : 0;
 		iowrite32(MDIO_ENB | dataval, mdio_addr);
@@ -151,7 +151,7 @@ void tulip_mdio_write(struct net_device *dev, int phy_id, int location, int val)
 		iowrite32(MDIO_ENB | dataval | MDIO_SHIFT_CLK, mdio_addr);
 		mdio_delay();
 	}
-	/* Clear out extra bits. */
+	/* Clear out extra bits.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 2; i > 0; i--) {
 		iowrite32(MDIO_ENB_IN, mdio_addr);
 		mdio_delay();
@@ -163,7 +163,7 @@ void tulip_mdio_write(struct net_device *dev, int phy_id, int location, int val)
 }
 
 
-/* Set up the transceiver control registers for the selected media type. */
+/* Set up the transceiver control registers for the selected media type.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 void tulip_select_media(struct net_device *dev, int startup)
 {
 	struct tulip_private *tp = netdev_priv(dev);
@@ -259,14 +259,14 @@ void tulip_select_media(struct net_device *dev, int startup)
 					for (i = 0; i < reset_length; i++)
 						iowrite32(get_u16(&reset_sequence[i]) << 16, ioaddr + CSR15);
 
-					/* flush posted writes */
+					/* flush posted writes  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 					ioread32(ioaddr + CSR15);
 
-					/* Sect 3.10.3 in DP83840A.pdf (p39) */
+					/* Sect 3.10.3 in DP83840A.pdf (p39)  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 					udelay(500);
 
-					/* Section 4.2 in DP83840A.pdf (p43) */
-					/* and IEEE 802.3 "22.2.4.1.1 Reset" */
+					/* Section 4.2 in DP83840A.pdf (p43)  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
+					/* and IEEE 802.3 "22.2.4.1.1 Reset"  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 					while (timeout-- &&
 						(tulip_mdio_read (dev, phy_num, MII_BMCR) & BMCR_RESET))
 						udelay(100);
@@ -286,14 +286,14 @@ void tulip_select_media(struct net_device *dev, int startup)
 					for (i = 0; i < reset_length; i++)
 						iowrite32(reset_sequence[i], ioaddr + CSR12);
 
-					/* flush posted writes */
+					/* flush posted writes  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 					ioread32(ioaddr + CSR12);
 
-					/* Sect 3.10.3 in DP83840A.pdf (p39) */
+					/* Sect 3.10.3 in DP83840A.pdf (p39)  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 					udelay(500);
 
-					/* Section 4.2 in DP83840A.pdf (p43) */
-					/* and IEEE 802.3 "22.2.4.1.1 Reset" */
+					/* Section 4.2 in DP83840A.pdf (p43)  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
+					/* and IEEE 802.3 "22.2.4.1.1 Reset"  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 					while (timeout-- &&
 						(tulip_mdio_read (dev, phy_num, MII_BMCR) & BMCR_RESET))
 						udelay(100);

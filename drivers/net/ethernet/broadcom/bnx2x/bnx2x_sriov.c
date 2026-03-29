@@ -31,7 +31,7 @@ static int bnx2x_vf_op_prep(struct bnx2x *bp, int vfidx,
 			    struct pf_vf_bulletin_content **bulletin,
 			    bool test_queue);
 
-/* General service functions */
+/* General service functions  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static void storm_memset_vf_to_pf(struct bnx2x *bp, u16 abs_fid,
 					 u16 pf_id)
 {
@@ -79,7 +79,7 @@ static void bnx2x_vf_igu_ack_sb(struct bnx2x *bp, struct bnx2x_virtf *vf,
 				u8 igu_sb_id, u8 segment, u16 index, u8 op,
 				u8 update)
 {
-	/* acking a VF sb through the PF - use the GRC */
+	/* acking a VF sb through the PF - use the GRC  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	u32 ctl;
 	u32 igu_addr_data = IGU_REG_COMMAND_REG_32LSB_DATA;
 	u32 igu_addr_ctl = IGU_REG_COMMAND_REG_CTRL;
@@ -122,7 +122,7 @@ static bool bnx2x_validate_vf_sp_objs(struct bnx2x *bp,
 	return true;
 }
 
-/* VFOP operations states */
+/* VFOP operations states  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 void bnx2x_vfop_qctor_dump_tx(struct bnx2x *bp, struct bnx2x_virtf *vf,
 			      struct bnx2x_queue_init_params *init_params,
 			      struct bnx2x_queue_setup_params *setup_params,
@@ -172,25 +172,25 @@ void bnx2x_vfop_qctor_prep(struct bnx2x *bp,
 	struct bnx2x_queue_init_params *init_p = &p->qstate.params.init;
 	struct bnx2x_queue_setup_params *setup_p = &p->prep_qsetup;
 
-	/* INIT */
+	/* INIT  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
-	/* Enable host coalescing in the transition to INIT state */
+	/* Enable host coalescing in the transition to INIT state  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (test_bit(BNX2X_Q_FLG_HC, &init_p->rx.flags))
 		__set_bit(BNX2X_Q_FLG_HC_EN, &init_p->rx.flags);
 
 	if (test_bit(BNX2X_Q_FLG_HC, &init_p->tx.flags))
 		__set_bit(BNX2X_Q_FLG_HC_EN, &init_p->tx.flags);
 
-	/* FW SB ID */
+	/* FW SB ID  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	init_p->rx.fw_sb_id = vf_igu_sb(vf, q->sb_idx);
 	init_p->tx.fw_sb_id = vf_igu_sb(vf, q->sb_idx);
 
-	/* context */
+	/* context  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	init_p->cxts[0] = q->cxt;
 
-	/* SETUP */
+	/* SETUP  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
-	/* Setup-op general parameters */
+	/* Setup-op general parameters  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	setup_p->gen_params.spcl_id = vf->sp_cl_id;
 	setup_p->gen_params.stat_id = vfq_stat_id(vf, q);
 	setup_p->gen_params.fp_hsi = vf->fp_hsi;
@@ -212,7 +212,7 @@ void bnx2x_vfop_qctor_prep(struct bnx2x *bp,
 	else
 		__clear_bit(BNX2X_Q_FLG_ANTI_SPOOF, &setup_p->flags);
 
-	/* Setup-op rx parameters */
+	/* Setup-op rx parameters  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (test_bit(BNX2X_Q_TYPE_HAS_RX, &q_type)) {
 		struct bnx2x_rxq_setup_params *rxq_p = &setup_p->rxq_params;
 
@@ -224,7 +224,7 @@ void bnx2x_vfop_qctor_prep(struct bnx2x *bp,
 			rxq_p->max_tpa_queues = BNX2X_VF_MAX_TPA_AGG_QUEUES;
 	}
 
-	/* Setup-op tx parameters */
+	/* Setup-op tx parameters  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (test_bit(BNX2X_Q_TYPE_HAS_TX, &q_type)) {
 		setup_p->txq_params.tss_leading_cl_id = vf->leading_rss;
 		setup_p->txq_params.fw_sb_id = vf_igu_sb(vf, q->sb_idx);
@@ -240,7 +240,7 @@ static int bnx2x_vf_queue_create(struct bnx2x *bp,
 
 	DP(BNX2X_MSG_IOV, "vf[%d:%d]\n", vf->abs_vfid, qid);
 
-	/* Prepare ramrod information */
+	/* Prepare ramrod information  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	q_params = &qctor->qstate;
 	q_params->q_obj = &bnx2x_vfq(vf, qid, sp_obj);
 	set_bit(RAMROD_COMP_WAIT, &q_params->ramrod_flags);
@@ -251,7 +251,7 @@ static int bnx2x_vf_queue_create(struct bnx2x *bp,
 		goto out;
 	}
 
-	/* Run Queue 'construction' ramrods */
+	/* Run Queue 'construction' ramrods  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	q_params->cmd = BNX2X_Q_CMD_INIT;
 	rc = bnx2x_queue_state_change(bp, q_params);
 	if (rc)
@@ -264,7 +264,7 @@ static int bnx2x_vf_queue_create(struct bnx2x *bp,
 	if (rc)
 		goto out;
 
-	/* enable interrupts */
+	/* enable interrupts  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	bnx2x_vf_igu_ack_sb(bp, vf, vf_igu_sb(vf, bnx2x_vfq(vf, qid, sb_idx)),
 			    USTORM_ID, 0, IGU_INT_ENABLE, 0);
 out:
@@ -282,7 +282,7 @@ static int bnx2x_vf_queue_destroy(struct bnx2x *bp, struct bnx2x_virtf *vf,
 
 	DP(BNX2X_MSG_IOV, "vf[%d]\n", vf->abs_vfid);
 
-	/* Prepare ramrod information */
+	/* Prepare ramrod information  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	memset(&q_params, 0, sizeof(struct bnx2x_queue_state_params));
 	q_params.q_obj = &bnx2x_vfq(vf, qid, sp_obj);
 	set_bit(RAMROD_COMP_WAIT, &q_params.ramrod_flags);

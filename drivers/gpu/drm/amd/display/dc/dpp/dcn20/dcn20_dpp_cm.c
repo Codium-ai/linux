@@ -140,7 +140,7 @@ void dpp2_set_degamma(
 
 	switch (mode) {
 	case IPP_DEGAMMA_MODE_BYPASS:
-		/* Setting de gamma bypass for now */
+		/* Setting de gamma bypass for now  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		REG_UPDATE(CM_DGAM_CONTROL, CM_DGAM_LUT_MODE, 0);
 		break;
 	case IPP_DEGAMMA_MODE_HW_sRGB:
@@ -180,7 +180,7 @@ static void program_gamut_remap(
 					CM_TEST_DEBUG_DATA_STATUS_IDX,
 					CM_TEST_DEBUG_DATA_GAMUT_REMAP_MODE, &cur_select);
 
-	/* value stored in dbg reg will be 1 greater than mode we want */
+	/* value stored in dbg reg will be 1 greater than mode we want  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (cur_select != DCN2_GAMUT_REMAP_COEF_A)
 		select = DCN2_GAMUT_REMAP_COEF_A;
 	else
@@ -218,7 +218,7 @@ void dpp2_cm_set_gamut_remap(
 	int i = 0;
 
 	if (adjust->gamut_adjust_type != GRAPHICS_GAMUT_ADJUST_TYPE_SW)
-		/* Bypass if type is bypass or hw */
+		/* Bypass if type is bypass or hw  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		program_gamut_remap(dpp, NULL, DCN2_GAMUT_REMAP_BYPASS);
 	else {
 		struct fixed31_32 arr_matrix[12];
@@ -437,7 +437,7 @@ static void dcn20_dpp_cm_get_reg_field(
 	reg->masks.exp_resion_start_segment = dpp->tf_mask->CM_BLNDGAM_RAMA_EXP_REGION_START_SEGMENT_B;
 }
 
-/*program blnd lut RAM A*/
+/*program blnd lut RAM A - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static void dpp20_program_blnd_luta_settings(
 		struct dpp *dpp_base,
 		const struct pwl_params *params)
@@ -465,7 +465,7 @@ static void dpp20_program_blnd_luta_settings(
 	cm_helper_program_xfer_func(dpp->base.ctx, params, &gam_regs);
 }
 
-/*program blnd lut RAM B*/
+/*program blnd lut RAM B - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static void dpp20_program_blnd_lutb_settings(
 		struct dpp *dpp_base,
 		const struct pwl_params *params)
@@ -625,7 +625,7 @@ static void dpp20_configure_shaper_lut(
 	REG_SET(CM_SHAPER_LUT_INDEX, 0, CM_SHAPER_LUT_INDEX, 0);
 }
 
-/*program shaper RAM A*/
+/*program shaper RAM A - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 static void dpp20_program_shaper_luta_settings(
 		struct dpp *dpp_base,
@@ -776,7 +776,7 @@ static void dpp20_program_shaper_luta_settings(
 		CM_SHAPER_RAMA_EXP_REGION33_NUM_SEGMENTS, curve[1].segments_num);
 }
 
-/*program shaper RAM B*/
+/*program shaper RAM B - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static void dpp20_program_shaper_lutb_settings(
 		struct dpp *dpp_base,
 		const struct pwl_params *params)

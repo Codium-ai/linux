@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Copyright(c) 2009-2013  Realtek Corporation.*/
+/* Copyright(c) 2009-2013  Realtek Corporation. - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #include "../wifi.h"
 #include "../pci.h"

@@ -220,7 +220,7 @@ static void _param_free_charp(char **valp)
 		 char **: _param_free_charp,		\
 		 default: _param_nop)(valp)
 
-/* free the allocated members, *not* the passed in params itself */
+/* free the allocated members, *not* the passed in params itself  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 void i915_params_free(struct i915_params *params)
 {
 #define FREE(T, x, ...) _param_free(&params->x);

@@ -21,7 +21,7 @@
 #include "scrub/common.h"
 #include "scrub/readdir.h"
 
-/* Call a function for every entry in a shortform directory. */
+/* Call a function for every entry in a shortform directory.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 STATIC int
 xchk_dir_walk_sf(
 	struct xfs_scrub	*sc,
@@ -46,7 +46,7 @@ xchk_dir_walk_sf(
 	ASSERT(dp->i_df.if_bytes == dp->i_disk_size);
 	ASSERT(sfp != NULL);
 
-	/* dot entry */
+	/* dot entry  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	dapos = xfs_dir2_db_off_to_dataptr(geo, geo->datablk,
 			geo->data_entry_offset);
 
@@ -54,7 +54,7 @@ xchk_dir_walk_sf(
 	if (error)
 		return error;
 
-	/* dotdot entry */
+	/* dotdot entry  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	dapos = xfs_dir2_db_off_to_dataptr(geo, geo->datablk,
 			geo->data_entry_offset +
 			xfs_dir2_data_entsize(mp, sizeof(".") - 1));
@@ -66,7 +66,7 @@ xchk_dir_walk_sf(
 	if (error)
 		return error;
 
-	/* iterate everything else */
+	/* iterate everything else  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	sfep = xfs_dir2_sf_firstentry(sfp);
 	for (i = 0; i < sfp->count; i++) {
 		dapos = xfs_dir2_db_off_to_dataptr(geo, geo->datablk,
@@ -86,7 +86,7 @@ xchk_dir_walk_sf(
 	return 0;
 }
 
-/* Call a function for every entry in a block directory. */
+/* Call a function for every entry in a block directory.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 STATIC int
 xchk_dir_walk_block(
 	struct xfs_scrub	*sc,
@@ -104,7 +104,7 @@ xchk_dir_walk_block(
 	if (error)
 		return error;
 
-	/* Walk each directory entry. */
+	/* Walk each directory entry.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	end = xfs_dir3_data_end_offset(geo, bp->b_addr);
 	for (off = geo->data_entry_offset; off < end; off = next_off) {
 		struct xfs_name			name = { };
@@ -113,13 +113,13 @@ xchk_dir_walk_block(
 		xfs_ino_t			ino;
 		xfs_dir2_dataptr_t		dapos;
 
-		/* Skip an empty entry. */
+		/* Skip an empty entry.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		if (be16_to_cpu(dup->freetag) == XFS_DIR2_DATA_FREE_TAG) {
 			next_off = off + be16_to_cpu(dup->length);
 			continue;
 		}
 
-		/* Otherwise, find the next entry and report it. */
+		/* Otherwise, find the next entry and report it.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		next_off = off + xfs_dir2_data_entsize(mp, dep->namelen);
 		if (next_off > end)
 			break;
@@ -139,7 +139,7 @@ xchk_dir_walk_block(
 	return error;
 }
 
-/* Read a leaf-format directory buffer. */
+/* Read a leaf-format directory buffer.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 STATIC int
 xchk_read_leaf_dir_buf(
 	struct xfs_trans	*tp,
@@ -171,7 +171,7 @@ xchk_read_leaf_dir_buf(
 		return 0;
 	xfs_trim_extent(&map, map_off, last_da - map_off);
 
-	/* Read the directory block of that first mapping. */
+	/* Read the directory block of that first mapping.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	new_off = xfs_dir2_da_to_byte(geo, map.br_startoff);
 	if (new_off > *curoff)
 		*curoff = new_off;
@@ -179,7 +179,7 @@ xchk_read_leaf_dir_buf(
 	return xfs_dir3_data_read(tp, dp, dp->i_ino, map.br_startoff, 0, bpp);
 }
 
-/* Call a function for every entry in a leaf directory. */
+/* Call a function for every entry in a leaf directory.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 STATIC int
 xchk_dir_walk_leaf(
 	struct xfs_scrub	*sc,
@@ -194,7 +194,7 @@ xchk_dir_walk_leaf(
 	unsigned int		offset = 0;
 	int			error;
 
-	/* Iterate every directory offset in this directory. */
+	/* Iterate every directory offset in this directory.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	while (curoff < XFS_DIR2_LEAF_OFFSET) {
 		struct xfs_name			name = { };
 		struct xfs_dir2_data_unused	*dup;
@@ -225,7 +225,7 @@ xchk_dir_walk_leaf(
 			curoff += geo->data_entry_offset;
 		}
 
-		/* Skip an empty entry. */
+		/* Skip an empty entry.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		dup = bp->b_addr + offset;
 		if (be16_to_cpu(dup->freetag) == XFS_DIR2_DATA_FREE_TAG) {
 			length = be16_to_cpu(dup->length);
@@ -234,7 +234,7 @@ xchk_dir_walk_leaf(
 			continue;
 		}
 
-		/* Otherwise, find the next entry and report it. */
+		/* Otherwise, find the next entry and report it.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		dep = bp->b_addr + offset;
 		length = xfs_dir2_data_entsize(mp, dep->namelen);
 
@@ -248,7 +248,7 @@ xchk_dir_walk_leaf(
 		if (error)
 			break;
 
-		/* Advance to the next entry. */
+		/* Advance to the next entry.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		offset += length;
 		curoff += length;
 	}

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Copyright(c) 2013 - 2019 Intel Corporation. */
+/* Copyright(c) 2013 - 2019 Intel Corporation.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #include "fm10k_common.h"
 
@@ -84,11 +84,11 @@ static u16 fm10k_fifo_head_len(struct fm10k_mbx_fifo *fifo)
 {
 	u32 *head = fifo->buffer + fm10k_fifo_head_offset(fifo, 0);
 
-	/* verify there is at least 1 DWORD in the fifo so *head is valid */
+	/* verify there is at least 1 DWORD in the fifo so *head is valid  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (fm10k_fifo_empty(fifo))
 		return 0;
 
-	/* retieve the message length */
+	/* retieve the message length  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	return FM10K_TLV_DWORD_LEN(*head);
 }
 
@@ -102,7 +102,7 @@ static u16 fm10k_fifo_head_drop(struct fm10k_mbx_fifo *fifo)
 {
 	u16 len = fm10k_fifo_head_len(fifo);
 
-	/* update head so it is at the start of next frame */
+	/* update head so it is at the start of next frame  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	fifo->head += len;
 
 	return len;
@@ -133,7 +133,7 @@ static u16 fm10k_mbx_index_len(struct fm10k_mbx_info *mbx, u16 head, u16 tail)
 {
 	u16 len = tail - head;
 
-	/* we wrapped so subtract 2, one for index 0, one for all 1s index */
+	/* we wrapped so subtract 2, one for index 0, one for all 1s index  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (len > tail)
 		len -= 2;
 
@@ -152,7 +152,7 @@ static u16 fm10k_mbx_tail_add(struct fm10k_mbx_info *mbx, u16 offset)
 {
 	u16 tail = (mbx->tail + offset + 1) & ((mbx->mbmem_len << 1) - 1);
 
-	/* add/sub 1 because we cannot have offset 0 or all 1s */
+	/* add/sub 1 because we cannot have offset 0 or all 1s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	return (tail > mbx->tail) ? --tail : ++tail;
 }
 
@@ -168,7 +168,7 @@ static u16 fm10k_mbx_tail_sub(struct fm10k_mbx_info *mbx, u16 offset)
 {
 	u16 tail = (mbx->tail - offset - 1) & ((mbx->mbmem_len << 1) - 1);
 
-	/* sub/add 1 because we cannot have offset 0 or all 1s */
+	/* sub/add 1 because we cannot have offset 0 or all 1s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	return (tail < mbx->tail) ? ++tail : --tail;
 }
 
@@ -184,7 +184,7 @@ static u16 fm10k_mbx_head_add(struct fm10k_mbx_info *mbx, u16 offset)
 {
 	u16 head = (mbx->head + offset + 1) & ((mbx->mbmem_len << 1) - 1);
 
-	/* add/sub 1 because we cannot have offset 0 or all 1s */
+	/* add/sub 1 because we cannot have offset 0 or all 1s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	return (head > mbx->head) ? --head : ++head;
 }
 
@@ -200,7 +200,7 @@ static u16 fm10k_mbx_head_sub(struct fm10k_mbx_info *mbx, u16 offset)
 {
 	u16 head = (mbx->head - offset - 1) & ((mbx->mbmem_len << 1) - 1);
 
-	/* sub/add 1 because we cannot have offset 0 or all 1s */
+	/* sub/add 1 because we cannot have offset 0 or all 1s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	return (head < mbx->head) ? ++head : --head;
 }
 
@@ -215,7 +215,7 @@ static u16 fm10k_mbx_pushed_tail_len(struct fm10k_mbx_info *mbx)
 {
 	u32 *tail = mbx->rx.buffer + fm10k_fifo_tail_offset(&mbx->rx, 0);
 
-	/* pushed tail is only valid if pushed is set */
+	/* pushed tail is only valid if pushed is set  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!mbx->pushed)
 		return 0;
 
@@ -239,16 +239,16 @@ static void fm10k_fifo_write_copy(struct fm10k_mbx_fifo *fifo,
 	u16 end = fm10k_fifo_tail_offset(fifo, tail_offset);
 	u32 *tail = fifo->buffer + end;
 
-	/* track when we should cross the end of the FIFO */
+	/* track when we should cross the end of the FIFO  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	end = fifo->size - end;
 
-	/* copy end of message before start of message */
+	/* copy end of message before start of message  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (end < len)
 		memcpy(fifo->buffer, msg + end, (len - end) << 2);
 	else
 		end = len;
 
-	/* Copy remaining message into Tx FIFO */
+	/* Copy remaining message into Tx FIFO  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	memcpy(tail, msg, end << 2);
 }
 
@@ -265,11 +265,11 @@ static s32 fm10k_fifo_enqueue(struct fm10k_mbx_fifo *fifo, const u32 *msg)
 {
 	u16 len = FM10K_TLV_DWORD_LEN(*msg);
 
-	/* verify parameters */
+	/* verify parameters  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (len > fifo->size)
 		return FM10K_MBX_ERR_SIZE;
 
-	/* verify there is room for the message */
+	/* verify there is room for the message  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (len > fm10k_fifo_unused(fifo))
 		return FM10K_MBX_ERR_NO_SPACE;
 

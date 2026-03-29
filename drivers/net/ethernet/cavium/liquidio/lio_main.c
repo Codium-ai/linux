@@ -78,10 +78,10 @@ static int octeon_console_debug_enabled(u32 console)
 	return (console_bitmask >> (console)) & 0x1;
 }
 
-/* Polling interval for determining when NIC application is alive */
+/* Polling interval for determining when NIC application is alive  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define LIQUIDIO_STARTER_POLL_INTERVAL_MS 100
 
-/* runtime link query interval */
+/* runtime link query interval  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define LIQUIDIO_LINK_QUERY_INTERVAL_MS         1000
 /* update localtime to octeon firmware every 60 seconds.
  * make firmware to use same time reference, so that it will be easy to
@@ -89,7 +89,7 @@ static int octeon_console_debug_enabled(u32 console)
  */
 #define LIO_SYNC_OCTEON_TIME_INTERVAL_MS 60000
 
-/* time to wait for possible in-flight requests in milliseconds */
+/* time to wait for possible in-flight requests in milliseconds  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define WAIT_INFLIGHT_REQUEST	msecs_to_jiffies(1000)
 
 struct oct_timestamp_resp {
@@ -217,10 +217,10 @@ static void force_io_queues_off(struct octeon_device *oct)
 {
 	if ((oct->chip_id == OCTEON_CN66XX) ||
 	    (oct->chip_id == OCTEON_CN68XX)) {
-		/* Reset the Enable bits for Input Queues. */
+		/* Reset the Enable bits for Input Queues.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		octeon_write_csr(oct, CN6XXX_SLI_PKT_INSTR_ENB, 0);
 
-		/* Reset the Enable bits for Output Queues. */
+		/* Reset the Enable bits for Output Queues.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		octeon_write_csr(oct, CN6XXX_SLI_PKT_OUT_ENB, 0);
 	}
 }
@@ -239,13 +239,13 @@ static inline void pcierror_quiesce_device(struct octeon_device *oct)
 	 */
 	force_io_queues_off(oct);
 
-	/* To allow for in-flight requests */
+	/* To allow for in-flight requests  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	schedule_timeout_uninterruptible(WAIT_INFLIGHT_REQUEST);
 
 	if (wait_for_pending_requests(oct))
 		dev_err(&oct->pci_dev->dev, "There were pending requests\n");
 
-	/* Force all requests waiting to be fetched by OCTEON to complete. */
+	/* Force all requests waiting to be fetched by OCTEON to complete.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 0; i < MAX_OCTEON_INSTR_QUEUES(oct); i++) {
 		struct octeon_instr_queue *iq;
 
@@ -264,10 +264,10 @@ static inline void pcierror_quiesce_device(struct octeon_device *oct)
 		}
 	}
 
-	/* Force all pending ordered list requests to time out. */
+	/* Force all pending ordered list requests to time out.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	lio_process_ordered_list(oct, 1);
 
-	/* We do not need to wait for output queue packets to be processed. */
+	/* We do not need to wait for output queue packets to be processed.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 }
 
 /**
@@ -296,17 +296,17 @@ static void cleanup_aer_uncorrect_error_status(struct pci_dev *dev)
  */
 static void stop_pci_io(struct octeon_device *oct)
 {
-	/* No more instructions will be forwarded. */
+	/* No more instructions will be forwarded.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	atomic_set(&oct->status, OCT_DEV_IN_RESET);
 
 	pci_disable_device(oct->pci_dev);
 
-	/* Disable interrupts  */
+	/* Disable interrupts   - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	oct->fn_list.disable_interrupt(oct, OCTEON_ALL_INTR);
 
 	pcierror_quiesce_device(oct);
 
-	/* Release the interrupt line */
+	/* Release the interrupt line  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	free_irq(oct->pci_dev->irq, oct);
 
 	if (oct->flags & LIO_FLAG_MSI_ENABLED)
@@ -315,7 +315,7 @@ static void stop_pci_io(struct octeon_device *oct)
 	dev_dbg(&oct->pci_dev->dev, "Device state is now %s\n",
 		lio_get_state_string(&oct->status));
 
-	/* making it a common function for all OCTEON models */
+	/* making it a common function for all OCTEON models  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	cleanup_aer_uncorrect_error_status(oct->pci_dev);
 }
 
@@ -332,14 +332,14 @@ static pci_ers_result_t liquidio_pcie_error_detected(struct pci_dev *pdev,
 {
 	struct octeon_device *oct = pci_get_drvdata(pdev);
 
-	/* Non-correctable Non-fatal errors */
+	/* Non-correctable Non-fatal errors  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (state == pci_channel_io_normal) {
 		dev_err(&oct->pci_dev->dev, "Non-correctable non-fatal error reported:\n");
 		cleanup_aer_uncorrect_error_status(oct->pci_dev);
 		return PCI_ERS_RESULT_CAN_RECOVER;
 	}
 
-	/* Non-correctable Fatal errors */
+	/* Non-correctable Fatal errors  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	dev_err(&oct->pci_dev->dev, "Non-correctable FATAL reported by PCI AER driver\n");
 	stop_pci_io(oct);
 

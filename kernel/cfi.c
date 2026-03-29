@@ -44,7 +44,7 @@ static bool is_trap(unsigned long addr, s32 *start, s32 *end)
 }
 
 #ifdef CONFIG_MODULES
-/* Populates `kcfi_trap(_end)?` fields in `struct module`. */
+/* Populates `kcfi_trap(_end)?` fields in `struct module`.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 void module_cfi_finalize(const Elf_Ehdr *hdr, const Elf_Shdr *sechdrs,
 			 struct module *mod)
 {

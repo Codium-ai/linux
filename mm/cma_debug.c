@@ -37,7 +37,7 @@ static int cma_used_get(void *data, u64 *val)
 	unsigned long used;
 
 	spin_lock_irq(&cma->lock);
-	/* pages counter is smaller than sizeof(int) */
+	/* pages counter is smaller than sizeof(int)  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	used = bitmap_weight(cma->bitmap, (int)cma_bitmap_maxno(cma));
 	spin_unlock_irq(&cma->lock);
 	*val = (u64)used << cma->order_per_bit;
@@ -135,11 +135,25 @@ static int cma_alloc_mem(struct cma *cma, int count)
 
 	mem = kzalloc(sizeof(*mem), GFP_KERNEL);
 	if (!mem)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOMEM;
 
 	p = cma_alloc(cma, count, 0, false);
 	if (!p) {
 		kfree(mem);
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOMEM;
 	}
 

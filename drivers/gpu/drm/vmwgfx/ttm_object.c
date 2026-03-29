@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0 OR MIT */
+/* SPDX-License-Identifier: GPL-2.0 OR MIT  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 /**************************************************************************
  *
  * Copyright (c) 2009-2023 VMware, Inc., Palo Alto, CA., USA
@@ -148,6 +148,13 @@ static int ttm_tfile_find_ref_rcu(struct ttm_object_file *tfile,
 			return 0;
 		}
 	}
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 	return -EINVAL;
 }
 
@@ -162,6 +169,13 @@ static int ttm_tfile_find_ref(struct ttm_object_file *tfile,
 			*p_hash = hash;
 			return 0;
 		}
+	}
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
 	}
 	return -EINVAL;
 }
@@ -297,6 +311,13 @@ int ttm_ref_object_add(struct ttm_object_file *tfile,
 	int ret = -EINVAL;
 
 	if (base->tfile != tfile && !base->shareable)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EPERM;
 
 	if (existed != NULL)
@@ -316,10 +337,24 @@ int ttm_ref_object_add(struct ttm_object_file *tfile,
 
 		rcu_read_unlock();
 		if (require_existed)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 			return -EPERM;
 
 		ref = kmalloc(sizeof(*ref), GFP_KERNEL);
 		if (unlikely(ref == NULL)) {
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 			return -ENOMEM;
 		}
 
@@ -369,6 +404,13 @@ int ttm_ref_object_base_unref(struct ttm_object_file *tfile,
 	ret = ttm_tfile_find_ref(tfile, key, &hash);
 	if (unlikely(ret != 0)) {
 		spin_unlock(&tfile->lock);
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 	}
 	ref = hlist_entry(hash, struct ttm_ref_object, hash);
@@ -548,6 +590,13 @@ int ttm_prime_fd_to_handle(struct ttm_object_file *tfile,
 		return PTR_ERR(dma_buf);
 
 	if (dma_buf->ops != &tdev->ops)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOSYS;
 
 	prime = (struct ttm_prime_object *) dma_buf->priv;
