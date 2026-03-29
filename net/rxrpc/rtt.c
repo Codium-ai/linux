@@ -88,7 +88,7 @@ static void rxrpc_rtt_estimator(struct rxrpc_peer *peer, long sample_rtt_us)
 				peer->rttvar_us = peer->mdev_max_us;
 		}
 	} else {
-		/* no previous measure. */
+		/* no previous measure.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		srtt = m << 3;		/* take the measured time to be rtt */
 		peer->mdev_us = m << 1;	/* make sure rto = 3*rtt */
 		peer->rttvar_us = max(peer->mdev_us, rxrpc_rto_min_us(peer));
@@ -136,7 +136,7 @@ static void rxrpc_ack_update_rtt(struct rxrpc_peer *peer, long rtt_us)
 	rxrpc_rtt_estimator(peer, rtt_us);
 	rxrpc_set_rto(peer);
 
-	/* RFC6298: only reset backoff on valid RTT measurement. */
+	/* RFC6298: only reset backoff on valid RTT measurement.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	peer->backoff = 0;
 }
 

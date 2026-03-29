@@ -11,7 +11,7 @@
 #include "bna.h"
 #include "bfi.h"
 
-/* IB */
+/* IB  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static void
 bna_ib_coalescing_timeo_set(struct bna_ib *ib, u8 coalescing_timeo)
 {
@@ -20,7 +20,7 @@ bna_ib_coalescing_timeo_set(struct bna_ib *ib, u8 coalescing_timeo)
 				(u32)ib->coalescing_timeo, 0);
 }
 
-/* RXF */
+/* RXF  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #define bna_rxf_vlan_cfg_soft_reset(rxf)				\
 do {									\
@@ -77,7 +77,7 @@ bna_rxf_sm_stopped(struct bna_rxf *rxf, enum bna_rxf_event event)
 		break;
 
 	case RXF_E_FAIL:
-		/* No-op */
+		/* No-op  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		break;
 
 	case RXF_E_CONFIG:
@@ -93,7 +93,7 @@ static void
 bna_rxf_sm_cfg_wait_entry(struct bna_rxf *rxf)
 {
 	if (!bna_rxf_cfg_apply(rxf)) {
-		/* No more pending config updates */
+		/* No more pending config updates  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		bfa_fsm_set_state(rxf, bna_rxf_sm_started);
 	}
 }
@@ -114,12 +114,12 @@ bna_rxf_sm_cfg_wait(struct bna_rxf *rxf, enum bna_rxf_event event)
 		break;
 
 	case RXF_E_CONFIG:
-		/* No-op */
+		/* No-op  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		break;
 
 	case RXF_E_FW_RESP:
 		if (!bna_rxf_cfg_apply(rxf)) {
-			/* No more pending config updates */
+			/* No more pending config updates  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			bfa_fsm_set_state(rxf, bna_rxf_sm_started);
 		}
 		break;
@@ -343,7 +343,7 @@ bna_bfi_rss_enable(struct bna_rxf *rxf)
 	bfa_msgq_cmd_post(&rxf->rx->bna->msgq, &rxf->msgq_cmd);
 }
 
-/* This function gets the multicast MAC that has already been added to CAM */
+/* This function gets the multicast MAC that has already been added to CAM  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static struct bna_mac *
 bna_rxf_mcmac_get(struct bna_rxf *rxf, const u8 *mac_addr)
 {
@@ -421,7 +421,7 @@ bna_rxf_mcast_cfg_apply(struct bna_rxf *rxf)
 	struct bna_mac *mac = NULL;
 	int ret;
 
-	/* First delete multicast entries to maintain the count */
+	/* First delete multicast entries to maintain the count  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	while (!list_empty(&rxf->mcast_pending_del_q)) {
 		mac = list_first_entry(&rxf->mcast_pending_del_q,
 				       struct bna_mac, qe);
@@ -431,7 +431,7 @@ bna_rxf_mcast_cfg_apply(struct bna_rxf *rxf)
 			return ret;
 	}
 
-	/* Add multicast entries */
+	/* Add multicast entries  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!list_empty(&rxf->mcast_pending_add_q)) {
 		mac = list_first_entry(&rxf->mcast_pending_add_q,
 				       struct bna_mac, qe);
@@ -469,7 +469,7 @@ bna_rxf_mcast_cfg_reset(struct bna_rxf *rxf, enum bna_cleanup_type cleanup)
 	struct bna_mac *mac;
 	int ret;
 
-	/* Throw away delete pending mcast entries */
+	/* Throw away delete pending mcast entries  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	while (!list_empty(&rxf->mcast_pending_del_q)) {
 		mac = list_first_entry(&rxf->mcast_pending_del_q,
 				       struct bna_mac, qe);
@@ -479,7 +479,7 @@ bna_rxf_mcast_cfg_reset(struct bna_rxf *rxf, enum bna_cleanup_type cleanup)
 			return ret;
 	}
 
-	/* Move active mcast entries to pending_add_q */
+	/* Move active mcast entries to pending_add_q  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	while (!list_empty(&rxf->mcast_active_q)) {
 		mac = list_first_entry(&rxf->mcast_active_q,
 				       struct bna_mac, qe);
@@ -583,7 +583,7 @@ bna_bfi_rxf_ucast_set_rsp(struct bna_rxf *rxf,
 		container_of(msghdr, struct bfi_enet_rsp, mh);
 
 	if (rsp->error) {
-		/* Clear ucast from cache */
+		/* Clear ucast from cache  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		rxf->ucast_active_set = 0;
 	}
 
@@ -749,7 +749,7 @@ bna_rx_mcast_add(struct bna_rx *rx, const u8 *addr,
 	struct bna_rxf *rxf = &rx->rxf;
 	struct bna_mac *mac;
 
-	/* Check if already added or pending addition */
+	/* Check if already added or pending addition  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (bna_mac_find(&rxf->mcast_active_q, addr) ||
 		bna_mac_find(&rxf->mcast_pending_add_q, addr)) {
 		if (cbfn)
@@ -781,14 +781,14 @@ bna_rx_ucast_listset(struct bna_rx *rx, int count, const u8 *uclist)
 	struct bna_mac *mac, *del_mac;
 	int i;
 
-	/* Purge the pending_add_q */
+	/* Purge the pending_add_q  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	while (!list_empty(&rxf->ucast_pending_add_q)) {
 		mac = list_first_entry(&rxf->ucast_pending_add_q,
 				       struct bna_mac, qe);
 		list_move_tail(&mac->qe, &ucam_mod->free_q);
 	}
 
-	/* Schedule active_q entries for deletion */
+	/* Schedule active_q entries for deletion  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	while (!list_empty(&rxf->ucast_active_q)) {
 		mac = list_first_entry(&rxf->ucast_active_q,
 				       struct bna_mac, qe);

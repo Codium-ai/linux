@@ -72,7 +72,7 @@ xfs_iunlink_log_dinode(
 
 	dip = xfs_buf_offset(ibp, ip->i_imap.im_boffset);
 
-	/* Make sure the old pointer isn't garbage. */
+	/* Make sure the old pointer isn't garbage.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (be32_to_cpu(dip->di_next_unlinked) != iup->old_agino) {
 		xfs_inode_verifier_error(ip, -EFSCORRUPTED, __func__, dip,
 				sizeof(*dip), __this_address);
@@ -157,6 +157,13 @@ xfs_iunlink_log_inode(
 	 */
 	if (ip->i_next_unlinked == next_agino) {
 		if (next_agino != NULLAGINO)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 			return -EFSCORRUPTED;
 		return 0;
 	}

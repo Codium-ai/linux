@@ -115,6 +115,13 @@ int xe_sriov_init(struct xe_device *xe)
 	xe_assert(xe, !xe->sriov.wq);
 	xe->sriov.wq = alloc_workqueue("xe-sriov-wq", 0, 0);
 	if (!xe->sriov.wq)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOMEM;
 
 	return drmm_add_action_or_reset(&xe->drm, fini_sriov, xe);

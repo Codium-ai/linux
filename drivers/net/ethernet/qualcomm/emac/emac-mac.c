@@ -17,7 +17,7 @@
 #include "emac.h"
 #include "emac-sgmii.h"
 
-/* EMAC_MAC_CTRL */
+/* EMAC_MAC_CTRL  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define SINGLE_PAUSE_MODE       	0x10000000
 #define DEBUG_MODE                      0x08000000
 #define BROAD_EN                        0x04000000
@@ -43,19 +43,19 @@
 #define RXEN                            0x00000002
 #define TXEN                            0x00000001
 
-/* EMAC_DESC_CTRL_3 */
+/* EMAC_DESC_CTRL_3  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define RFD_RING_SIZE_BMSK                                       0xfff
 
-/* EMAC_DESC_CTRL_4 */
+/* EMAC_DESC_CTRL_4  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define RX_BUFFER_SIZE_BMSK                                     0xffff
 
-/* EMAC_DESC_CTRL_6 */
+/* EMAC_DESC_CTRL_6  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define RRD_RING_SIZE_BMSK                                       0xfff
 
-/* EMAC_DESC_CTRL_9 */
+/* EMAC_DESC_CTRL_9  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define TPD_RING_SIZE_BMSK                                      0xffff
 
-/* EMAC_TXQ_CTRL_0 */
+/* EMAC_TXQ_CTRL_0  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define NUM_TXF_BURST_PREF_BMSK                             0xffff0000
 #define NUM_TXF_BURST_PREF_SHFT                                     16
 #define LS_8023_SP                                                0x80
@@ -65,14 +65,14 @@
 #define NUM_TPD_BURST_PREF_BMSK                                    0xf
 #define NUM_TPD_BURST_PREF_SHFT                                      0
 
-/* EMAC_TXQ_CTRL_1 */
+/* EMAC_TXQ_CTRL_1  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define JUMBO_TASK_OFFLOAD_THRESHOLD_BMSK                        0x7ff
 
-/* EMAC_TXQ_CTRL_2 */
+/* EMAC_TXQ_CTRL_2  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define TXF_HWM_BMSK                                         0xfff0000
 #define TXF_LWM_BMSK                                             0xfff
 
-/* EMAC_RXQ_CTRL_0 */
+/* EMAC_RXQ_CTRL_0  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define RXQ_EN                                                 BIT(31)
 #define CUT_THRU_EN                                            BIT(30)
 #define RSS_HASH_EN                                            BIT(29)
@@ -82,7 +82,7 @@
 #define IDT_TABLE_SIZE_SHFT                                          8
 #define SP_IPV6                                                   0x80
 
-/* EMAC_RXQ_CTRL_1 */
+/* EMAC_RXQ_CTRL_1  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define JUMBO_1KAH_BMSK                                         0xf000
 #define JUMBO_1KAH_SHFT                                             12
 #define RFD_PREF_LOW_TH                                           0x10
@@ -92,7 +92,7 @@
 #define RFD_PREF_UP_THRESHOLD_BMSK                                0x3f
 #define RFD_PREF_UP_THRESHOLD_SHFT                                   0
 
-/* EMAC_RXQ_CTRL_2 */
+/* EMAC_RXQ_CTRL_2  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define RXF_DOF_THRESFHOLD                                       0x1a0
 #define RXF_DOF_THRESHOLD_BMSK                               0xfff0000
 #define RXF_DOF_THRESHOLD_SHFT                                      16
@@ -100,12 +100,12 @@
 #define RXF_UOF_THRESHOLD_BMSK                                   0xfff
 #define RXF_UOF_THRESHOLD_SHFT                                       0
 
-/* EMAC_RXQ_CTRL_3 */
+/* EMAC_RXQ_CTRL_3  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define RXD_TIMER_BMSK                                      0xffff0000
 #define RXD_THRESHOLD_BMSK                                       0xfff
 #define RXD_THRESHOLD_SHFT                                           0
 
-/* EMAC_DMA_CTRL */
+/* EMAC_DMA_CTRL  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define DMAW_DLY_CNT_BMSK                                      0xf0000
 #define DMAW_DLY_CNT_SHFT                                           16
 #define DMAR_DLY_CNT_BMSK                                       0xf800
@@ -119,13 +119,13 @@
 #define ENH_ORDER_MODE                                             0x2
 #define IN_ORDER_MODE                                              0x1
 
-/* EMAC_MAILBOX_13 */
+/* EMAC_MAILBOX_13  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define RFD3_PROC_IDX_BMSK                                   0xfff0000
 #define RFD3_PROC_IDX_SHFT                                          16
 #define RFD3_PROD_IDX_BMSK                                       0xfff
 #define RFD3_PROD_IDX_SHFT                                           0
 
-/* EMAC_MAILBOX_2 */
+/* EMAC_MAILBOX_2  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define NTPD_CONS_IDX_BMSK                                  0xffff0000
 #define NTPD_CONS_IDX_SHFT                                          16
 

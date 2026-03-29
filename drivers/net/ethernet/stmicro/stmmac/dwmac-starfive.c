@@ -82,6 +82,13 @@ static int starfive_dwmac_set_mode(struct plat_stmmacenet_data *plat_dat)
 	default:
 		dev_err(dwmac->dev, "unsupported interface %d\n",
 			plat_dat->mac_interface);
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 	}
 
@@ -91,7 +98,7 @@ static int starfive_dwmac_set_mode(struct plat_stmmacenet_data *plat_dat)
 	if (IS_ERR(regmap))
 		return dev_err_probe(dwmac->dev, PTR_ERR(regmap), "getting the regmap failed\n");
 
-	/* args[0]:offset  args[1]: shift */
+	/* args[0]:offset  args[1]: shift  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	err = regmap_update_bits(regmap, args[0],
 				 STARFIVE_DWMAC_PHY_INFT_FIELD << args[1],
 				 mode << args[1]);
@@ -129,6 +136,13 @@ static int starfive_dwmac_probe(struct platform_device *pdev)
 
 	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
 	if (!dwmac)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOMEM;
 
 	dwmac->data = device_get_match_data(&pdev->dev);

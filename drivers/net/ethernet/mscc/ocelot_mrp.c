@@ -56,6 +56,13 @@ static int ocelot_mrp_redirect_add_vcap(struct ocelot *ocelot, int src_port,
 
 	filter = kzalloc(sizeof(*filter), GFP_KERNEL);
 	if (!filter)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOMEM;
 
 	filter->key_type = OCELOT_VCAP_KEY_ETYPE;
@@ -127,6 +134,13 @@ int ocelot_mrp_add(struct ocelot *ocelot, int port,
 	struct net_device *dev;
 
 	if (!ocelot_port)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	priv = container_of(ocelot_port, struct ocelot_port_private, port);
@@ -147,6 +161,13 @@ int ocelot_mrp_del(struct ocelot *ocelot, int port,
 	struct ocelot_port *ocelot_port = ocelot->ports[port];
 
 	if (!ocelot_port)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	if (ocelot_port->mrp_ring_id != mrp->ring_id)
@@ -166,9 +187,23 @@ int ocelot_mrp_add_ring_role(struct ocelot *ocelot, int port,
 	int err;
 
 	if (!ocelot_port)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	if (mrp->ring_role != BR_MRP_RING_ROLE_MRC && !mrp->sw_backup)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	if (ocelot_port->mrp_ring_id != mrp->ring_id)
@@ -181,6 +216,13 @@ int ocelot_mrp_add_ring_role(struct ocelot *ocelot, int port,
 
 	dst_port = ocelot_mrp_find_partner_port(ocelot, ocelot_port);
 	if (dst_port == -1)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 
 	err = ocelot_mrp_redirect_add_vcap(ocelot, port, dst_port);
@@ -205,9 +247,23 @@ int ocelot_mrp_del_ring_role(struct ocelot *ocelot, int port,
 	int err, i;
 
 	if (!ocelot_port)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	if (mrp->ring_role != BR_MRP_RING_ROLE_MRC && !mrp->sw_backup)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EOPNOTSUPP;
 
 	if (ocelot_port->mrp_ring_id != mrp->ring_id)

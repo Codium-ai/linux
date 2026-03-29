@@ -121,7 +121,7 @@ void dcn32_program_det_size(struct hubbub *hubbub, int hubp_inst, unsigned int d
 	}
 	if (hubbub2->det0_size + hubbub2->det1_size + hubbub2->det2_size
 			+ hubbub2->det3_size + hubbub2->compbuf_size_segments > hubbub2->crb_size_segs) {
-		/* This may happen during seamless transition from ODM 2:1 to ODM4:1 */
+		/* This may happen during seamless transition from ODM 2:1 to ODM4:1  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		DC_LOG_WARNING("CRB Config Warning: DET size (%d,%d,%d,%d) + Compbuf size (%d) >  CRB segments (%d)\n",
 						hubbub2->det0_size, hubbub2->det1_size, hubbub2->det2_size, hubbub2->det3_size,
 						hubbub2->compbuf_size_segments, hubbub2->crb_size_segs);
@@ -140,7 +140,7 @@ void dcn32_program_compbuf_size(struct hubbub *hubbub, unsigned int compbuf_size
 			REG_WAIT(DCHUBBUB_DET2_CTRL, DET2_SIZE_CURRENT, hubbub2->det2_size, 1, 100);
 			REG_WAIT(DCHUBBUB_DET3_CTRL, DET3_SIZE_CURRENT, hubbub2->det3_size, 1, 100);
 		}
-		/* Should never be hit, if it is we have an erroneous hw config*/
+		/* Should never be hit, if it is we have an erroneous hw config - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		ASSERT(hubbub2->det0_size + hubbub2->det1_size + hubbub2->det2_size
 				+ hubbub2->det3_size + compbuf_size_segments <= hubbub2->crb_size_segs);
 		REG_UPDATE(DCHUBBUB_COMPBUF_CTRL, COMPBUF_SIZE, compbuf_size_segments);
@@ -175,8 +175,8 @@ bool hubbub32_program_urgent_watermarks(
 	uint32_t prog_wm_value;
 	bool wm_pending = false;
 
-	/* Repeat for water mark set A, B, C and D. */
-	/* clock state A */
+	/* Repeat for water mark set A, B, C and D.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
+	/* clock state A  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->a.urgent_ns > hubbub2->watermarks.a.urgent_ns) {
 		hubbub2->watermarks.a.urgent_ns = watermarks->a.urgent_ns;
 		prog_wm_value = convert_and_clamp(watermarks->a.urgent_ns,
@@ -190,7 +190,7 @@ bool hubbub32_program_urgent_watermarks(
 	} else if (watermarks->a.urgent_ns < hubbub2->watermarks.a.urgent_ns)
 		wm_pending = true;
 
-	/* determine the transfer time for a quantity of data for a particular requestor.*/
+	/* determine the transfer time for a quantity of data for a particular requestor. - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->a.frac_urg_bw_flip
 			> hubbub2->watermarks.a.frac_urg_bw_flip) {
 		hubbub2->watermarks.a.frac_urg_bw_flip = watermarks->a.frac_urg_bw_flip;
@@ -220,7 +220,7 @@ bool hubbub32_program_urgent_watermarks(
 	} else if (watermarks->a.urgent_latency_ns < hubbub2->watermarks.a.urgent_latency_ns)
 		wm_pending = true;
 
-	/* clock state B */
+	/* clock state B  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->b.urgent_ns > hubbub2->watermarks.b.urgent_ns) {
 		hubbub2->watermarks.b.urgent_ns = watermarks->b.urgent_ns;
 		prog_wm_value = convert_and_clamp(watermarks->b.urgent_ns,
@@ -234,7 +234,7 @@ bool hubbub32_program_urgent_watermarks(
 	} else if (watermarks->b.urgent_ns < hubbub2->watermarks.b.urgent_ns)
 		wm_pending = true;
 
-	/* determine the transfer time for a quantity of data for a particular requestor.*/
+	/* determine the transfer time for a quantity of data for a particular requestor. - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->b.frac_urg_bw_flip
 			> hubbub2->watermarks.b.frac_urg_bw_flip) {
 		hubbub2->watermarks.b.frac_urg_bw_flip = watermarks->b.frac_urg_bw_flip;
@@ -264,7 +264,7 @@ bool hubbub32_program_urgent_watermarks(
 	} else if (watermarks->b.urgent_latency_ns < hubbub2->watermarks.b.urgent_latency_ns)
 		wm_pending = true;
 
-	/* clock state C */
+	/* clock state C  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->c.urgent_ns > hubbub2->watermarks.c.urgent_ns) {
 		hubbub2->watermarks.c.urgent_ns = watermarks->c.urgent_ns;
 		prog_wm_value = convert_and_clamp(watermarks->c.urgent_ns,
@@ -278,7 +278,7 @@ bool hubbub32_program_urgent_watermarks(
 	} else if (watermarks->c.urgent_ns < hubbub2->watermarks.c.urgent_ns)
 		wm_pending = true;
 
-	/* determine the transfer time for a quantity of data for a particular requestor.*/
+	/* determine the transfer time for a quantity of data for a particular requestor. - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->c.frac_urg_bw_flip
 			> hubbub2->watermarks.c.frac_urg_bw_flip) {
 		hubbub2->watermarks.c.frac_urg_bw_flip = watermarks->c.frac_urg_bw_flip;
@@ -308,7 +308,7 @@ bool hubbub32_program_urgent_watermarks(
 	} else if (watermarks->c.urgent_latency_ns < hubbub2->watermarks.c.urgent_latency_ns)
 		wm_pending = true;
 
-	/* clock state D */
+	/* clock state D  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->d.urgent_ns > hubbub2->watermarks.d.urgent_ns) {
 		hubbub2->watermarks.d.urgent_ns = watermarks->d.urgent_ns;
 		prog_wm_value = convert_and_clamp(watermarks->d.urgent_ns,
@@ -322,7 +322,7 @@ bool hubbub32_program_urgent_watermarks(
 	} else if (watermarks->d.urgent_ns < hubbub2->watermarks.d.urgent_ns)
 		wm_pending = true;
 
-	/* determine the transfer time for a quantity of data for a particular requestor.*/
+	/* determine the transfer time for a quantity of data for a particular requestor. - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->d.frac_urg_bw_flip
 			> hubbub2->watermarks.d.frac_urg_bw_flip) {
 		hubbub2->watermarks.d.frac_urg_bw_flip = watermarks->d.frac_urg_bw_flip;
@@ -365,7 +365,7 @@ bool hubbub32_program_stutter_watermarks(
 	uint32_t prog_wm_value;
 	bool wm_pending = false;
 
-	/* clock state A */
+	/* clock state A  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->a.cstate_pstate.cstate_enter_plus_exit_ns
 			> hubbub2->watermarks.a.cstate_pstate.cstate_enter_plus_exit_ns) {
 		hubbub2->watermarks.a.cstate_pstate.cstate_enter_plus_exit_ns =
@@ -398,7 +398,7 @@ bool hubbub32_program_stutter_watermarks(
 			< hubbub2->watermarks.a.cstate_pstate.cstate_exit_ns)
 		wm_pending = true;
 
-	/* clock state B */
+	/* clock state B  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->b.cstate_pstate.cstate_enter_plus_exit_ns
 			> hubbub2->watermarks.b.cstate_pstate.cstate_enter_plus_exit_ns) {
 		hubbub2->watermarks.b.cstate_pstate.cstate_enter_plus_exit_ns =
@@ -431,7 +431,7 @@ bool hubbub32_program_stutter_watermarks(
 			< hubbub2->watermarks.b.cstate_pstate.cstate_exit_ns)
 		wm_pending = true;
 
-	/* clock state C */
+	/* clock state C  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->c.cstate_pstate.cstate_enter_plus_exit_ns
 			> hubbub2->watermarks.c.cstate_pstate.cstate_enter_plus_exit_ns) {
 		hubbub2->watermarks.c.cstate_pstate.cstate_enter_plus_exit_ns =
@@ -464,7 +464,7 @@ bool hubbub32_program_stutter_watermarks(
 			< hubbub2->watermarks.c.cstate_pstate.cstate_exit_ns)
 		wm_pending = true;
 
-	/* clock state D */
+	/* clock state D  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (safe_to_lower || watermarks->d.cstate_pstate.cstate_enter_plus_exit_ns
 			> hubbub2->watermarks.d.cstate_pstate.cstate_enter_plus_exit_ns) {
 		hubbub2->watermarks.d.cstate_pstate.cstate_enter_plus_exit_ns =

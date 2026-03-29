@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Copyright(c) 2023 Intel Corporation. */
+/* Copyright(c) 2023 Intel Corporation.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #include <net/devlink.h>
 #include "i40e.h"

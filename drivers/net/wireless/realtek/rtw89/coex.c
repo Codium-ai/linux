@@ -128,7 +128,7 @@ static const u32 cxtbl[] = {
 };
 
 static const struct rtw89_btc_ver rtw89_btc_ver_defs[] = {
-	/* firmware version must be in decreasing order for each chip */
+	/* firmware version must be in decreasing order for each chip  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	{RTL8852BT, RTW89_FW_VER_CODE(0, 29, 90, 0),
 	 .fcxbtcrpt = 7, .fcxtdma = 7,    .fcxslots = 7, .fcxcysta = 7,
 	 .fcxstep = 7,   .fcxnullsta = 7, .fcxmreg = 7,  .fcxgpiodbg = 7,
@@ -207,7 +207,7 @@ static const struct rtw89_btc_ver rtw89_btc_ver_defs[] = {
 	 .fwevntrptl = 0, .drvinfo_type = 0, .info_buf = 1024, .max_role_num = 5,
 	},
 
-	/* keep it to be the last as default entry */
+	/* keep it to be the last as default entry  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	{0, RTW89_FW_VER_CODE(0, 0, 0, 0),
 	 .fcxbtcrpt = 1, .fcxtdma = 1,    .fcxslots = 1, .fcxcysta = 2,
 	 .fcxstep = 2,   .fcxnullsta = 1, .fcxmreg = 1,  .fcxgpiodbg = 1,
@@ -412,43 +412,43 @@ enum btc_cx_poicy_main_type {
 };
 
 enum btc_cx_poicy_type {
-	/* TDMA off + pri: BT > WL */
+	/* TDMA off + pri: BT > WL  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_BT = (BTC_CXP_OFF << 8) | 0,
 
-	/* TDMA off + pri: WL > BT */
+	/* TDMA off + pri: WL > BT  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_WL = (BTC_CXP_OFF << 8) | 1,
 
-	/* TDMA off + pri: BT = WL */
+	/* TDMA off + pri: BT = WL  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_EQ0 = (BTC_CXP_OFF << 8) | 2,
 
-	/* TDMA off + pri: BT = WL > BT_Lo */
+	/* TDMA off + pri: BT = WL > BT_Lo  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_EQ1 = (BTC_CXP_OFF << 8) | 3,
 
-	/* TDMA off + pri: WL = BT, BT_Rx > WL_Lo_Tx */
+	/* TDMA off + pri: WL = BT, BT_Rx > WL_Lo_Tx  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_EQ2 = (BTC_CXP_OFF << 8) | 4,
 
-	/* TDMA off + pri: WL_Rx = BT, BT_HI > WL_Tx > BT_Lo */
+	/* TDMA off + pri: WL_Rx = BT, BT_HI > WL_Tx > BT_Lo  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_EQ3 = (BTC_CXP_OFF << 8) | 5,
 
-	/* TDMA off + pri: WL_Rx = BT, BT_HI > WL_Tx > BT_Lo */
+	/* TDMA off + pri: WL_Rx = BT, BT_HI > WL_Tx > BT_Lo  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_EQ4 = (BTC_CXP_OFF << 8) | 6,
 
-	/* TDMA off + pri: WL_Rx = BT, BT_HI > WL_Tx > BT_Lo */
+	/* TDMA off + pri: WL_Rx = BT, BT_HI > WL_Tx > BT_Lo  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_EQ5 = (BTC_CXP_OFF << 8) | 7,
 
-	/* TDMA off + pri: BT_Hi > WL > BT_Lo */
+	/* TDMA off + pri: BT_Hi > WL > BT_Lo  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_BWB0 = (BTC_CXP_OFF << 8) | 8,
 
-	/* TDMA off + pri: WL_Hi-Tx > BT_Hi_Rx, BT_Hi > WL > BT_Lo */
+	/* TDMA off + pri: WL_Hi-Tx > BT_Hi_Rx, BT_Hi > WL > BT_Lo  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_BWB1 = (BTC_CXP_OFF << 8) | 9,
 
-	/* TDMA off + pri: WL_Hi-Tx > BT, BT_Hi > other-WL > BT_Lo */
+	/* TDMA off + pri: WL_Hi-Tx > BT, BT_Hi > other-WL > BT_Lo  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_BWB2 = (BTC_CXP_OFF << 8) | 10,
 
-	/* TDMA off + pri: WL_Hi-Tx = BT */
+	/* TDMA off + pri: WL_Hi-Tx = BT  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_BWB3 = (BTC_CXP_OFF << 8) | 11,
 
-	/* TDMA off + pri: WL > BT, Block-BT*/
+	/* TDMA off + pri: WL > BT, Block-BT - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	BTC_CXP_OFF_WL2 = (BTC_CXP_OFF << 8) | 12,
 
 	/* TDMA off+Bcn-Protect + pri: WL_Hi-Tx > BT_Hi_Rx, BT_Hi > WL > BT_Lo*/

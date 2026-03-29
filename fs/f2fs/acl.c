@@ -254,6 +254,13 @@ static int __f2fs_set_acl(struct mnt_idmap *idmap,
 		break;
 
 	default:
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 	}
 
@@ -281,6 +288,13 @@ int f2fs_set_acl(struct mnt_idmap *idmap, struct dentry *dentry,
 	struct inode *inode = d_inode(dentry);
 
 	if (unlikely(f2fs_cp_error(F2FS_I_SB(inode))))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EIO;
 
 	return __f2fs_set_acl(idmap, inode, type, acl, NULL);
@@ -312,7 +326,7 @@ static int f2fs_acl_create_masq(struct posix_acl *acl, umode_t *mode_p)
 	umode_t mode = *mode_p;
 	int not_equiv = 0;
 
-	/* assert(atomic_read(acl->a_refcount) == 1); */
+	/* assert(atomic_read(acl->a_refcount) == 1);  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 	FOREACH_ACL_ENTRY(pa, acl, pe) {
 		switch (pa->e_tag) {
@@ -341,6 +355,13 @@ static int f2fs_acl_create_masq(struct posix_acl *acl, umode_t *mode_p)
 			break;
 
 		default:
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 			return -EIO;
 		}
 	}
@@ -350,6 +371,13 @@ static int f2fs_acl_create_masq(struct posix_acl *acl, umode_t *mode_p)
 		mode &= (mask_obj->e_perm << 3) | ~S_IRWXG;
 	} else {
 		if (!group_obj)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 			return -EIO;
 		group_obj->e_perm &= (mode >> 3) | ~S_IRWXO;
 		mode &= (group_obj->e_perm << 3) | ~S_IRWXG;

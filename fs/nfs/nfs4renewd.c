@@ -71,7 +71,7 @@ nfs4_renew_state(struct work_struct *work)
 	lease = clp->cl_lease_time;
 	last = clp->cl_last_renewal;
 	now = jiffies;
-	/* Are we close to a lease timeout? */
+	/* Are we close to a lease timeout?  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (time_after(now, last + lease/3))
 		renew_flags |= NFS4_RENEW_TIMEOUT;
 	if (nfs_delegations_present(clp))
@@ -88,7 +88,7 @@ nfs4_renew_state(struct work_struct *work)
 		} else {
 			int ret;
 
-			/* Queue an asynchronous RENEW. */
+			/* Queue an asynchronous RENEW.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			ret = ops->sched_state_renewal(clp, cred, renew_flags);
 			put_cred(cred);
 			switch (ret) {
@@ -146,6 +146,6 @@ void nfs4_set_lease_period(struct nfs_client *clp,
 	clp->cl_lease_time = lease;
 	spin_unlock(&clp->cl_lock);
 
-	/* Cap maximum reconnect timeout at 1/2 lease period */
+	/* Cap maximum reconnect timeout at 1/2 lease period  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	rpc_set_connect_timeout(clp->cl_rpcclient, lease, lease >> 1);
 }

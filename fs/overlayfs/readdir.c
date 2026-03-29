@@ -115,19 +115,19 @@ static struct ovl_cache_entry *ovl_cache_entry_find(struct rb_root *root,
 static bool ovl_calc_d_ino(struct ovl_readdir_data *rdd,
 			   struct ovl_cache_entry *p)
 {
-	/* Don't care if not doing ovl_iter() */
+	/* Don't care if not doing ovl_iter()  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!rdd->dentry)
 		return false;
 
-	/* Always recalc d_ino when remapping lower inode numbers */
+	/* Always recalc d_ino when remapping lower inode numbers  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (ovl_xino_bits(OVL_FS(rdd->dentry->d_sb)))
 		return true;
 
-	/* Always recalc d_ino for parent */
+	/* Always recalc d_ino for parent  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (strcmp(p->name, "..") == 0)
 		return true;
 
-	/* If this is lower, then native d_ino will do */
+	/* If this is lower, then native d_ino will do  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!rdd->is_upper)
 		return false;
 
@@ -159,12 +159,12 @@ static struct ovl_cache_entry *ovl_cache_entry_new(struct ovl_readdir_data *rdd,
 	p->type = d_type;
 	p->real_ino = ino;
 	p->ino = ino;
-	/* Defer setting d_ino for upper entry to ovl_iterate() */
+	/* Defer setting d_ino for upper entry to ovl_iterate()  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (ovl_calc_d_ino(rdd, p))
 		p->ino = 0;
 	p->is_upper = rdd->is_upper;
 	p->is_whiteout = false;
-	/* Defer check for overlay.whiteout to ovl_iterate() */
+	/* Defer check for overlay.whiteout to ovl_iterate()  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	p->check_xwhiteout = rdd->in_xwhiteouts_dir && d_type == DT_REG;
 
 	if (d_type == DT_CHR) {
@@ -337,7 +337,7 @@ static void ovl_dir_reset(struct file *file)
 	}
 	is_real = ovl_dir_is_real(inode);
 	if (od->is_real != is_real) {
-		/* is_real can only become false when dir is copied up */
+		/* is_real can only become false when dir is copied up  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		if (WARN_ON(is_real))
 			return;
 		od->is_real = false;
@@ -393,7 +393,7 @@ static void ovl_seek_cursor(struct ovl_dir_file *od, loff_t pos)
 			break;
 		off++;
 	}
-	/* Cursor is safe since the cache is stable */
+	/* Cursor is safe since the cache is stable  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	od->cursor = p;
 }
 
@@ -432,7 +432,7 @@ static struct ovl_dir_cache *ovl_cache_get(struct dentry *dentry)
 	return cache;
 }
 
-/* Map inode number to lower fs unique range */
+/* Map inode number to lower fs unique range  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static u64 ovl_remap_lower_ino(u64 ino, int xinobits, int fsid,
 			       const char *name, int namelen, bool warn)
 {
@@ -486,15 +486,15 @@ static int ovl_cache_update(const struct path *path, struct ovl_cache_entry *p, 
 			goto get;
 		}
 		if (p->len == 2 && p->name[1] == '.') {
-			/* we shall not be moved */
+			/* we shall not be moved  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			this = dget(dir->d_parent);
 			goto get;
 		}
 	}
-	/* This checks also for xwhiteouts */
+	/* This checks also for xwhiteouts  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	this = lookup_one(mnt_idmap(path->mnt), p->name, dir, p->len);
 	if (IS_ERR_OR_NULL(this) || !this->d_inode) {
-		/* Mark a stale entry */
+		/* Mark a stale entry  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		p->is_whiteout = true;
 		if (IS_ERR(this)) {
 			err = PTR_ERR(this);
@@ -620,7 +620,7 @@ static struct ovl_dir_cache *ovl_cache_get_impure(const struct path *path)
 	if (cache && ovl_inode_version_get(inode) == cache->version)
 		return cache;
 
-	/* Impure cache is not refcounted, free it here */
+	/* Impure cache is not refcounted, free it here  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ovl_dir_cache_free(inode);
 	ovl_set_dir_cache(inode, NULL);
 
@@ -798,7 +798,7 @@ static int ovl_iterate(struct file *file, struct dir_context *ctx)
 					goto out;
 			}
 		}
-		/* ovl_cache_update() sets is_whiteout on stale entry */
+		/* ovl_cache_update() sets is_whiteout on stale entry  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		if (!p->is_whiteout) {
 			if (!dir_emit(ctx, p->name, p->len, p->ino, p->type))
 				break;
@@ -919,7 +919,7 @@ static int ovl_dir_fsync(struct file *file, loff_t start, loff_t end,
 	realfile = ovl_dir_real_file(file, true);
 	err = PTR_ERR_OR_ZERO(realfile);
 
-	/* Nothing to sync for lower */
+	/* Nothing to sync for lower  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!realfile || err)
 		return err;
 

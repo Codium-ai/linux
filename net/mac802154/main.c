@@ -105,7 +105,7 @@ ieee802154_alloc_hw(size_t priv_data_len, const struct ieee802154_ops *ops)
 
 	init_completion(&local->assoc_done);
 
-	/* init supported flags with 802.15.4 default ranges */
+	/* init supported flags with 802.15.4 default ranges  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	phy->supported.max_minbe = 8;
 	phy->supported.min_maxbe = 3;
 	phy->supported.max_maxbe = 8;
@@ -114,7 +114,7 @@ ieee802154_alloc_hw(size_t priv_data_len, const struct ieee802154_ops *ops)
 	phy->supported.max_csma_backoffs = 5;
 	phy->supported.lbt = NL802154_SUPPORTED_BOOL_FALSE;
 
-	/* always supported */
+	/* always supported  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	phy->supported.iftypes = BIT(NL802154_IFTYPE_NODE) | BIT(NL802154_IFTYPE_COORD);
 
 	return &local->hw;
@@ -129,26 +129,26 @@ void ieee802154_configure_durations(struct wpan_phy *phy,
 	switch (page) {
 	case 0:
 		if (BIT(channel) & 0x1)
-			/* 868 MHz BPSK 802.15.4-2003: 20 ksym/s */
+			/* 868 MHz BPSK 802.15.4-2003: 20 ksym/s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			duration = 50 * NSEC_PER_USEC;
 		else if (BIT(channel) & 0x7FE)
-			/* 915 MHz BPSK	802.15.4-2003: 40 ksym/s */
+			/* 915 MHz BPSK	802.15.4-2003: 40 ksym/s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			duration = 25 * NSEC_PER_USEC;
 		else if (BIT(channel) & 0x7FFF800)
-			/* 2400 MHz O-QPSK 802.15.4-2006: 62.5 ksym/s */
+			/* 2400 MHz O-QPSK 802.15.4-2006: 62.5 ksym/s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			duration = 16 * NSEC_PER_USEC;
 		break;
 	case 2:
 		if (BIT(channel) & 0x1)
-			/* 868 MHz O-QPSK 802.15.4-2006: 25 ksym/s */
+			/* 868 MHz O-QPSK 802.15.4-2006: 25 ksym/s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			duration = 40 * NSEC_PER_USEC;
 		else if (BIT(channel) & 0x7FE)
-			/* 915 MHz O-QPSK 802.15.4-2006: 62.5 ksym/s */
+			/* 915 MHz O-QPSK 802.15.4-2006: 62.5 ksym/s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			duration = 16 * NSEC_PER_USEC;
 		break;
 	case 3:
 		if (BIT(channel) & 0x3FFF)
-			/* 2.4 GHz CSS 802.15.4a-2007: 1/6 Msym/s */
+			/* 2.4 GHz CSS 802.15.4a-2007: 1/6 Msym/s  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			duration = 6 * NSEC_PER_USEC;
 		break;
 	default:

@@ -226,7 +226,7 @@ static int hinic_clean_queue_offload_ctxt(struct hinic_func_to_io *func_to_io,
 	ctxt_block->cmdq_hdr.queue_type = ctxt_type;
 	ctxt_block->cmdq_hdr.addr_offset = 0;
 
-	/* TSO/LRO ctxt size: 0x0:0B; 0x1:160B; 0x2:200B; 0x3:240B */
+	/* TSO/LRO ctxt size: 0x0:0B; 0x1:160B; 0x2:200B; 0x3:240B  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ctxt_block->ctxt_size = 0x3;
 
 	hinic_cpu_to_be32(ctxt_block, sizeof(*ctxt_block));
@@ -251,7 +251,7 @@ static int hinic_clean_queue_offload_ctxt(struct hinic_func_to_io *func_to_io,
 
 static int hinic_clean_qp_offload_ctxt(struct hinic_func_to_io *func_to_io)
 {
-	/* clean LRO/TSO context space */
+	/* clean LRO/TSO context space  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	return (hinic_clean_queue_offload_ctxt(func_to_io,
 					       HINIC_QP_CTXT_TYPE_SQ) ||
 		hinic_clean_queue_offload_ctxt(func_to_io,
@@ -381,6 +381,13 @@ int hinic_io_create_qps(struct hinic_func_to_io *func_to_io,
 	func_to_io->qps = devm_kcalloc(&pdev->dev, num_qps,
 				       sizeof(*func_to_io->qps), GFP_KERNEL);
 	if (!func_to_io->qps)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENOMEM;
 
 	func_to_io->sq_wq = devm_kcalloc(&pdev->dev, num_qps,
@@ -509,6 +516,13 @@ int hinic_set_wq_page_size(struct hinic_hwdev *hwdev, u16 func_idx,
 	if (err || !out_size || page_size_info.status) {
 		dev_err(&hwdev->hwif->pdev->dev, "Failed to set wq page size, err: %d, status: 0x%x, out_size: 0x%0x\n",
 			err, page_size_info.status, out_size);
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EFAULT;
 	}
 

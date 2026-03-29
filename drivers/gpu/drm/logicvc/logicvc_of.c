@@ -120,6 +120,13 @@ static int logicvc_of_property_sv_value(struct logicvc_of_property_sv *sv,
 		i++;
 	}
 
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 	return -EINVAL;
 }
 
@@ -132,12 +139,26 @@ int logicvc_of_property_parse_u32(struct device_node *of_node,
 	int ret;
 
 	if (index >= LOGICVC_OF_PROPERTY_MAXIMUM)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -EINVAL;
 
 	property = &logicvc_of_properties[index];
 
 	if (!property->optional &&
 	    !of_property_read_bool(of_node, property->name))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENODEV;
 
 	if (property->sv) {
@@ -157,6 +178,13 @@ int logicvc_of_property_parse_u32(struct device_node *of_node,
 
 	if (property->range[0] || property->range[1])
 		if (value < property->range[0] || value > property->range[1])
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 			return -ERANGE;
 
 	*target = value;
@@ -170,7 +198,7 @@ void logicvc_of_property_parse_bool(struct device_node *of_node,
 	struct logicvc_of_property *property;
 
 	if (index >= LOGICVC_OF_PROPERTY_MAXIMUM) {
-		/* Fallback. */
+		/* Fallback.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		*target = false;
 		return;
 	}

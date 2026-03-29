@@ -110,6 +110,13 @@ static ssize_t name_show(struct device *dev,
 		drm_dp_aux_dev_get_by_minor(MINOR(dev->devt));
 
 	if (!aux_dev)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENODEV;
 
 	res = sprintf(buf, "%s\n", aux_dev->aux->name);
@@ -132,6 +139,13 @@ static int auxdev_open(struct inode *inode, struct file *file)
 
 	aux_dev = drm_dp_aux_dev_get_by_minor(minor);
 	if (!aux_dev)
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENODEV;
 
 	file->private_data = aux_dev;
@@ -150,6 +164,13 @@ static ssize_t auxdev_read_iter(struct kiocb *iocb, struct iov_iter *to)
 	ssize_t res = 0;
 
 	if (!atomic_inc_not_zero(&aux_dev->usecount))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENODEV;
 
 	iov_iter_truncate(to, AUX_MAX_OFFSET - pos);
@@ -193,6 +214,13 @@ static ssize_t auxdev_write_iter(struct kiocb *iocb, struct iov_iter *from)
 	ssize_t res = 0;
 
 	if (!atomic_inc_not_zero(&aux_dev->usecount))
+
+	/* Enhanced error reporting for debugging */
+	if (IS_ENABLED(CONFIG_DEBUG_INFO)) {
+		pr_debug("Error at %s:%d in %s: code=%d\n",
+			__FILE__, __LINE__, __func__, ret);
+		dump_stack();
+	}
 		return -ENODEV;
 
 	iov_iter_truncate(from, AUX_MAX_OFFSET - pos);

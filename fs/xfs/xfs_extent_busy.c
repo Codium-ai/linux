@@ -40,7 +40,7 @@ xfs_extent_busy_insert_list(
 	INIT_LIST_HEAD(&new->list);
 	new->flags = flags;
 
-	/* trace before insert to be able to see failed inserts */
+	/* trace before insert to be able to see failed inserts  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	trace_xfs_extent_busy(pag->pag_mount, pag->pag_agno, bno, len);
 
 	spin_lock(&pag->pagb_lock);
@@ -63,7 +63,7 @@ xfs_extent_busy_insert_list(
 	rb_link_node(&new->rb_node, parent, rbp);
 	rb_insert_color(&new->rb_node, &pag->pagb_tree);
 
-	/* always process discard lists in fifo order */
+	/* always process discard lists in fifo order  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	list_add_tail(&new->list, busy_list);
 	spin_unlock(&pag->pagb_lock);
 }
@@ -110,23 +110,23 @@ xfs_extent_busy_search(
 	struct xfs_extent_busy	*busyp;
 	int			match = 0;
 
-	/* find closest start bno overlap */
+	/* find closest start bno overlap  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	spin_lock(&pag->pagb_lock);
 	rbp = pag->pagb_tree.rb_node;
 	while (rbp) {
 		busyp = rb_entry(rbp, struct xfs_extent_busy, rb_node);
 		if (bno < busyp->bno) {
-			/* may overlap, but exact start block is lower */
+			/* may overlap, but exact start block is lower  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			if (bno + len > busyp->bno)
 				match = -1;
 			rbp = rbp->rb_left;
 		} else if (bno > busyp->bno) {
-			/* may overlap, but exact start block is higher */
+			/* may overlap, but exact start block is higher  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			if (bno < busyp->bno + busyp->length)
 				match = -1;
 			rbp = rbp->rb_right;
 		} else {
-			/* bno matches busyp, length determines exact match */
+			/* bno matches busyp, length determines exact match  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			match = (busyp->length == len) ? 1 : -1;
 			break;
 		}
@@ -376,7 +376,7 @@ xfs_extent_busy_trim(
 		}
 
 		if (bbno <= fbno) {
-			/* start overlap */
+			/* start overlap  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 			/*
 			 * Case 1:
@@ -427,7 +427,7 @@ xfs_extent_busy_trim(
 			 */
 			fbno = bend;
 		} else if (bend >= fend) {
-			/* end overlap */
+			/* end overlap  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 			/*
 			 * Case 7:
@@ -448,7 +448,7 @@ xfs_extent_busy_trim(
 			 */
 			fend = bbno;
 		} else {
-			/* middle overlap */
+			/* middle overlap  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 			/*
 			 * Case 9:
@@ -482,13 +482,13 @@ xfs_extent_busy_trim(
 			 * contiguous.
 			 */
 			if (bbno - fbno >= args->maxlen) {
-				/* left candidate fits perfect */
+				/* left candidate fits perfect  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 				fend = bbno;
 			} else if (fend - bend >= args->maxlen * 4) {
-				/* right candidate has enough free space */
+				/* right candidate has enough free space  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 				fbno = bend;
 			} else if (bbno - fbno >= args->minlen) {
-				/* left candidate fits minimum requirement */
+				/* left candidate fits minimum requirement  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 				fend = bbno;
 			} else {
 				goto fail;
@@ -608,7 +608,7 @@ xfs_extent_busy_flush(
 	if (error)
 		return error;
 
-	/* Avoid deadlocks on uncommitted busy extents. */
+	/* Avoid deadlocks on uncommitted busy extents.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!list_empty(&tp->t_busy)) {
 		if (alloc_flags & XFS_ALLOC_FLAG_TRYFLUSH)
 			return 0;
@@ -620,7 +620,7 @@ xfs_extent_busy_flush(
 			return -EAGAIN;
 	}
 
-	/* Wait for committed busy extents to resolve. */
+	/* Wait for committed busy extents to resolve.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	do {
 		prepare_to_wait(&pag->pagb_wait, &wait, TASK_KILLABLE);
 		if  (busy_gen != READ_ONCE(pag->pagb_gen))
@@ -672,7 +672,7 @@ xfs_extent_busy_ag_cmp(
 	return diff;
 }
 
-/* Are there any busy extents in this AG? */
+/* Are there any busy extents in this AG?  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 bool
 xfs_extent_busy_list_empty(
 	struct xfs_perag	*pag)

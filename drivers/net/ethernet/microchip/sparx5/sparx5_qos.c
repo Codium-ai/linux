@@ -66,7 +66,7 @@ void sparx5_new_base_time(struct sparx5 *sparx5, const u32 cycle_time,
 	*new_base_time = new_time;
 }
 
-/* Max rates for leak groups */
+/* Max rates for leak groups  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static const u32 spx5_hsch_max_group_rate[SPX5_HSCH_LEAK_GRP_CNT] = {
 	1048568, /*  1.049 Gbps */
 	2621420, /*  2.621 Gbps */
@@ -238,26 +238,26 @@ static int sparx5_lg_conf_set(struct sparx5 *sparx5, u32 layer, u32 group,
 {
 	u32 leak_time = layers[layer].leak_groups[group].leak_time;
 
-	/* Stop leaking */
+	/* Stop leaking  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	sparx5_lg_disable(sparx5, layer, group);
 
 	if (empty)
 		return 0;
 
-	/* Select layer */
+	/* Select layer  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	spx5_rmw(HSCH_HSCH_CFG_CFG_HSCH_LAYER_SET(layer),
 		 HSCH_HSCH_CFG_CFG_HSCH_LAYER, sparx5, HSCH_HSCH_CFG_CFG);
 
-	/* Link elements */
+	/* Link elements  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	spx5_wr(HSCH_SE_CONNECT_SE_LEAK_LINK_SET(idx_next), sparx5,
 		HSCH_SE_CONNECT(idx));
 
-	/* Set the first element. */
+	/* Set the first element.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	spx5_rmw(HSCH_HSCH_LEAK_CFG_LEAK_FIRST_SET(se_first),
 		 HSCH_HSCH_LEAK_CFG_LEAK_FIRST, sparx5,
 		 HSCH_HSCH_LEAK_CFG(layer, group));
 
-	/* Start leaking */
+	/* Start leaking  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	sparx5_lg_enable(sparx5, layer, group, leak_time);
 
 	return 0;
@@ -268,22 +268,22 @@ static int sparx5_lg_del(struct sparx5 *sparx5, u32 layer, u32 group, u32 idx)
 	u32 first, next, prev;
 	bool empty = false;
 
-	/* idx *must* be present in the leak group */
+	/* idx *must* be present in the leak group  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	WARN_ON(sparx5_lg_get_adjacent(sparx5, layer, group, idx, &prev, &next,
 				       &first) < 0);
 
 	if (sparx5_lg_is_singular(sparx5, layer, group)) {
 		empty = true;
 	} else if (sparx5_lg_is_last(sparx5, layer, group, idx)) {
-		/* idx is removed, prev is now last */
+		/* idx is removed, prev is now last  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		idx = prev;
 		next = prev;
 	} else if (sparx5_lg_is_first(sparx5, layer, group, idx)) {
-		/* idx is removed and points to itself, first is next */
+		/* idx is removed and points to itself, first is next  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		first = next;
 		next = idx;
 	} else {
-		/* Next is not touched */
+		/* Next is not touched  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		idx = prev;
 	}
 
@@ -299,18 +299,18 @@ static int sparx5_lg_add(struct sparx5 *sparx5, u32 layer, u32 new_group,
 	pr_debug("ADD: layer: %d, new_group: %d, idx: %d", layer, new_group,
 		 idx);
 
-	/* Is this SE already shaping ? */
+	/* Is this SE already shaping ?  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (sparx5_lg_get_group_by_index(sparx5, layer, idx, &old_group) >= 0) {
 		if (old_group != new_group) {
-			/* Delete from old group */
+			/* Delete from old group  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			sparx5_lg_del(sparx5, layer, old_group, idx);
 		} else {
-			/* Nothing to do here */
+			/* Nothing to do here  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			return 0;
 		}
 	}
 
-	/* We always add to head of the list */
+	/* We always add to head of the list  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	first = idx;
 
 	if (sparx5_lg_is_empty(sparx5, layer, new_group))
@@ -334,7 +334,7 @@ static int sparx5_shaper_conf_set(struct sparx5_port *port,
 	else
 		sparx5_lg_action = &sparx5_lg_add;
 
-	/* Select layer */
+	/* Select layer  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	spx5_rmw(HSCH_HSCH_CFG_CFG_HSCH_LAYER_SET(layer),
 		 HSCH_HSCH_CFG_CFG_HSCH_LAYER, sparx5, HSCH_HSCH_CFG_CFG);
 

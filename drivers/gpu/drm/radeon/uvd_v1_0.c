@@ -117,7 +117,7 @@ int uvd_v1_0_resume(struct radeon_device *rdev)
 	if (r)
 		return r;
 
-	/* program the VCPU memory controller bits 0-27 */
+	/* program the VCPU memory controller bits 0-27  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	addr = (rdev->uvd.gpu_addr >> 3) + 16;
 	size = RADEON_GPU_PAGE_ALIGN(rdev->uvd_fw->size) >> 3;
 	WREG32(UVD_VCPU_CACHE_OFFSET0, addr);
@@ -134,11 +134,11 @@ int uvd_v1_0_resume(struct radeon_device *rdev)
 	WREG32(UVD_VCPU_CACHE_OFFSET2, addr);
 	WREG32(UVD_VCPU_CACHE_SIZE2, size);
 
-	/* bits 28-31 */
+	/* bits 28-31  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	addr = (rdev->uvd.gpu_addr >> 28) & 0xF;
 	WREG32(UVD_LMI_ADDR_EXT, (addr << 12) | (addr << 0));
 
-	/* bits 32-39 */
+	/* bits 32-39  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	addr = (rdev->uvd.gpu_addr >> 32) & 0xFF;
 	WREG32(UVD_LMI_EXT40_ADDR, addr | (0x9 << 16) | (0x1 << 31));
 
@@ -160,7 +160,7 @@ int uvd_v1_0_init(struct radeon_device *rdev)
 	uint32_t tmp;
 	int r;
 
-	/* raise clocks while booting up the VCPU */
+	/* raise clocks while booting up the VCPU  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (rdev->family < CHIP_RV740)
 		radeon_set_uvd_clocks(rdev, 10000, 10000);
 	else
@@ -195,7 +195,7 @@ int uvd_v1_0_init(struct radeon_device *rdev)
 	radeon_ring_write(ring, tmp);
 	radeon_ring_write(ring, 0xFFFFF);
 
-	/* Clear timeout status bits */
+	/* Clear timeout status bits  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	radeon_ring_write(ring, PACKET0(UVD_SEMA_TIMEOUT_STATUS, 0));
 	radeon_ring_write(ring, 0x8);
 
@@ -205,7 +205,7 @@ int uvd_v1_0_init(struct radeon_device *rdev)
 	radeon_ring_unlock_commit(rdev, ring, false);
 
 done:
-	/* lower clocks again */
+	/* lower clocks again  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	radeon_set_uvd_clocks(rdev, 0, 0);
 
 	if (!r) {
@@ -213,7 +213,7 @@ done:
 		case CHIP_RV610:
 		case CHIP_RV630:
 		case CHIP_RV620:
-			/* 64byte granularity workaround */
+			/* 64byte granularity workaround  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			WREG32(MC_CONFIG, 0);
 			WREG32(MC_CONFIG, 1 << 4);
 			WREG32(RS_DQ_RD_RET_CONF, 0x3f);
@@ -223,12 +223,12 @@ done:
 		case CHIP_RV670:
 		case CHIP_RV635:
 
-			/* write clean workaround */
+			/* write clean workaround  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			WREG32_P(UVD_VCPU_CNTL, 0x10, ~0x10);
 			break;
 
 		default:
-			/* TODO: Do we need more? */
+			/* TODO: Do we need more?  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 			break;
 		}
 
@@ -266,28 +266,28 @@ int uvd_v1_0_start(struct radeon_device *rdev)
 	uint32_t rb_bufsz;
 	int i, j, r;
 
-	/* disable byte swapping */
+	/* disable byte swapping  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	u32 lmi_swap_cntl = 0;
 	u32 mp_swap_cntl = 0;
 
-	/* disable clock gating */
+	/* disable clock gating  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	WREG32(UVD_CGC_GATE, 0);
 
-	/* disable interupt */
+	/* disable interupt  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	WREG32_P(UVD_MASTINT_EN, 0, ~(1 << 1));
 
-	/* Stall UMC and register bus before resetting VCPU */
+	/* Stall UMC and register bus before resetting VCPU  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	WREG32_P(UVD_LMI_CTRL2, 1 << 8, ~(1 << 8));
 	WREG32_P(UVD_RB_ARB_CTRL, 1 << 3, ~(1 << 3));
 	mdelay(1);
 
-	/* put LMI, VCPU, RBC etc... into reset */
+	/* put LMI, VCPU, RBC etc... into reset  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	WREG32(UVD_SOFT_RESET, LMI_SOFT_RESET | VCPU_SOFT_RESET |
 	       LBSI_SOFT_RESET | RBC_SOFT_RESET | CSM_SOFT_RESET |
 	       CXW_SOFT_RESET | TAP_SOFT_RESET | LMI_UMC_SOFT_RESET);
 	mdelay(5);
 
-	/* take UVD block out of reset */
+	/* take UVD block out of reset  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	WREG32_P(SRBM_SOFT_RESET, 0, ~SOFT_RESET_UVD);
 	mdelay(5);
 

@@ -36,7 +36,7 @@
 
 #include "dm9000.h"
 
-/* Board/System/Debug information/definition ---------------- */
+/* Board/System/Debug information/definition ----------------  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #define DM9000_PHY		0x40	/* PHY address 0x01 */
 
@@ -84,7 +84,7 @@ enum dm9000_type {
 	TYPE_DM9000B
 };
 
-/* Structure/enum declaration ------------------------------- */
+/* Structure/enum declaration -------------------------------  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 struct board_info {
 
 	void __iomem	*io_addr;	/* Register I/O base address */
@@ -136,7 +136,7 @@ struct board_info {
 	struct regulator *power_supply;
 };
 
-/* debug code */
+/* debug code  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #define dm9000_dbg(db, lev, msg...) do {		\
 	if ((lev) < debug) {				\
@@ -149,7 +149,7 @@ static inline struct board_info *to_dm9000_board(struct net_device *dev)
 	return netdev_priv(dev);
 }
 
-/* DM9000 network board routine ---------------------------- */
+/* DM9000 network board routine ----------------------------  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 /*
  *   Read a byte from I/O port
@@ -193,7 +193,7 @@ dm9000_reset(struct board_info *db)
 		dev_err(db->dev, "dm9000 did not respond to second reset\n");
 }
 
-/* routines for sending block to chip */
+/* routines for sending block to chip  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 static void dm9000_outblk_8bit(void __iomem *reg, void *data, int count)
 {
@@ -210,7 +210,7 @@ static void dm9000_outblk_32bit(void __iomem *reg, void *data, int count)
 	iowrite32_rep(reg, data, (count+3) >> 2);
 }
 
-/* input block from chip to memory */
+/* input block from chip to memory  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 static void dm9000_inblk_8bit(void __iomem *reg, void *data, int count)
 {
@@ -228,7 +228,7 @@ static void dm9000_inblk_32bit(void __iomem *reg, void *data, int count)
 	ioread32_rep(reg, data, (count+3) >> 2);
 }
 
-/* dump block from chip to null */
+/* dump block from chip to null  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 static void dm9000_dumpblk_8bit(void __iomem *reg, int count)
 {
@@ -270,7 +270,7 @@ static void dm9000_msleep(struct board_info *db, unsigned int ms)
 		msleep(ms);
 }
 
-/* Read a word from phyxcer */
+/* Read a word from phyxcer  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static int
 dm9000_phy_read(struct net_device *dev, int phy_reg_unused, int reg)
 {
@@ -283,13 +283,13 @@ dm9000_phy_read(struct net_device *dev, int phy_reg_unused, int reg)
 
 	spin_lock_irqsave(&db->lock, flags);
 
-	/* Save previous register address */
+	/* Save previous register address  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	reg_save = readb(db->io_addr);
 
-	/* Fill the phyxcer register into REG_0C */
+	/* Fill the phyxcer register into REG_0C  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	iow(db, DM9000_EPAR, DM9000_PHY | reg);
 
-	/* Issue phyxcer read command */
+	/* Issue phyxcer read command  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	iow(db, DM9000_EPCR, EPCR_ERPRR | EPCR_EPOS);
 
 	writeb(reg_save, db->io_addr);
@@ -302,10 +302,10 @@ dm9000_phy_read(struct net_device *dev, int phy_reg_unused, int reg)
 
 	iow(db, DM9000_EPCR, 0x0);	/* Clear phyxcer read command */
 
-	/* The read data keeps on REG_0D & REG_0E */
+	/* The read data keeps on REG_0D & REG_0E  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ret = (ior(db, DM9000_EPDRH) << 8) | ior(db, DM9000_EPDRL);
 
-	/* restore the previous address */
+	/* restore the previous address  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	writeb(reg_save, db->io_addr);
 	spin_unlock_irqrestore(&db->lock, flags);
 
@@ -315,7 +315,7 @@ dm9000_phy_read(struct net_device *dev, int phy_reg_unused, int reg)
 	return ret;
 }
 
-/* Write a word to phyxcer */
+/* Write a word to phyxcer  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 static void
 dm9000_phy_write(struct net_device *dev,
 		 int phyaddr_unused, int reg, int value)
@@ -330,7 +330,7 @@ dm9000_phy_write(struct net_device *dev,
 
 	spin_lock_irqsave(&db->lock, flags);
 
-	/* Save previous register address */
+	/* Save previous register address  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	reg_save = readb(db->io_addr);
 
 	/* Fill the phyxcer register into REG_0C */

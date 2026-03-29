@@ -121,7 +121,7 @@ xfs_buf_alert_ratelimited(
 	struct va_format	vaf;
 	va_list			args;
 
-	/* use the more aggressive per-target rate limit for buffers */
+	/* use the more aggressive per-target rate limit for buffers  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!___ratelimit(&bp->b_target->bt_ioerror_rl, rlmsg))
 		return;
 

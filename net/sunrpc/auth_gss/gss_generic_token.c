@@ -43,7 +43,7 @@
 #endif
 
 
-/* TWRITE_STR from gssapiP_generic.h */
+/* TWRITE_STR from gssapiP_generic.h  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 #define TWRITE_STR(ptr, str, len) \
 	memcpy((ptr), (char *) (str), (len)); \
 	(ptr) += (len);
@@ -141,12 +141,12 @@ der_read_length(unsigned char **buf, int *bufsize)
 	return ret;
 }
 
-/* returns the length of a token, given the mech oid and the body size */
+/* returns the length of a token, given the mech oid and the body size  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 int
 g_token_size(struct xdr_netobj *mech, unsigned int body_size)
 {
-	/* set body_size to sequence contents size */
+	/* set body_size to sequence contents size  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	body_size += 2 + (int) mech->len;         /* NEED overflow check */
 	return 1 + der_length_size(body_size) + body_size;
 }

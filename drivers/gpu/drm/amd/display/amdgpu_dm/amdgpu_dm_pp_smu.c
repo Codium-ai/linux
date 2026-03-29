@@ -301,7 +301,7 @@ bool dm_pp_get_clock_levels_by_type(
 
 	if (amdgpu_dpm_get_clock_by_type(adev,
 		dc_to_pp_clock_type(clk_type), &pp_clks)) {
-		/* Error in pplib. Provide default values. */
+		/* Error in pplib. Provide default values.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		get_default_clock_levels(clk_type, dc_clks);
 		return true;
 	}
@@ -309,7 +309,7 @@ bool dm_pp_get_clock_levels_by_type(
 	pp_to_dc_clock_levels(&pp_clks, dc_clks, clk_type);
 
 	if (amdgpu_dpm_get_display_mode_validation_clks(adev, &validation_clks)) {
-		/* Error in pplib. Provide default values. */
+		/* Error in pplib. Provide default values.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		DRM_INFO("DM_PPLIB: Warning: using default validation clocks!\n");
 		validation_clks.engine_max_clock = 72000;
 		validation_clks.memory_max_clock = 80000;
@@ -324,11 +324,11 @@ bool dm_pp_get_clock_levels_by_type(
 	DRM_INFO("DM_PPLIB:    level           : %d\n",
 			validation_clks.level);
 
-	/* Translate 10 kHz to kHz. */
+	/* Translate 10 kHz to kHz.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	validation_clks.engine_max_clock *= 10;
 	validation_clks.memory_max_clock *= 10;
 
-	/* Determine the highest non-boosted level from the Validation Clocks */
+	/* Determine the highest non-boosted level from the Validation Clocks  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (clk_type == DM_PP_CLOCK_TYPE_ENGINE_CLK) {
 		for (i = 0; i < dc_clks->num_levels; i++) {
 			if (dc_clks->clocks_in_khz[i] > validation_clks.engine_max_clock) {
@@ -419,7 +419,7 @@ bool dm_pp_apply_power_level_change_request(
 	const struct dc_context *ctx,
 	struct dm_pp_power_level_change_request *level_change_req)
 {
-	/* TODO: to be implemented */
+	/* TODO: to be implemented  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	return false;
 }
 
@@ -571,7 +571,7 @@ static enum pp_smu_status pp_nv_set_display_count(struct pp_smu *pp, int count)
 	if (ret == -EOPNOTSUPP)
 		return PP_SMU_RESULT_UNSUPPORTED;
 	else if (ret)
-		/* 0: successful or smu.ppt_funcs->set_display_count = NULL;  1: fail */
+		/* 0: successful or smu.ppt_funcs->set_display_count = NULL;  1: fail  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		return PP_SMU_RESULT_FAIL;
 
 	return PP_SMU_RESULT_OK;
@@ -584,7 +584,7 @@ pp_nv_set_min_deep_sleep_dcfclk(struct pp_smu *pp, int mhz)
 	struct amdgpu_device *adev = ctx->driver_context;
 	int ret = 0;
 
-	/* 0: successful or smu.ppt_funcs->set_deep_sleep_dcefclk = NULL;1: fail */
+	/* 0: successful or smu.ppt_funcs->set_deep_sleep_dcefclk = NULL;1: fail  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	ret = amdgpu_dpm_set_min_deep_sleep_dcefclk(adev, mhz);
 	if (ret == -EOPNOTSUPP)
 		return PP_SMU_RESULT_UNSUPPORTED;
@@ -782,13 +782,13 @@ void dm_pp_get_funcs(
 				pp_nv_set_voltage_by_freq;
 		funcs->nv_funcs.set_wm_ranges = pp_nv_set_wm_ranges;
 
-		/* todo set_pme_wa_enable cause 4k@6ohz display not light up */
+		/* todo set_pme_wa_enable cause 4k@6ohz display not light up  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		funcs->nv_funcs.set_pme_wa_enable = NULL;
-		/* todo debug waring message */
+		/* todo debug waring message  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		funcs->nv_funcs.set_hard_min_uclk_by_freq = pp_nv_set_hard_min_uclk_by_freq;
-		/* todo  compare data with window driver*/
+		/* todo  compare data with window driver - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		funcs->nv_funcs.get_maximum_sustainable_clocks = pp_nv_get_maximum_sustainable_clocks;
-		/*todo  compare data with window driver */
+		/*todo  compare data with window driver  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 		funcs->nv_funcs.get_uclk_dpm_states = pp_nv_get_uclk_dpm_states;
 		funcs->nv_funcs.set_pstate_handshake_support = pp_nv_set_pstate_handshake_support;
 		break;

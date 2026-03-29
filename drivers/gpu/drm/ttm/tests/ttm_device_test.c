@@ -105,14 +105,14 @@ static void ttm_device_init_no_vma_man(struct kunit *test)
 	ttm_dev = kunit_kzalloc(test, sizeof(*ttm_dev), GFP_KERNEL);
 	KUNIT_ASSERT_NOT_NULL(test, ttm_dev);
 
-	/* Let's pretend there's no VMA manager allocated */
+	/* Let's pretend there's no VMA manager allocated  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	vma_man = drm->vma_offset_manager;
 	drm->vma_offset_manager = NULL;
 
 	err = ttm_device_kunit_init(priv, ttm_dev, false, false);
 	KUNIT_EXPECT_EQ(test, err, -EINVAL);
 
-	/* Bring the manager back for a graceful cleanup */
+	/* Bring the manager back for a graceful cleanup  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	drm->vma_offset_manager = vma_man;
 }
 

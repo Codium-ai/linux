@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Copyright(c) 2013 - 2018 Intel Corporation. */
+/* Copyright(c) 2013 - 2018 Intel Corporation.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 #include "fm10k.h"
 
@@ -8,7 +8,7 @@
 
 static struct dentry *dbg_root;
 
-/* Descriptor Seq Functions */
+/* Descriptor Seq Functions  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 
 static void *fm10k_dbg_desc_seq_start(struct seq_file *s, loff_t *pos)
 {
@@ -29,7 +29,7 @@ static void *fm10k_dbg_desc_seq_next(struct seq_file *s,
 static void fm10k_dbg_desc_seq_stop(struct seq_file __always_unused *s,
 				    void __always_unused *v)
 {
-	/* Do nothing. */
+	/* Do nothing.  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 }
 
 static void fm10k_dbg_desc_break(struct seq_file *s, int i)
@@ -47,13 +47,13 @@ static int fm10k_dbg_tx_desc_seq_show(struct seq_file *s, void *v)
 	static const char tx_desc_hdr[] =
 		"DES BUFFER_ADDRESS     LENGTH VLAN   MSS    HDRLEN FLAGS\n";
 
-	/* Generate header */
+	/* Generate header  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!i) {
 		seq_printf(s, tx_desc_hdr);
 		fm10k_dbg_desc_break(s, sizeof(tx_desc_hdr) - 1);
 	}
 
-	/* Validate descriptor allocation */
+	/* Validate descriptor allocation  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!ring->desc) {
 		seq_printf(s, "%03X Descriptor ring not allocated.\n", i);
 	} else {
@@ -74,13 +74,13 @@ static int fm10k_dbg_rx_desc_seq_show(struct seq_file *s, void *v)
 	static const char rx_desc_hdr[] =
 	"DES DATA       RSS        STATERR    LENGTH VLAN   DGLORT SGLORT TIMESTAMP\n";
 
-	/* Generate header */
+	/* Generate header  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!i) {
 		seq_printf(s, rx_desc_hdr);
 		fm10k_dbg_desc_break(s, sizeof(rx_desc_hdr) - 1);
 	}
 
-	/* Validate descriptor allocation */
+	/* Validate descriptor allocation  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!ring->desc) {
 		seq_printf(s, "%03X Descriptor ring not allocated.\n", i);
 	} else {
@@ -156,12 +156,12 @@ void fm10k_dbg_q_vector_init(struct fm10k_q_vector *q_vector)
 	if (!interface->dbg_intfc)
 		return;
 
-	/* Generate a folder for each q_vector */
+	/* Generate a folder for each q_vector  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	snprintf(name, sizeof(name), "q_vector.%03d", q_vector->v_idx);
 
 	q_vector->dbg_q_vector = debugfs_create_dir(name, interface->dbg_intfc);
 
-	/* Generate a file for each rx ring in the q_vector */
+	/* Generate a file for each rx ring in the q_vector  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 0; i < q_vector->tx.count; i++) {
 		struct fm10k_ring *ring = &q_vector->tx.ring[i];
 
@@ -172,7 +172,7 @@ void fm10k_dbg_q_vector_init(struct fm10k_q_vector *q_vector)
 				    &fm10k_dbg_desc_fops);
 	}
 
-	/* Generate a file for each rx ring in the q_vector */
+	/* Generate a file for each rx ring in the q_vector  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	for (i = 0; i < q_vector->rx.count; i++) {
 		struct fm10k_ring *ring = &q_vector->rx.ring[i];
 

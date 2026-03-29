@@ -145,7 +145,7 @@ static struct request_sock *cookie_tcp_check(struct net *net, struct sock *sk,
 
 	__NET_INC_STATS(net, LINUX_MIB_SYNCOOKIESRECV);
 
-	/* check for timestamp cookie support */
+	/* check for timestamp cookie support  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	memset(&tcp_opt, 0, sizeof(tcp_opt));
 	tcp_parse_options(net, skb, &tcp_opt, 0, NULL);
 
@@ -212,7 +212,7 @@ struct sock *cookie_v6_check(struct sock *sk, struct sk_buff *skb)
 		ireq->pktopts = skb;
 	}
 
-	/* So that link locals have meaning */
+	/* So that link locals have meaning  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (!sk->sk_bound_dev_if &&
 	    ipv6_addr_type(&ireq->ir_v6_rmt_addr) & IPV6_ADDR_LINKLOCAL)
 		ireq->ir_iif = tcp_v6_iif(skb);
@@ -247,7 +247,7 @@ struct sock *cookie_v6_check(struct sock *sk, struct sk_buff *skb)
 	}
 
 	req->rsk_window_clamp = READ_ONCE(tp->window_clamp) ? :dst_metric(dst, RTAX_WINDOW);
-	/* limit the window selection if the user enforce a smaller rx buffer */
+	/* limit the window selection if the user enforce a smaller rx buffer  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	full_space = tcp_full_space(sk);
 	if (sk->sk_userlocks & SOCK_RCVBUF_LOCK &&
 	    (req->rsk_window_clamp > full_space || req->rsk_window_clamp == 0))

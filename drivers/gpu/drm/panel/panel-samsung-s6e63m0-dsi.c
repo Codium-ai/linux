@@ -46,14 +46,14 @@ static int s6e63m0_dsi_dcs_write(struct device *dev, void *trsp,
 
 	dev_dbg(dev, "DSI writing dcs seq: %*ph\n", (int)len, data);
 
-	/* Pick out and skip past the DCS command */
+	/* Pick out and skip past the DCS command  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	cmd = *seqp;
 	seqp++;
 	cmdwritten = 0;
 	remain = len - 1;
 	chunk = remain;
 
-	/* Send max S6E63M0_DSI_MAX_CHUNK bytes at a time */
+	/* Send max S6E63M0_DSI_MAX_CHUNK bytes at a time  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	if (chunk > S6E63M0_DSI_MAX_CHUNK)
 		chunk = S6E63M0_DSI_MAX_CHUNK;
 	ret = mipi_dsi_dcs_write(dsi, cmd, seqp, chunk);

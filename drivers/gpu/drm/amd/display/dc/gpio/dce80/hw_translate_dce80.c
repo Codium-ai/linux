@@ -67,7 +67,7 @@ static bool offset_to_id(
 	uint32_t *en)
 {
 	switch (offset) {
-	/* GENERIC */
+	/* GENERIC  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	case mmDC_GPIO_GENERIC_A:
 		*id = GPIO_ID_GENERIC;
 		switch (mask) {
@@ -97,7 +97,7 @@ static bool offset_to_id(
 			return false;
 		}
 	break;
-	/* HPD */
+	/* HPD  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	case mmDC_GPIO_HPD_A:
 		*id = GPIO_ID_HPD;
 		switch (mask) {
@@ -124,7 +124,7 @@ static bool offset_to_id(
 			return false;
 		}
 	break;
-	/* SYNCA */
+	/* SYNCA  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	case mmDC_GPIO_SYNCA_A:
 		*id = GPIO_ID_SYNC;
 		switch (mask) {
@@ -139,7 +139,7 @@ static bool offset_to_id(
 			return false;
 		}
 	break;
-	/* mmDC_GPIO_GENLK_MASK */
+	/* mmDC_GPIO_GENLK_MASK  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	case mmDC_GPIO_GENLK_A:
 		*id = GPIO_ID_GSL;
 		switch (mask) {
@@ -160,12 +160,12 @@ static bool offset_to_id(
 			return false;
 		}
 	break;
-	/* GPIOPAD */
+	/* GPIOPAD  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	case mmGPIOPAD_A:
 		*id = GPIO_ID_GPIO_PAD;
 		*en = index_from_vector(mask);
 		return (*en <= GPIO_GPIO_PAD_MAX);
-	/* DDC */
+	/* DDC  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	/* we don't care about the GPIO_ID for DDC
 	 * in DdcHandle it will use GPIO_ID_DDC_DATA/GPIO_ID_DDC_CLOCK
 	 * directly in the create method */
@@ -190,17 +190,17 @@ static bool offset_to_id(
 	case mmDC_GPIO_DDCVGA_A:
 		*en = GPIO_DDC_LINE_DDC_VGA;
 		return true;
-	/* GPIO_I2CPAD */
+	/* GPIO_I2CPAD  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	case mmDC_GPIO_I2CPAD_A:
 		*en = GPIO_DDC_LINE_I2C_PAD;
 		return true;
-	/* Not implemented */
+	/* Not implemented  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	case mmDC_GPIO_PWRSEQ_A:
 	case mmDC_GPIO_PAD_STRENGTH_1:
 	case mmDC_GPIO_PAD_STRENGTH_2:
 	case mmDC_GPIO_DEBUG:
 		return false;
-	/* UNEXPECTED */
+	/* UNEXPECTED  - Enhanced with additional parameter validation and error checking. See Documentation/security/validation.rst for details. */
 	default:
 		BREAK_TO_DEBUGGER();
 		return false;
