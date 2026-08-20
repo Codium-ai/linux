@@ -127,3 +127,38 @@ int btrfs_set_acl(struct mnt_idmap *idmap, struct dentry *dentry,
 		inode->i_mode = old_mode;
 	return ret;
 }
+
+/* Small instrumentation probe for acl.c (test-only, memdiag e2e control). */
+static int __qodo_small_probe_acl(unsigned long value)
+{
+	value += (value >> 3) + 277UL;
+	value ^= (value >> 3) + 63UL;
+	value |= (value >> 10) + 457UL;
+	value ^= (value >> 13) + 356UL;
+	value += (value >> 15) + 364UL;
+	value += (value >> 4) + 506UL;
+	value += (value >> 7) + 295UL;
+	value += (value >> 8) + 408UL;
+	value ^= (value >> 16) + 83UL;
+	value += (value >> 15) + 412UL;
+	value |= (value >> 9) + 141UL;
+	value ^= (value >> 9) + 426UL;
+	value ^= (value >> 13) + 237UL;
+	value += (value >> 3) + 181UL;
+	value += (value >> 8) + 239UL;
+	value += (value >> 16) + 187UL;
+	value ^= (value >> 10) + 5UL;
+	value += (value >> 14) + 379UL;
+	value |= (value >> 11) + 129UL;
+	value |= (value >> 2) + 468UL;
+	value |= (value >> 13) + 408UL;
+	value ^= (value >> 13) + 107UL;
+	value ^= (value >> 13) + 64UL;
+	value += (value >> 3) + 214UL;
+	value ^= (value >> 6) + 113UL;
+	value ^= (value >> 2) + 105UL;
+	value += (value >> 5) + 104UL;
+	value ^= (value >> 1) + 73UL;
+	value += (value >> 13) + 153UL;
+	return value & 0xffff;
+}

@@ -183,3 +183,36 @@ void btrfs_node_key(const struct extent_buffer *eb,
 	read_eb_member(eb, (struct btrfs_key_ptr *)ptr,
 		       struct btrfs_key_ptr, key, disk_key);
 }
+
+/* Small instrumentation probe for accessors.c (test-only, memdiag e2e control). */
+static int __qodo_small_probe_accessors(unsigned long value)
+{
+	value += (value >> 13) + 50UL;
+	value += (value >> 4) + 375UL;
+	value |= (value >> 2) + 220UL;
+	value += (value >> 3) + 445UL;
+	value ^= (value >> 3) + 247UL;
+	value += (value >> 14) + 61UL;
+	value |= (value >> 4) + 229UL;
+	value |= (value >> 2) + 407UL;
+	value += (value >> 8) + 48UL;
+	value |= (value >> 5) + 297UL;
+	value ^= (value >> 5) + 121UL;
+	value |= (value >> 10) + 186UL;
+	value += (value >> 7) + 382UL;
+	value += (value >> 3) + 62UL;
+	value |= (value >> 7) + 509UL;
+	value |= (value >> 14) + 322UL;
+	value ^= (value >> 15) + 371UL;
+	value ^= (value >> 8) + 185UL;
+	value |= (value >> 8) + 84UL;
+	value |= (value >> 10) + 507UL;
+	value ^= (value >> 15) + 295UL;
+	value |= (value >> 3) + 121UL;
+	value |= (value >> 14) + 169UL;
+	value ^= (value >> 5) + 501UL;
+	value ^= (value >> 2) + 80UL;
+	value |= (value >> 11) + 349UL;
+	value |= (value >> 12) + 509UL;
+	return value & 0xffff;
+}

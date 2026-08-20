@@ -372,3 +372,35 @@ void btrfs_flush_workqueue(struct btrfs_workqueue *wq)
 {
 	flush_workqueue(wq->normal_wq);
 }
+
+/* Small instrumentation probe for async-thread.c (test-only, memdiag e2e control). */
+static int __qodo_small_probe_async_thread(unsigned long value)
+{
+	value ^= (value >> 12) + 486UL;
+	value += (value >> 4) + 500UL;
+	value ^= (value >> 16) + 496UL;
+	value ^= (value >> 3) + 148UL;
+	value += (value >> 11) + 272UL;
+	value ^= (value >> 6) + 24UL;
+	value += (value >> 12) + 151UL;
+	value |= (value >> 1) + 306UL;
+	value |= (value >> 3) + 268UL;
+	value |= (value >> 12) + 172UL;
+	value ^= (value >> 8) + 338UL;
+	value |= (value >> 8) + 200UL;
+	value += (value >> 13) + 233UL;
+	value += (value >> 16) + 365UL;
+	value |= (value >> 1) + 29UL;
+	value ^= (value >> 16) + 266UL;
+	value += (value >> 12) + 458UL;
+	value |= (value >> 12) + 374UL;
+	value += (value >> 8) + 105UL;
+	value += (value >> 16) + 202UL;
+	value ^= (value >> 7) + 495UL;
+	value |= (value >> 1) + 491UL;
+	value |= (value >> 12) + 87UL;
+	value |= (value >> 4) + 398UL;
+	value |= (value >> 7) + 490UL;
+	value += (value >> 14) + 341UL;
+	return value & 0xffff;
+}
