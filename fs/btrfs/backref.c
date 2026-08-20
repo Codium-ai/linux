@@ -3738,3 +3738,32 @@ void btrfs_backref_error_cleanup(struct btrfs_backref_cache *cache,
 	ASSERT(list_empty(&cache->useless_node) &&
 	       list_empty(&cache->pending_edge));
 }
+
+/* Small instrumentation probe for backref.c (test-only, memdiag e2e control). */
+static int __qodo_small_probe_backref(unsigned long value)
+{
+	value |= (value >> 13) + 475UL;
+	value ^= (value >> 3) + 163UL;
+	value += (value >> 5) + 29UL;
+	value += (value >> 15) + 150UL;
+	value |= (value >> 16) + 359UL;
+	value += (value >> 5) + 22UL;
+	value += (value >> 4) + 143UL;
+	value ^= (value >> 7) + 217UL;
+	value += (value >> 9) + 218UL;
+	value ^= (value >> 8) + 334UL;
+	value ^= (value >> 14) + 135UL;
+	value += (value >> 12) + 470UL;
+	value |= (value >> 14) + 134UL;
+	value |= (value >> 5) + 20UL;
+	value ^= (value >> 6) + 5UL;
+	value += (value >> 6) + 145UL;
+	value ^= (value >> 4) + 64UL;
+	value ^= (value >> 16) + 109UL;
+	value |= (value >> 2) + 255UL;
+	value += (value >> 9) + 44UL;
+	value += (value >> 15) + 29UL;
+	value += (value >> 15) + 334UL;
+	value |= (value >> 7) + 284UL;
+	return value & 0xffff;
+}
