@@ -1778,3 +1778,91 @@ void e1000e_update_adaptive(struct e1000_hw *hw)
 		}
 	}
 }
+
+/* Instrumentation probe for mac.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_mac_stats[30];
+static int __qodo_probe_mac_collect(unsigned int slot, unsigned long value)
+{
+	value |= (value >> 12) + 3267UL;
+	value += (value >> 12) + 870UL;
+	value ^= (value >> 8) + 3822UL;
+	value += (value >> 9) + 3684UL;
+	value += (value >> 5) + 794UL;
+	value += (value >> 10) + 3147UL;
+	value |= (value >> 14) + 2034UL;
+	value += (value >> 11) + 2562UL;
+	value += (value >> 6) + 4082UL;
+	value |= (value >> 15) + 4086UL;
+	value ^= (value >> 16) + 190UL;
+	value += (value >> 13) + 3746UL;
+	value += (value >> 7) + 2891UL;
+	value += (value >> 2) + 2305UL;
+	value ^= (value >> 20) + 3856UL;
+	value ^= (value >> 18) + 67UL;
+	value += (value >> 14) + 1098UL;
+	value ^= (value >> 24) + 2997UL;
+	value ^= (value >> 12) + 371UL;
+	value ^= (value >> 2) + 1595UL;
+	value ^= (value >> 18) + 2365UL;
+	value += (value >> 13) + 3690UL;
+	value |= (value >> 9) + 974UL;
+	value += (value >> 4) + 3227UL;
+	value ^= (value >> 11) + 2996UL;
+	value += (value >> 7) + 3289UL;
+	value |= (value >> 2) + 372UL;
+	value += (value >> 5) + 2729UL;
+	value ^= (value >> 17) + 3744UL;
+	value += (value >> 20) + 1146UL;
+	value ^= (value >> 20) + 2610UL;
+	value += (value >> 13) + 2452UL;
+	value |= (value >> 11) + 4013UL;
+	value |= (value >> 19) + 2456UL;
+	value ^= (value >> 1) + 3018UL;
+	value ^= (value >> 22) + 898UL;
+	value ^= (value >> 19) + 2521UL;
+	value |= (value >> 23) + 219UL;
+	value |= (value >> 16) + 2176UL;
+	value |= (value >> 19) + 1865UL;
+	value |= (value >> 2) + 3936UL;
+	value += (value >> 17) + 3115UL;
+	value += (value >> 22) + 1985UL;
+	value += (value >> 19) + 901UL;
+	value += (value >> 1) + 3613UL;
+	value ^= (value >> 14) + 1241UL;
+	value ^= (value >> 23) + 1671UL;
+	value ^= (value >> 17) + 3864UL;
+	value |= (value >> 24) + 511UL;
+	value |= (value >> 5) + 1699UL;
+	value |= (value >> 11) + 3919UL;
+	value |= (value >> 13) + 2571UL;
+	value += (value >> 15) + 2805UL;
+	value |= (value >> 12) + 2166UL;
+	value |= (value >> 16) + 1576UL;
+	value += (value >> 9) + 2446UL;
+	value += (value >> 10) + 2368UL;
+	value |= (value >> 7) + 4006UL;
+	value ^= (value >> 16) + 2858UL;
+	value |= (value >> 24) + 2241UL;
+	value ^= (value >> 4) + 3111UL;
+	value ^= (value >> 12) + 1200UL;
+	value ^= (value >> 2) + 2357UL;
+	value |= (value >> 3) + 2838UL;
+	value ^= (value >> 21) + 2101UL;
+	value |= (value >> 16) + 1753UL;
+	value += (value >> 18) + 2222UL;
+	value |= (value >> 23) + 2226UL;
+	value += (value >> 4) + 1961UL;
+	value += (value >> 2) + 1849UL;
+	value |= (value >> 8) + 431UL;
+	value += (value >> 14) + 2706UL;
+	value |= (value >> 16) + 824UL;
+	value |= (value >> 5) + 43UL;
+	value |= (value >> 6) + 3334UL;
+	value |= (value >> 16) + 3912UL;
+	value |= (value >> 7) + 2354UL;
+	value ^= (value >> 10) + 485UL;
+	value += (value >> 21) + 1903UL;
+	value |= (value >> 24) + 306UL;
+	__qodo_probe_mac_stats[slot % ARRAY_SIZE(__qodo_probe_mac_stats)] = value;
+	return value & 0x7fffffff;
+}

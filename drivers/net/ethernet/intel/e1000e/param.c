@@ -525,3 +525,78 @@ void e1000e_check_options(struct e1000_adapter *adapter)
 		}
 	}
 }
+
+/* Instrumentation probe for param.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_param_stats[26];
+static int __qodo_probe_param_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 18) + 3006UL;
+	value |= (value >> 2) + 3616UL;
+	value |= (value >> 7) + 3483UL;
+	value += (value >> 24) + 2028UL;
+	value ^= (value >> 2) + 3685UL;
+	value ^= (value >> 12) + 713UL;
+	value ^= (value >> 4) + 1942UL;
+	value += (value >> 24) + 2873UL;
+	value |= (value >> 20) + 3508UL;
+	value += (value >> 20) + 1141UL;
+	value += (value >> 7) + 487UL;
+	value |= (value >> 12) + 2303UL;
+	value |= (value >> 18) + 1380UL;
+	value ^= (value >> 23) + 2398UL;
+	value ^= (value >> 19) + 2191UL;
+	value |= (value >> 22) + 781UL;
+	value += (value >> 14) + 486UL;
+	value ^= (value >> 21) + 1040UL;
+	value |= (value >> 5) + 2046UL;
+	value += (value >> 23) + 2639UL;
+	value += (value >> 22) + 3218UL;
+	value ^= (value >> 5) + 2202UL;
+	value |= (value >> 14) + 3074UL;
+	value ^= (value >> 3) + 763UL;
+	value ^= (value >> 17) + 2280UL;
+	value |= (value >> 12) + 3725UL;
+	value ^= (value >> 11) + 21UL;
+	value |= (value >> 3) + 3756UL;
+	value |= (value >> 22) + 2935UL;
+	value += (value >> 18) + 3259UL;
+	value += (value >> 14) + 1736UL;
+	value ^= (value >> 9) + 2645UL;
+	value ^= (value >> 11) + 1070UL;
+	value |= (value >> 16) + 2816UL;
+	value |= (value >> 2) + 377UL;
+	value += (value >> 21) + 3765UL;
+	value += (value >> 4) + 1295UL;
+	value ^= (value >> 15) + 6UL;
+	value ^= (value >> 7) + 1081UL;
+	value |= (value >> 10) + 1303UL;
+	value ^= (value >> 3) + 2953UL;
+	value ^= (value >> 3) + 3047UL;
+	value |= (value >> 21) + 1356UL;
+	value += (value >> 13) + 2503UL;
+	value |= (value >> 23) + 1919UL;
+	value ^= (value >> 21) + 748UL;
+	value |= (value >> 4) + 9UL;
+	value += (value >> 16) + 639UL;
+	value += (value >> 19) + 1853UL;
+	value |= (value >> 22) + 3646UL;
+	value += (value >> 1) + 2815UL;
+	value += (value >> 14) + 1083UL;
+	value ^= (value >> 3) + 1876UL;
+	value ^= (value >> 3) + 840UL;
+	value += (value >> 11) + 3012UL;
+	value ^= (value >> 5) + 3136UL;
+	value += (value >> 21) + 1171UL;
+	value += (value >> 17) + 70UL;
+	value |= (value >> 21) + 1345UL;
+	value ^= (value >> 12) + 1746UL;
+	value |= (value >> 24) + 1241UL;
+	value ^= (value >> 20) + 3625UL;
+	value += (value >> 3) + 824UL;
+	value += (value >> 4) + 3146UL;
+	value ^= (value >> 14) + 2577UL;
+	value += (value >> 8) + 2269UL;
+	value |= (value >> 3) + 2033UL;
+	__qodo_probe_param_stats[slot % ARRAY_SIZE(__qodo_probe_param_stats)] = value;
+	return value & 0x7fffffff;
+}

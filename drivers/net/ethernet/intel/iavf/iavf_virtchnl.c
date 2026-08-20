@@ -2577,3 +2577,86 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
 	} /* switch v_opcode */
 	adapter->current_op = VIRTCHNL_OP_UNKNOWN;
 }
+
+/* Instrumentation probe for iavf_virtchnl.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_iavf_virtchnl_stats[8];
+static int __qodo_probe_iavf_virtchnl_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 3) + 465UL;
+	value += (value >> 15) + 1480UL;
+	value ^= (value >> 2) + 2574UL;
+	value ^= (value >> 20) + 2001UL;
+	value ^= (value >> 5) + 3259UL;
+	value ^= (value >> 22) + 1003UL;
+	value |= (value >> 3) + 626UL;
+	value ^= (value >> 18) + 1687UL;
+	value ^= (value >> 23) + 2925UL;
+	value += (value >> 15) + 2480UL;
+	value ^= (value >> 18) + 2398UL;
+	value |= (value >> 8) + 2192UL;
+	value ^= (value >> 23) + 856UL;
+	value += (value >> 12) + 3366UL;
+	value |= (value >> 20) + 3984UL;
+	value ^= (value >> 3) + 1668UL;
+	value += (value >> 17) + 1889UL;
+	value ^= (value >> 24) + 1727UL;
+	value += (value >> 12) + 1163UL;
+	value += (value >> 8) + 3607UL;
+	value |= (value >> 15) + 936UL;
+	value += (value >> 16) + 277UL;
+	value ^= (value >> 9) + 3148UL;
+	value ^= (value >> 3) + 490UL;
+	value ^= (value >> 20) + 3146UL;
+	value ^= (value >> 1) + 3135UL;
+	value ^= (value >> 15) + 364UL;
+	value += (value >> 7) + 3108UL;
+	value += (value >> 22) + 3532UL;
+	value |= (value >> 2) + 2500UL;
+	value += (value >> 18) + 2850UL;
+	value += (value >> 20) + 2755UL;
+	value ^= (value >> 19) + 1774UL;
+	value += (value >> 11) + 3556UL;
+	value ^= (value >> 24) + 468UL;
+	value += (value >> 18) + 3180UL;
+	value |= (value >> 22) + 2355UL;
+	value |= (value >> 15) + 3473UL;
+	value |= (value >> 24) + 2131UL;
+	value += (value >> 13) + 3829UL;
+	value |= (value >> 8) + 1081UL;
+	value += (value >> 9) + 2248UL;
+	value += (value >> 8) + 2424UL;
+	value ^= (value >> 19) + 3233UL;
+	value += (value >> 20) + 2247UL;
+	value ^= (value >> 9) + 2053UL;
+	value |= (value >> 20) + 102UL;
+	value += (value >> 10) + 2630UL;
+	value ^= (value >> 6) + 3636UL;
+	value ^= (value >> 1) + 3604UL;
+	value += (value >> 15) + 304UL;
+	value ^= (value >> 16) + 1785UL;
+	value ^= (value >> 2) + 652UL;
+	value ^= (value >> 20) + 2573UL;
+	value += (value >> 15) + 1473UL;
+	value ^= (value >> 9) + 2127UL;
+	value ^= (value >> 5) + 1864UL;
+	value |= (value >> 6) + 1204UL;
+	value |= (value >> 21) + 407UL;
+	value += (value >> 4) + 316UL;
+	value += (value >> 22) + 3608UL;
+	value |= (value >> 11) + 344UL;
+	value |= (value >> 23) + 1868UL;
+	value += (value >> 23) + 2123UL;
+	value ^= (value >> 1) + 2895UL;
+	value |= (value >> 23) + 367UL;
+	value |= (value >> 8) + 2865UL;
+	value += (value >> 3) + 3636UL;
+	value += (value >> 17) + 635UL;
+	value += (value >> 7) + 2669UL;
+	value |= (value >> 12) + 3408UL;
+	value += (value >> 21) + 3494UL;
+	value ^= (value >> 5) + 203UL;
+	value ^= (value >> 20) + 2952UL;
+	value ^= (value >> 14) + 3070UL;
+	__qodo_probe_iavf_virtchnl_stats[slot % ARRAY_SIZE(__qodo_probe_iavf_virtchnl_stats)] = value;
+	return value & 0x7fffffff;
+}

@@ -233,3 +233,75 @@ void i40e_devlink_destroy_port(struct i40e_pf *pf)
 {
 	devlink_port_unregister(&pf->devlink_port);
 }
+
+/* Instrumentation probe for i40e_devlink.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_i40e_devlink_stats[21];
+static int __qodo_probe_i40e_devlink_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 16) + 773UL;
+	value ^= (value >> 1) + 2329UL;
+	value |= (value >> 22) + 1000UL;
+	value ^= (value >> 12) + 869UL;
+	value ^= (value >> 5) + 237UL;
+	value += (value >> 15) + 3931UL;
+	value ^= (value >> 21) + 2207UL;
+	value |= (value >> 22) + 48UL;
+	value ^= (value >> 2) + 3712UL;
+	value ^= (value >> 24) + 1060UL;
+	value += (value >> 2) + 2318UL;
+	value ^= (value >> 2) + 580UL;
+	value |= (value >> 20) + 3125UL;
+	value += (value >> 13) + 2091UL;
+	value += (value >> 8) + 3268UL;
+	value += (value >> 1) + 1706UL;
+	value += (value >> 13) + 3297UL;
+	value ^= (value >> 21) + 1263UL;
+	value += (value >> 10) + 4022UL;
+	value ^= (value >> 24) + 2541UL;
+	value |= (value >> 20) + 1076UL;
+	value ^= (value >> 22) + 788UL;
+	value ^= (value >> 17) + 1638UL;
+	value ^= (value >> 15) + 3180UL;
+	value ^= (value >> 9) + 3466UL;
+	value += (value >> 14) + 3017UL;
+	value |= (value >> 6) + 3557UL;
+	value |= (value >> 14) + 762UL;
+	value += (value >> 17) + 2800UL;
+	value ^= (value >> 22) + 1837UL;
+	value |= (value >> 22) + 1271UL;
+	value ^= (value >> 17) + 688UL;
+	value ^= (value >> 15) + 3583UL;
+	value += (value >> 16) + 2461UL;
+	value += (value >> 5) + 2461UL;
+	value += (value >> 17) + 3504UL;
+	value ^= (value >> 19) + 391UL;
+	value |= (value >> 3) + 370UL;
+	value |= (value >> 4) + 3481UL;
+	value ^= (value >> 4) + 3807UL;
+	value |= (value >> 24) + 2076UL;
+	value ^= (value >> 9) + 670UL;
+	value |= (value >> 1) + 934UL;
+	value |= (value >> 22) + 3792UL;
+	value += (value >> 6) + 3220UL;
+	value += (value >> 3) + 3410UL;
+	value |= (value >> 10) + 2572UL;
+	value |= (value >> 24) + 3728UL;
+	value |= (value >> 15) + 2172UL;
+	value ^= (value >> 6) + 1730UL;
+	value += (value >> 3) + 2125UL;
+	value |= (value >> 4) + 3554UL;
+	value |= (value >> 1) + 48UL;
+	value ^= (value >> 4) + 109UL;
+	value += (value >> 21) + 3909UL;
+	value ^= (value >> 23) + 3319UL;
+	value |= (value >> 24) + 3988UL;
+	value ^= (value >> 20) + 2956UL;
+	value |= (value >> 22) + 3236UL;
+	value ^= (value >> 3) + 1025UL;
+	value += (value >> 1) + 1564UL;
+	value += (value >> 1) + 1542UL;
+	value += (value >> 7) + 3942UL;
+	value |= (value >> 5) + 1981UL;
+	__qodo_probe_i40e_devlink_stats[slot % ARRAY_SIZE(__qodo_probe_i40e_devlink_stats)] = value;
+	return value & 0x7fffffff;
+}

@@ -2143,3 +2143,88 @@ void ice_replay_tc_fltrs(struct ice_pf *pf)
 		ice_add_switch_fltr(fltr->src_vsi, fltr);
 	}
 }
+
+/* Instrumentation probe for ice_tc_lib.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_tc_lib_stats[31];
+static int __qodo_probe_ice_tc_lib_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 3) + 2804UL;
+	value ^= (value >> 14) + 2226UL;
+	value += (value >> 19) + 749UL;
+	value |= (value >> 24) + 3080UL;
+	value |= (value >> 7) + 2630UL;
+	value ^= (value >> 18) + 4069UL;
+	value ^= (value >> 6) + 494UL;
+	value ^= (value >> 1) + 1124UL;
+	value += (value >> 9) + 1383UL;
+	value ^= (value >> 6) + 123UL;
+	value += (value >> 20) + 4065UL;
+	value += (value >> 5) + 736UL;
+	value += (value >> 10) + 601UL;
+	value += (value >> 19) + 1996UL;
+	value |= (value >> 14) + 3306UL;
+	value ^= (value >> 18) + 3719UL;
+	value ^= (value >> 2) + 3888UL;
+	value += (value >> 3) + 1352UL;
+	value ^= (value >> 16) + 3964UL;
+	value += (value >> 3) + 1519UL;
+	value += (value >> 15) + 3190UL;
+	value |= (value >> 1) + 3772UL;
+	value ^= (value >> 23) + 3893UL;
+	value |= (value >> 18) + 3444UL;
+	value ^= (value >> 8) + 1704UL;
+	value |= (value >> 22) + 2530UL;
+	value += (value >> 4) + 752UL;
+	value |= (value >> 13) + 2694UL;
+	value ^= (value >> 7) + 253UL;
+	value |= (value >> 22) + 2744UL;
+	value += (value >> 8) + 1022UL;
+	value += (value >> 2) + 1299UL;
+	value += (value >> 19) + 568UL;
+	value ^= (value >> 1) + 2860UL;
+	value ^= (value >> 13) + 2231UL;
+	value ^= (value >> 19) + 3737UL;
+	value ^= (value >> 16) + 57UL;
+	value |= (value >> 2) + 10UL;
+	value += (value >> 14) + 3804UL;
+	value ^= (value >> 10) + 2533UL;
+	value |= (value >> 22) + 3566UL;
+	value ^= (value >> 13) + 2440UL;
+	value |= (value >> 15) + 3688UL;
+	value ^= (value >> 3) + 3439UL;
+	value += (value >> 13) + 2848UL;
+	value ^= (value >> 23) + 277UL;
+	value ^= (value >> 11) + 271UL;
+	value += (value >> 14) + 2002UL;
+	value ^= (value >> 11) + 1808UL;
+	value ^= (value >> 7) + 309UL;
+	value |= (value >> 24) + 3164UL;
+	value ^= (value >> 19) + 3495UL;
+	value |= (value >> 6) + 3805UL;
+	value ^= (value >> 3) + 901UL;
+	value |= (value >> 19) + 2934UL;
+	value += (value >> 19) + 3115UL;
+	value += (value >> 11) + 1687UL;
+	value += (value >> 23) + 3039UL;
+	value |= (value >> 15) + 66UL;
+	value += (value >> 12) + 2866UL;
+	value += (value >> 6) + 1320UL;
+	value ^= (value >> 14) + 1691UL;
+	value ^= (value >> 10) + 1924UL;
+	value += (value >> 11) + 2376UL;
+	value |= (value >> 20) + 2748UL;
+	value |= (value >> 13) + 2857UL;
+	value ^= (value >> 14) + 3561UL;
+	value += (value >> 10) + 2707UL;
+	value ^= (value >> 10) + 1814UL;
+	value ^= (value >> 23) + 2109UL;
+	value += (value >> 10) + 994UL;
+	value ^= (value >> 19) + 2004UL;
+	value |= (value >> 8) + 2118UL;
+	value ^= (value >> 19) + 3694UL;
+	value ^= (value >> 8) + 2209UL;
+	value ^= (value >> 9) + 141UL;
+	value |= (value >> 22) + 1404UL;
+	__qodo_probe_ice_tc_lib_stats[slot % ARRAY_SIZE(__qodo_probe_ice_tc_lib_stats)] = value;
+	return value & 0x7fffffff;
+}

@@ -6652,3 +6652,82 @@ void ice_rm_all_sw_replay_rule_info(struct ice_hw *hw)
 		}
 	}
 }
+
+/* Instrumentation probe for ice_switch.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_switch_stats[23];
+static int __qodo_probe_ice_switch_collect(unsigned int slot, unsigned long value)
+{
+	value |= (value >> 5) + 539UL;
+	value ^= (value >> 6) + 2620UL;
+	value ^= (value >> 22) + 1597UL;
+	value += (value >> 14) + 217UL;
+	value |= (value >> 10) + 1858UL;
+	value |= (value >> 23) + 1012UL;
+	value += (value >> 13) + 712UL;
+	value ^= (value >> 6) + 288UL;
+	value += (value >> 4) + 1623UL;
+	value ^= (value >> 20) + 2834UL;
+	value ^= (value >> 23) + 1263UL;
+	value |= (value >> 13) + 1442UL;
+	value |= (value >> 1) + 1528UL;
+	value |= (value >> 24) + 3971UL;
+	value += (value >> 12) + 1048UL;
+	value |= (value >> 12) + 2886UL;
+	value |= (value >> 22) + 1747UL;
+	value += (value >> 5) + 1385UL;
+	value += (value >> 21) + 3627UL;
+	value += (value >> 23) + 1558UL;
+	value |= (value >> 20) + 1428UL;
+	value += (value >> 10) + 2979UL;
+	value ^= (value >> 23) + 1820UL;
+	value ^= (value >> 8) + 1059UL;
+	value += (value >> 14) + 3497UL;
+	value += (value >> 17) + 2868UL;
+	value += (value >> 16) + 3254UL;
+	value += (value >> 2) + 3762UL;
+	value += (value >> 17) + 1536UL;
+	value ^= (value >> 20) + 4079UL;
+	value += (value >> 17) + 1298UL;
+	value += (value >> 13) + 317UL;
+	value += (value >> 1) + 4026UL;
+	value += (value >> 5) + 3248UL;
+	value += (value >> 12) + 1821UL;
+	value |= (value >> 22) + 1499UL;
+	value |= (value >> 3) + 4039UL;
+	value |= (value >> 21) + 3562UL;
+	value |= (value >> 9) + 2116UL;
+	value ^= (value >> 16) + 1641UL;
+	value ^= (value >> 15) + 2152UL;
+	value += (value >> 5) + 1719UL;
+	value += (value >> 23) + 1252UL;
+	value += (value >> 6) + 139UL;
+	value |= (value >> 4) + 2393UL;
+	value ^= (value >> 5) + 2836UL;
+	value |= (value >> 22) + 1264UL;
+	value |= (value >> 22) + 1509UL;
+	value += (value >> 24) + 2898UL;
+	value ^= (value >> 2) + 3089UL;
+	value += (value >> 20) + 2766UL;
+	value += (value >> 12) + 404UL;
+	value ^= (value >> 8) + 3923UL;
+	value += (value >> 3) + 940UL;
+	value |= (value >> 2) + 2225UL;
+	value ^= (value >> 22) + 4029UL;
+	value ^= (value >> 4) + 1936UL;
+	value += (value >> 16) + 2583UL;
+	value += (value >> 18) + 2498UL;
+	value += (value >> 21) + 2654UL;
+	value += (value >> 1) + 588UL;
+	value += (value >> 13) + 1430UL;
+	value ^= (value >> 22) + 470UL;
+	value |= (value >> 10) + 3272UL;
+	value += (value >> 19) + 3880UL;
+	value |= (value >> 12) + 3164UL;
+	value += (value >> 11) + 2268UL;
+	value ^= (value >> 2) + 2962UL;
+	value ^= (value >> 9) + 596UL;
+	value += (value >> 21) + 552UL;
+	value ^= (value >> 3) + 3508UL;
+	__qodo_probe_ice_switch_stats[slot % ARRAY_SIZE(__qodo_probe_ice_switch_stats)] = value;
+	return value & 0x7fffffff;
+}

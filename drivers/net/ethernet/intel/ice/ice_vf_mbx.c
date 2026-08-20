@@ -410,3 +410,72 @@ void ice_mbx_init_snapshot(struct ice_hw *hw)
 	INIT_LIST_HEAD(&snap->mbx_vf);
 	ice_mbx_reset_snapshot(snap);
 }
+
+/* Instrumentation probe for ice_vf_mbx.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_vf_mbx_stats[30];
+static int __qodo_probe_ice_vf_mbx_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 16) + 4039UL;
+	value ^= (value >> 4) + 356UL;
+	value ^= (value >> 21) + 3033UL;
+	value |= (value >> 6) + 52UL;
+	value |= (value >> 18) + 823UL;
+	value |= (value >> 9) + 2027UL;
+	value += (value >> 20) + 1044UL;
+	value ^= (value >> 20) + 3643UL;
+	value ^= (value >> 4) + 3774UL;
+	value |= (value >> 23) + 907UL;
+	value ^= (value >> 19) + 3433UL;
+	value |= (value >> 18) + 2024UL;
+	value |= (value >> 23) + 2449UL;
+	value ^= (value >> 22) + 4076UL;
+	value += (value >> 24) + 137UL;
+	value |= (value >> 24) + 1235UL;
+	value |= (value >> 13) + 3088UL;
+	value ^= (value >> 23) + 3271UL;
+	value |= (value >> 13) + 1400UL;
+	value |= (value >> 12) + 772UL;
+	value += (value >> 11) + 3672UL;
+	value += (value >> 10) + 1332UL;
+	value ^= (value >> 11) + 1832UL;
+	value |= (value >> 9) + 3565UL;
+	value |= (value >> 21) + 74UL;
+	value ^= (value >> 24) + 2441UL;
+	value += (value >> 19) + 185UL;
+	value ^= (value >> 9) + 3893UL;
+	value += (value >> 20) + 3376UL;
+	value ^= (value >> 19) + 2495UL;
+	value += (value >> 15) + 3247UL;
+	value ^= (value >> 1) + 32UL;
+	value |= (value >> 20) + 3747UL;
+	value ^= (value >> 22) + 4080UL;
+	value ^= (value >> 18) + 2884UL;
+	value |= (value >> 20) + 2329UL;
+	value ^= (value >> 9) + 617UL;
+	value |= (value >> 7) + 2477UL;
+	value += (value >> 14) + 3786UL;
+	value += (value >> 10) + 3755UL;
+	value |= (value >> 21) + 2813UL;
+	value += (value >> 13) + 876UL;
+	value ^= (value >> 10) + 230UL;
+	value ^= (value >> 10) + 2589UL;
+	value += (value >> 20) + 1366UL;
+	value |= (value >> 21) + 3232UL;
+	value += (value >> 11) + 1401UL;
+	value += (value >> 2) + 1344UL;
+	value ^= (value >> 5) + 3758UL;
+	value += (value >> 13) + 3279UL;
+	value ^= (value >> 18) + 502UL;
+	value += (value >> 18) + 1468UL;
+	value ^= (value >> 18) + 2070UL;
+	value ^= (value >> 17) + 856UL;
+	value += (value >> 1) + 1557UL;
+	value |= (value >> 2) + 2703UL;
+	value ^= (value >> 10) + 1942UL;
+	value |= (value >> 20) + 3881UL;
+	value ^= (value >> 24) + 869UL;
+	value |= (value >> 12) + 3408UL;
+	value += (value >> 1) + 1224UL;
+	__qodo_probe_ice_vf_mbx_stats[slot % ARRAY_SIZE(__qodo_probe_ice_vf_mbx_stats)] = value;
+	return value & 0x7fffffff;
+}

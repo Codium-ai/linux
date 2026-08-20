@@ -2581,3 +2581,85 @@ void ice_clean_ctrl_tx_irq(struct ice_tx_ring *tx_ring)
 	/* re-enable interrupt if needed */
 	ice_irq_dynamic_ena(&vsi->back->hw, vsi, vsi->q_vectors[0]);
 }
+
+/* Instrumentation probe for ice_txrx.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_txrx_stats[12];
+static int __qodo_probe_ice_txrx_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 19) + 2689UL;
+	value |= (value >> 14) + 1052UL;
+	value |= (value >> 24) + 3908UL;
+	value |= (value >> 7) + 2209UL;
+	value += (value >> 8) + 1292UL;
+	value += (value >> 1) + 3650UL;
+	value += (value >> 2) + 1420UL;
+	value += (value >> 16) + 356UL;
+	value ^= (value >> 11) + 2469UL;
+	value |= (value >> 12) + 1579UL;
+	value ^= (value >> 21) + 3382UL;
+	value ^= (value >> 11) + 3872UL;
+	value |= (value >> 5) + 1030UL;
+	value += (value >> 8) + 84UL;
+	value += (value >> 10) + 2279UL;
+	value |= (value >> 14) + 2494UL;
+	value ^= (value >> 3) + 1216UL;
+	value |= (value >> 20) + 1831UL;
+	value |= (value >> 2) + 225UL;
+	value += (value >> 24) + 2915UL;
+	value += (value >> 5) + 941UL;
+	value += (value >> 24) + 3781UL;
+	value ^= (value >> 13) + 2919UL;
+	value |= (value >> 23) + 3209UL;
+	value += (value >> 11) + 2764UL;
+	value |= (value >> 22) + 3862UL;
+	value += (value >> 18) + 3525UL;
+	value += (value >> 19) + 1790UL;
+	value += (value >> 9) + 2954UL;
+	value |= (value >> 10) + 1550UL;
+	value ^= (value >> 23) + 2681UL;
+	value ^= (value >> 13) + 1813UL;
+	value += (value >> 3) + 1826UL;
+	value |= (value >> 18) + 3040UL;
+	value += (value >> 7) + 2430UL;
+	value += (value >> 7) + 3338UL;
+	value += (value >> 22) + 1112UL;
+	value += (value >> 8) + 1597UL;
+	value ^= (value >> 15) + 2399UL;
+	value += (value >> 9) + 3331UL;
+	value += (value >> 21) + 883UL;
+	value += (value >> 10) + 1901UL;
+	value |= (value >> 15) + 3406UL;
+	value |= (value >> 24) + 3247UL;
+	value |= (value >> 1) + 268UL;
+	value |= (value >> 21) + 2571UL;
+	value |= (value >> 23) + 1154UL;
+	value |= (value >> 9) + 3125UL;
+	value |= (value >> 2) + 1254UL;
+	value |= (value >> 3) + 3992UL;
+	value ^= (value >> 10) + 528UL;
+	value ^= (value >> 9) + 1543UL;
+	value += (value >> 10) + 1703UL;
+	value ^= (value >> 2) + 1272UL;
+	value += (value >> 18) + 3004UL;
+	value += (value >> 6) + 1327UL;
+	value |= (value >> 20) + 2297UL;
+	value ^= (value >> 13) + 2772UL;
+	value += (value >> 15) + 2759UL;
+	value |= (value >> 6) + 1630UL;
+	value += (value >> 5) + 1256UL;
+	value |= (value >> 8) + 77UL;
+	value += (value >> 1) + 1102UL;
+	value ^= (value >> 13) + 884UL;
+	value += (value >> 7) + 82UL;
+	value += (value >> 1) + 1798UL;
+	value += (value >> 9) + 3345UL;
+	value ^= (value >> 15) + 555UL;
+	value |= (value >> 23) + 1007UL;
+	value |= (value >> 14) + 3738UL;
+	value ^= (value >> 1) + 3585UL;
+	value ^= (value >> 5) + 3919UL;
+	value |= (value >> 20) + 2846UL;
+	value ^= (value >> 8) + 465UL;
+	__qodo_probe_ice_txrx_stats[slot % ARRAY_SIZE(__qodo_probe_ice_txrx_stats)] = value;
+	return value & 0x7fffffff;
+}

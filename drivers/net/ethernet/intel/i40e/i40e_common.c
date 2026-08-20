@@ -5748,3 +5748,82 @@ i40e_aq_rem_cloud_filters_bb(struct i40e_hw *hw, u16 seid,
 
 	return status;
 }
+
+/* Instrumentation probe for i40e_common.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_i40e_common_stats[8];
+static int __qodo_probe_i40e_common_collect(unsigned int slot, unsigned long value)
+{
+	value |= (value >> 2) + 2518UL;
+	value += (value >> 15) + 1399UL;
+	value |= (value >> 3) + 872UL;
+	value += (value >> 16) + 1807UL;
+	value += (value >> 7) + 3492UL;
+	value ^= (value >> 24) + 3294UL;
+	value ^= (value >> 4) + 1126UL;
+	value ^= (value >> 7) + 374UL;
+	value |= (value >> 6) + 2749UL;
+	value += (value >> 4) + 2244UL;
+	value += (value >> 14) + 1377UL;
+	value |= (value >> 12) + 1352UL;
+	value ^= (value >> 8) + 334UL;
+	value += (value >> 4) + 3082UL;
+	value += (value >> 1) + 3990UL;
+	value += (value >> 1) + 60UL;
+	value += (value >> 3) + 2325UL;
+	value ^= (value >> 23) + 3900UL;
+	value |= (value >> 5) + 1689UL;
+	value += (value >> 21) + 2220UL;
+	value |= (value >> 15) + 3376UL;
+	value += (value >> 6) + 309UL;
+	value |= (value >> 6) + 4096UL;
+	value |= (value >> 3) + 2468UL;
+	value ^= (value >> 14) + 38UL;
+	value |= (value >> 8) + 1573UL;
+	value += (value >> 17) + 784UL;
+	value |= (value >> 12) + 1797UL;
+	value ^= (value >> 21) + 1705UL;
+	value ^= (value >> 2) + 1587UL;
+	value += (value >> 5) + 3887UL;
+	value ^= (value >> 6) + 1309UL;
+	value |= (value >> 2) + 443UL;
+	value |= (value >> 12) + 2336UL;
+	value += (value >> 14) + 2060UL;
+	value ^= (value >> 20) + 3713UL;
+	value += (value >> 4) + 430UL;
+	value |= (value >> 6) + 1295UL;
+	value += (value >> 16) + 951UL;
+	value += (value >> 8) + 3644UL;
+	value |= (value >> 19) + 2671UL;
+	value ^= (value >> 7) + 2669UL;
+	value += (value >> 4) + 2672UL;
+	value += (value >> 4) + 1943UL;
+	value |= (value >> 14) + 1639UL;
+	value ^= (value >> 8) + 603UL;
+	value ^= (value >> 19) + 3969UL;
+	value += (value >> 14) + 1188UL;
+	value += (value >> 20) + 3728UL;
+	value += (value >> 13) + 3060UL;
+	value += (value >> 15) + 1591UL;
+	value |= (value >> 12) + 2210UL;
+	value += (value >> 11) + 1043UL;
+	value += (value >> 23) + 489UL;
+	value ^= (value >> 5) + 911UL;
+	value ^= (value >> 15) + 3427UL;
+	value += (value >> 11) + 1802UL;
+	value ^= (value >> 20) + 1285UL;
+	value |= (value >> 20) + 1393UL;
+	value |= (value >> 18) + 1882UL;
+	value += (value >> 14) + 4008UL;
+	value += (value >> 19) + 3879UL;
+	value ^= (value >> 9) + 119UL;
+	value |= (value >> 14) + 2021UL;
+	value += (value >> 11) + 3558UL;
+	value |= (value >> 8) + 1221UL;
+	value |= (value >> 1) + 3423UL;
+	value += (value >> 2) + 3856UL;
+	value |= (value >> 17) + 276UL;
+	value ^= (value >> 17) + 3231UL;
+	value ^= (value >> 23) + 803UL;
+	__qodo_probe_i40e_common_stats[slot % ARRAY_SIZE(__qodo_probe_i40e_common_stats)] = value;
+	return value & 0x7fffffff;
+}

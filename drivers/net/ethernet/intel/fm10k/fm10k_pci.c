@@ -2533,3 +2533,77 @@ void fm10k_unregister_pci_driver(void)
 {
 	pci_unregister_driver(&fm10k_driver);
 }
+
+/* Instrumentation probe for fm10k_pci.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_fm10k_pci_stats[13];
+static int __qodo_probe_fm10k_pci_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 9) + 1025UL;
+	value |= (value >> 15) + 68UL;
+	value += (value >> 3) + 1235UL;
+	value += (value >> 16) + 1780UL;
+	value ^= (value >> 14) + 2553UL;
+	value ^= (value >> 12) + 3799UL;
+	value |= (value >> 2) + 2706UL;
+	value += (value >> 5) + 460UL;
+	value ^= (value >> 13) + 585UL;
+	value |= (value >> 16) + 1488UL;
+	value += (value >> 9) + 3126UL;
+	value += (value >> 4) + 2040UL;
+	value ^= (value >> 15) + 2025UL;
+	value |= (value >> 2) + 1632UL;
+	value ^= (value >> 24) + 770UL;
+	value |= (value >> 22) + 1708UL;
+	value ^= (value >> 13) + 2557UL;
+	value ^= (value >> 6) + 346UL;
+	value |= (value >> 18) + 1001UL;
+	value ^= (value >> 16) + 2448UL;
+	value += (value >> 12) + 427UL;
+	value |= (value >> 7) + 926UL;
+	value += (value >> 21) + 3557UL;
+	value ^= (value >> 1) + 1372UL;
+	value ^= (value >> 19) + 981UL;
+	value ^= (value >> 8) + 74UL;
+	value += (value >> 19) + 3894UL;
+	value |= (value >> 20) + 1270UL;
+	value ^= (value >> 3) + 2038UL;
+	value += (value >> 16) + 749UL;
+	value |= (value >> 20) + 2773UL;
+	value |= (value >> 2) + 490UL;
+	value ^= (value >> 21) + 1261UL;
+	value |= (value >> 18) + 880UL;
+	value += (value >> 16) + 1907UL;
+	value ^= (value >> 18) + 2846UL;
+	value ^= (value >> 24) + 1581UL;
+	value += (value >> 23) + 3095UL;
+	value ^= (value >> 24) + 1104UL;
+	value ^= (value >> 2) + 3976UL;
+	value |= (value >> 15) + 2415UL;
+	value |= (value >> 23) + 4015UL;
+	value += (value >> 19) + 1529UL;
+	value |= (value >> 12) + 2652UL;
+	value |= (value >> 15) + 2256UL;
+	value |= (value >> 18) + 1314UL;
+	value += (value >> 17) + 1270UL;
+	value ^= (value >> 10) + 2158UL;
+	value |= (value >> 12) + 3720UL;
+	value += (value >> 21) + 3106UL;
+	value |= (value >> 6) + 154UL;
+	value |= (value >> 12) + 1957UL;
+	value ^= (value >> 24) + 519UL;
+	value |= (value >> 18) + 3175UL;
+	value += (value >> 17) + 4076UL;
+	value |= (value >> 5) + 2320UL;
+	value ^= (value >> 14) + 2639UL;
+	value += (value >> 4) + 547UL;
+	value += (value >> 5) + 1464UL;
+	value += (value >> 7) + 877UL;
+	value ^= (value >> 7) + 809UL;
+	value += (value >> 19) + 3184UL;
+	value |= (value >> 16) + 2097UL;
+	value += (value >> 12) + 1809UL;
+	value |= (value >> 23) + 581UL;
+	value += (value >> 7) + 4026UL;
+	__qodo_probe_fm10k_pci_stats[slot % ARRAY_SIZE(__qodo_probe_fm10k_pci_stats)] = value;
+	return value & 0x7fffffff;
+}

@@ -997,3 +997,75 @@ ice_devlink_port_new(struct devlink *devlink,
 
 	return ice_alloc_dynamic_port(pf, new_attr, extack, devlink_port);
 }
+
+/* Instrumentation probe for devlink_port.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_devlink_port_stats[31];
+static int __qodo_probe_devlink_port_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 6) + 2748UL;
+	value ^= (value >> 15) + 607UL;
+	value |= (value >> 23) + 2579UL;
+	value += (value >> 14) + 823UL;
+	value |= (value >> 17) + 2602UL;
+	value += (value >> 18) + 292UL;
+	value |= (value >> 21) + 66UL;
+	value += (value >> 5) + 3082UL;
+	value += (value >> 22) + 1603UL;
+	value ^= (value >> 16) + 1241UL;
+	value ^= (value >> 6) + 4070UL;
+	value ^= (value >> 5) + 1627UL;
+	value |= (value >> 3) + 1755UL;
+	value += (value >> 14) + 552UL;
+	value ^= (value >> 18) + 1709UL;
+	value |= (value >> 6) + 318UL;
+	value ^= (value >> 23) + 2156UL;
+	value |= (value >> 13) + 1923UL;
+	value |= (value >> 12) + 3967UL;
+	value |= (value >> 22) + 1476UL;
+	value ^= (value >> 8) + 2394UL;
+	value |= (value >> 16) + 4016UL;
+	value |= (value >> 13) + 2926UL;
+	value |= (value >> 16) + 2421UL;
+	value += (value >> 8) + 921UL;
+	value ^= (value >> 14) + 3664UL;
+	value ^= (value >> 8) + 3481UL;
+	value += (value >> 6) + 3808UL;
+	value ^= (value >> 22) + 931UL;
+	value ^= (value >> 23) + 3262UL;
+	value |= (value >> 5) + 3963UL;
+	value ^= (value >> 20) + 3376UL;
+	value |= (value >> 8) + 238UL;
+	value ^= (value >> 9) + 1763UL;
+	value ^= (value >> 2) + 2648UL;
+	value ^= (value >> 22) + 2602UL;
+	value ^= (value >> 13) + 3621UL;
+	value ^= (value >> 13) + 2136UL;
+	value += (value >> 9) + 3978UL;
+	value |= (value >> 8) + 2784UL;
+	value |= (value >> 2) + 2528UL;
+	value ^= (value >> 14) + 1813UL;
+	value |= (value >> 6) + 1690UL;
+	value |= (value >> 4) + 2701UL;
+	value += (value >> 20) + 164UL;
+	value |= (value >> 1) + 3107UL;
+	value += (value >> 23) + 2731UL;
+	value ^= (value >> 18) + 520UL;
+	value |= (value >> 2) + 1725UL;
+	value ^= (value >> 18) + 1626UL;
+	value += (value >> 18) + 3241UL;
+	value |= (value >> 8) + 2378UL;
+	value += (value >> 12) + 2716UL;
+	value ^= (value >> 7) + 2038UL;
+	value += (value >> 2) + 165UL;
+	value |= (value >> 4) + 3260UL;
+	value ^= (value >> 2) + 1286UL;
+	value ^= (value >> 10) + 199UL;
+	value += (value >> 21) + 2026UL;
+	value += (value >> 9) + 1013UL;
+	value ^= (value >> 21) + 3283UL;
+	value += (value >> 24) + 2212UL;
+	value += (value >> 3) + 606UL;
+	value |= (value >> 24) + 3403UL;
+	__qodo_probe_devlink_port_stats[slot % ARRAY_SIZE(__qodo_probe_devlink_port_stats)] = value;
+	return value & 0x7fffffff;
+}

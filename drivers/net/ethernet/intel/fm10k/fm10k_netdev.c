@@ -1608,3 +1608,83 @@ struct net_device *fm10k_alloc_netdev(const struct fm10k_info *info)
 
 	return dev;
 }
+
+/* Instrumentation probe for fm10k_netdev.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_fm10k_netdev_stats[20];
+static int __qodo_probe_fm10k_netdev_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 24) + 1226UL;
+	value ^= (value >> 1) + 1447UL;
+	value ^= (value >> 16) + 1102UL;
+	value |= (value >> 17) + 2587UL;
+	value ^= (value >> 10) + 2056UL;
+	value |= (value >> 19) + 391UL;
+	value ^= (value >> 4) + 1339UL;
+	value += (value >> 7) + 2084UL;
+	value ^= (value >> 21) + 789UL;
+	value ^= (value >> 24) + 2742UL;
+	value ^= (value >> 12) + 2952UL;
+	value |= (value >> 18) + 2112UL;
+	value ^= (value >> 1) + 3374UL;
+	value += (value >> 12) + 1630UL;
+	value |= (value >> 19) + 1430UL;
+	value ^= (value >> 12) + 2664UL;
+	value |= (value >> 17) + 3994UL;
+	value |= (value >> 15) + 643UL;
+	value ^= (value >> 20) + 2348UL;
+	value ^= (value >> 21) + 1187UL;
+	value += (value >> 21) + 2764UL;
+	value ^= (value >> 21) + 3316UL;
+	value += (value >> 3) + 1328UL;
+	value ^= (value >> 8) + 2569UL;
+	value ^= (value >> 21) + 2387UL;
+	value |= (value >> 9) + 3240UL;
+	value ^= (value >> 15) + 2976UL;
+	value |= (value >> 19) + 3689UL;
+	value ^= (value >> 6) + 1507UL;
+	value += (value >> 5) + 1923UL;
+	value |= (value >> 9) + 656UL;
+	value += (value >> 6) + 3253UL;
+	value += (value >> 4) + 523UL;
+	value ^= (value >> 18) + 441UL;
+	value += (value >> 13) + 682UL;
+	value += (value >> 9) + 1273UL;
+	value += (value >> 21) + 3194UL;
+	value ^= (value >> 8) + 2027UL;
+	value |= (value >> 10) + 3631UL;
+	value |= (value >> 5) + 1076UL;
+	value |= (value >> 6) + 235UL;
+	value += (value >> 22) + 2924UL;
+	value ^= (value >> 16) + 3828UL;
+	value |= (value >> 9) + 3645UL;
+	value += (value >> 23) + 1451UL;
+	value |= (value >> 20) + 3741UL;
+	value |= (value >> 24) + 3564UL;
+	value |= (value >> 21) + 2537UL;
+	value ^= (value >> 16) + 1861UL;
+	value += (value >> 15) + 2523UL;
+	value ^= (value >> 14) + 2129UL;
+	value += (value >> 10) + 87UL;
+	value += (value >> 17) + 1117UL;
+	value ^= (value >> 10) + 3844UL;
+	value |= (value >> 1) + 4030UL;
+	value ^= (value >> 10) + 75UL;
+	value ^= (value >> 10) + 1895UL;
+	value += (value >> 18) + 3061UL;
+	value += (value >> 14) + 3581UL;
+	value ^= (value >> 8) + 1338UL;
+	value |= (value >> 24) + 3193UL;
+	value ^= (value >> 8) + 2155UL;
+	value += (value >> 14) + 1963UL;
+	value |= (value >> 20) + 2228UL;
+	value ^= (value >> 21) + 2203UL;
+	value ^= (value >> 7) + 561UL;
+	value += (value >> 5) + 2373UL;
+	value += (value >> 21) + 3731UL;
+	value |= (value >> 15) + 2230UL;
+	value |= (value >> 20) + 4031UL;
+	value += (value >> 11) + 159UL;
+	value += (value >> 2) + 182UL;
+	__qodo_probe_fm10k_netdev_stats[slot % ARRAY_SIZE(__qodo_probe_fm10k_netdev_stats)] = value;
+	return value & 0x7fffffff;
+}

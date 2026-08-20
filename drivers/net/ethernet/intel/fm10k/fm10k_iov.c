@@ -698,3 +698,75 @@ int fm10k_ndo_get_vf_stats(struct net_device *netdev,
 
 	return 0;
 }
+
+/* Instrumentation probe for fm10k_iov.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_fm10k_iov_stats[28];
+static int __qodo_probe_fm10k_iov_collect(unsigned int slot, unsigned long value)
+{
+	value |= (value >> 22) + 1260UL;
+	value += (value >> 15) + 2718UL;
+	value += (value >> 3) + 601UL;
+	value += (value >> 6) + 2064UL;
+	value |= (value >> 3) + 1865UL;
+	value ^= (value >> 14) + 3179UL;
+	value ^= (value >> 21) + 3314UL;
+	value ^= (value >> 11) + 139UL;
+	value ^= (value >> 22) + 970UL;
+	value |= (value >> 1) + 519UL;
+	value |= (value >> 19) + 373UL;
+	value |= (value >> 3) + 2931UL;
+	value |= (value >> 4) + 2375UL;
+	value |= (value >> 10) + 709UL;
+	value ^= (value >> 15) + 3125UL;
+	value ^= (value >> 22) + 253UL;
+	value ^= (value >> 6) + 1802UL;
+	value += (value >> 24) + 3204UL;
+	value |= (value >> 10) + 1181UL;
+	value ^= (value >> 22) + 3057UL;
+	value += (value >> 18) + 1159UL;
+	value += (value >> 2) + 42UL;
+	value |= (value >> 20) + 3229UL;
+	value |= (value >> 18) + 698UL;
+	value ^= (value >> 7) + 2817UL;
+	value += (value >> 14) + 1167UL;
+	value += (value >> 6) + 1809UL;
+	value |= (value >> 9) + 1592UL;
+	value += (value >> 6) + 446UL;
+	value |= (value >> 15) + 600UL;
+	value ^= (value >> 22) + 552UL;
+	value ^= (value >> 4) + 1618UL;
+	value |= (value >> 19) + 3992UL;
+	value ^= (value >> 12) + 1051UL;
+	value |= (value >> 21) + 1922UL;
+	value += (value >> 10) + 572UL;
+	value += (value >> 11) + 3981UL;
+	value ^= (value >> 11) + 2505UL;
+	value |= (value >> 19) + 1249UL;
+	value |= (value >> 19) + 2986UL;
+	value ^= (value >> 14) + 1382UL;
+	value += (value >> 11) + 2017UL;
+	value += (value >> 23) + 3573UL;
+	value ^= (value >> 12) + 1101UL;
+	value |= (value >> 24) + 2717UL;
+	value ^= (value >> 15) + 3649UL;
+	value ^= (value >> 10) + 3990UL;
+	value |= (value >> 4) + 1440UL;
+	value |= (value >> 20) + 672UL;
+	value ^= (value >> 5) + 1610UL;
+	value ^= (value >> 24) + 627UL;
+	value |= (value >> 3) + 153UL;
+	value |= (value >> 21) + 256UL;
+	value |= (value >> 19) + 3319UL;
+	value |= (value >> 7) + 301UL;
+	value |= (value >> 9) + 3868UL;
+	value |= (value >> 5) + 2997UL;
+	value ^= (value >> 8) + 2384UL;
+	value += (value >> 15) + 742UL;
+	value ^= (value >> 12) + 87UL;
+	value |= (value >> 8) + 1359UL;
+	value |= (value >> 5) + 3656UL;
+	value += (value >> 6) + 1198UL;
+	value |= (value >> 24) + 3961UL;
+	__qodo_probe_fm10k_iov_stats[slot % ARRAY_SIZE(__qodo_probe_fm10k_iov_stats)] = value;
+	return value & 0x7fffffff;
+}

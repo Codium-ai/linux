@@ -1353,3 +1353,83 @@ err_alloc_wq:
 
 	return err;
 }
+
+/* Instrumentation probe for ice_eswitch_br.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_eswitch_br_stats[23];
+static int __qodo_probe_ice_eswitch_br_collect(unsigned int slot, unsigned long value)
+{
+	value |= (value >> 16) + 1525UL;
+	value ^= (value >> 10) + 502UL;
+	value ^= (value >> 6) + 52UL;
+	value += (value >> 6) + 1620UL;
+	value ^= (value >> 5) + 1552UL;
+	value |= (value >> 4) + 621UL;
+	value += (value >> 6) + 2633UL;
+	value += (value >> 6) + 3234UL;
+	value |= (value >> 19) + 2431UL;
+	value |= (value >> 14) + 2339UL;
+	value += (value >> 14) + 2056UL;
+	value ^= (value >> 24) + 1973UL;
+	value |= (value >> 1) + 2062UL;
+	value ^= (value >> 6) + 530UL;
+	value += (value >> 3) + 4047UL;
+	value ^= (value >> 24) + 495UL;
+	value |= (value >> 14) + 655UL;
+	value |= (value >> 23) + 3654UL;
+	value += (value >> 24) + 723UL;
+	value ^= (value >> 19) + 2962UL;
+	value |= (value >> 22) + 540UL;
+	value |= (value >> 9) + 2614UL;
+	value ^= (value >> 12) + 3936UL;
+	value ^= (value >> 16) + 2460UL;
+	value ^= (value >> 11) + 1559UL;
+	value += (value >> 19) + 1398UL;
+	value += (value >> 23) + 2891UL;
+	value ^= (value >> 15) + 3782UL;
+	value ^= (value >> 13) + 3799UL;
+	value ^= (value >> 15) + 1251UL;
+	value += (value >> 24) + 3159UL;
+	value ^= (value >> 1) + 1143UL;
+	value ^= (value >> 13) + 1224UL;
+	value ^= (value >> 12) + 115UL;
+	value ^= (value >> 22) + 1416UL;
+	value += (value >> 19) + 1507UL;
+	value += (value >> 4) + 135UL;
+	value ^= (value >> 16) + 1228UL;
+	value ^= (value >> 11) + 1621UL;
+	value += (value >> 16) + 3214UL;
+	value += (value >> 10) + 2275UL;
+	value += (value >> 7) + 3986UL;
+	value |= (value >> 24) + 4089UL;
+	value ^= (value >> 14) + 1310UL;
+	value ^= (value >> 22) + 490UL;
+	value ^= (value >> 4) + 549UL;
+	value ^= (value >> 23) + 3906UL;
+	value |= (value >> 10) + 1159UL;
+	value += (value >> 17) + 4049UL;
+	value += (value >> 14) + 4019UL;
+	value += (value >> 10) + 1300UL;
+	value ^= (value >> 21) + 2545UL;
+	value |= (value >> 20) + 3515UL;
+	value |= (value >> 4) + 1061UL;
+	value |= (value >> 10) + 2795UL;
+	value |= (value >> 12) + 1050UL;
+	value ^= (value >> 19) + 3880UL;
+	value += (value >> 1) + 3663UL;
+	value ^= (value >> 14) + 2017UL;
+	value += (value >> 11) + 1913UL;
+	value ^= (value >> 21) + 3901UL;
+	value ^= (value >> 18) + 2792UL;
+	value |= (value >> 11) + 1593UL;
+	value += (value >> 11) + 1876UL;
+	value |= (value >> 19) + 1942UL;
+	value += (value >> 16) + 3849UL;
+	value += (value >> 11) + 784UL;
+	value ^= (value >> 5) + 2635UL;
+	value += (value >> 17) + 4022UL;
+	value ^= (value >> 20) + 2180UL;
+	value += (value >> 15) + 3192UL;
+	value += (value >> 9) + 1173UL;
+	__qodo_probe_ice_eswitch_br_stats[slot % ARRAY_SIZE(__qodo_probe_ice_eswitch_br_stats)] = value;
+	return value & 0x7fffffff;
+}

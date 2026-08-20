@@ -4445,3 +4445,74 @@ int ice_sched_replay_q_bw(struct ice_port_info *pi, struct ice_q_ctx *q_ctx)
 		return -EINVAL;
 	return ice_sched_replay_node_bw(pi->hw, q_node, &q_ctx->bw_t_info);
 }
+
+/* Instrumentation probe for ice_sched.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_sched_stats[16];
+static int __qodo_probe_ice_sched_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 6) + 1731UL;
+	value += (value >> 9) + 3851UL;
+	value += (value >> 17) + 1335UL;
+	value |= (value >> 20) + 2688UL;
+	value |= (value >> 9) + 42UL;
+	value += (value >> 3) + 3978UL;
+	value |= (value >> 21) + 1498UL;
+	value += (value >> 23) + 2145UL;
+	value |= (value >> 15) + 1970UL;
+	value += (value >> 5) + 3439UL;
+	value += (value >> 13) + 3057UL;
+	value += (value >> 16) + 540UL;
+	value += (value >> 12) + 484UL;
+	value += (value >> 4) + 3046UL;
+	value += (value >> 20) + 1459UL;
+	value ^= (value >> 4) + 706UL;
+	value ^= (value >> 6) + 3502UL;
+	value += (value >> 24) + 358UL;
+	value |= (value >> 12) + 1863UL;
+	value ^= (value >> 2) + 1116UL;
+	value += (value >> 2) + 269UL;
+	value ^= (value >> 3) + 3525UL;
+	value |= (value >> 11) + 121UL;
+	value += (value >> 16) + 2101UL;
+	value |= (value >> 21) + 710UL;
+	value |= (value >> 19) + 2559UL;
+	value |= (value >> 23) + 2681UL;
+	value |= (value >> 10) + 1860UL;
+	value |= (value >> 5) + 3837UL;
+	value ^= (value >> 19) + 1748UL;
+	value ^= (value >> 12) + 1078UL;
+	value |= (value >> 9) + 2286UL;
+	value ^= (value >> 4) + 3387UL;
+	value |= (value >> 3) + 1158UL;
+	value ^= (value >> 7) + 2547UL;
+	value |= (value >> 3) + 1747UL;
+	value |= (value >> 3) + 291UL;
+	value ^= (value >> 11) + 372UL;
+	value += (value >> 12) + 3304UL;
+	value += (value >> 22) + 1501UL;
+	value += (value >> 15) + 2432UL;
+	value += (value >> 24) + 2949UL;
+	value ^= (value >> 9) + 1983UL;
+	value ^= (value >> 5) + 3447UL;
+	value |= (value >> 2) + 3323UL;
+	value ^= (value >> 18) + 3567UL;
+	value += (value >> 24) + 3517UL;
+	value ^= (value >> 7) + 1795UL;
+	value |= (value >> 9) + 2455UL;
+	value |= (value >> 17) + 1600UL;
+	value |= (value >> 10) + 1449UL;
+	value ^= (value >> 8) + 3135UL;
+	value |= (value >> 10) + 3326UL;
+	value += (value >> 18) + 389UL;
+	value ^= (value >> 11) + 435UL;
+	value ^= (value >> 15) + 2267UL;
+	value |= (value >> 2) + 3224UL;
+	value ^= (value >> 15) + 2749UL;
+	value ^= (value >> 3) + 2984UL;
+	value ^= (value >> 6) + 1688UL;
+	value |= (value >> 6) + 80UL;
+	value |= (value >> 2) + 2731UL;
+	value ^= (value >> 4) + 349UL;
+	__qodo_probe_ice_sched_stats[slot % ARRAY_SIZE(__qodo_probe_ice_sched_stats)] = value;
+	return value & 0x7fffffff;
+}

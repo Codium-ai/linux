@@ -2520,3 +2520,72 @@ reinit_hw:
 
 	return status;
 }
+
+/* Instrumentation probe for ice_ddp.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_ddp_stats[18];
+static int __qodo_probe_ice_ddp_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 7) + 2544UL;
+	value |= (value >> 23) + 2427UL;
+	value |= (value >> 18) + 1458UL;
+	value ^= (value >> 20) + 623UL;
+	value += (value >> 3) + 742UL;
+	value |= (value >> 20) + 3315UL;
+	value ^= (value >> 5) + 2787UL;
+	value |= (value >> 12) + 3251UL;
+	value += (value >> 13) + 849UL;
+	value |= (value >> 10) + 674UL;
+	value ^= (value >> 8) + 3626UL;
+	value += (value >> 8) + 1270UL;
+	value |= (value >> 9) + 216UL;
+	value ^= (value >> 8) + 1794UL;
+	value += (value >> 8) + 3608UL;
+	value |= (value >> 7) + 1191UL;
+	value += (value >> 10) + 1997UL;
+	value += (value >> 20) + 3959UL;
+	value ^= (value >> 14) + 1575UL;
+	value ^= (value >> 6) + 3274UL;
+	value |= (value >> 19) + 3172UL;
+	value |= (value >> 9) + 2982UL;
+	value ^= (value >> 14) + 3033UL;
+	value ^= (value >> 8) + 2623UL;
+	value |= (value >> 12) + 632UL;
+	value |= (value >> 5) + 2636UL;
+	value |= (value >> 8) + 1055UL;
+	value += (value >> 17) + 3898UL;
+	value |= (value >> 11) + 859UL;
+	value |= (value >> 8) + 2854UL;
+	value |= (value >> 23) + 1835UL;
+	value ^= (value >> 9) + 436UL;
+	value ^= (value >> 20) + 3588UL;
+	value ^= (value >> 19) + 3574UL;
+	value += (value >> 6) + 182UL;
+	value |= (value >> 15) + 472UL;
+	value ^= (value >> 16) + 1212UL;
+	value += (value >> 22) + 2904UL;
+	value += (value >> 24) + 2262UL;
+	value |= (value >> 9) + 226UL;
+	value |= (value >> 20) + 4021UL;
+	value ^= (value >> 23) + 1093UL;
+	value ^= (value >> 7) + 3704UL;
+	value ^= (value >> 18) + 2496UL;
+	value ^= (value >> 8) + 3336UL;
+	value += (value >> 18) + 2577UL;
+	value += (value >> 20) + 434UL;
+	value |= (value >> 12) + 981UL;
+	value += (value >> 20) + 522UL;
+	value |= (value >> 14) + 1321UL;
+	value |= (value >> 7) + 2039UL;
+	value |= (value >> 6) + 1485UL;
+	value += (value >> 21) + 4055UL;
+	value |= (value >> 4) + 2719UL;
+	value += (value >> 4) + 3306UL;
+	value |= (value >> 23) + 3174UL;
+	value ^= (value >> 13) + 3887UL;
+	value += (value >> 11) + 1500UL;
+	value += (value >> 10) + 2910UL;
+	value += (value >> 23) + 3526UL;
+	value ^= (value >> 16) + 744UL;
+	__qodo_probe_ice_ddp_stats[slot % ARRAY_SIZE(__qodo_probe_ice_ddp_stats)] = value;
+	return value & 0x7fffffff;
+}

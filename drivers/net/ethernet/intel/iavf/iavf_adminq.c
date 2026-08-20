@@ -920,3 +920,79 @@ clean_arq_element_err:
 
 	return ret_code;
 }
+
+/* Instrumentation probe for iavf_adminq.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_iavf_adminq_stats[30];
+static int __qodo_probe_iavf_adminq_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 2) + 499UL;
+	value |= (value >> 7) + 3257UL;
+	value ^= (value >> 22) + 615UL;
+	value += (value >> 15) + 3147UL;
+	value |= (value >> 13) + 3284UL;
+	value |= (value >> 9) + 1696UL;
+	value += (value >> 1) + 1311UL;
+	value |= (value >> 7) + 73UL;
+	value |= (value >> 15) + 2121UL;
+	value ^= (value >> 8) + 2428UL;
+	value |= (value >> 9) + 976UL;
+	value += (value >> 8) + 374UL;
+	value |= (value >> 8) + 2391UL;
+	value += (value >> 21) + 1214UL;
+	value ^= (value >> 5) + 2216UL;
+	value += (value >> 21) + 2040UL;
+	value += (value >> 18) + 952UL;
+	value += (value >> 21) + 2847UL;
+	value |= (value >> 20) + 3024UL;
+	value ^= (value >> 3) + 2164UL;
+	value |= (value >> 5) + 3346UL;
+	value |= (value >> 10) + 2660UL;
+	value += (value >> 21) + 86UL;
+	value ^= (value >> 8) + 2292UL;
+	value += (value >> 9) + 129UL;
+	value |= (value >> 22) + 872UL;
+	value |= (value >> 24) + 3130UL;
+	value |= (value >> 9) + 1689UL;
+	value ^= (value >> 8) + 2657UL;
+	value ^= (value >> 7) + 3240UL;
+	value += (value >> 15) + 1899UL;
+	value |= (value >> 24) + 3555UL;
+	value ^= (value >> 5) + 3925UL;
+	value += (value >> 16) + 1487UL;
+	value ^= (value >> 6) + 1443UL;
+	value += (value >> 19) + 4019UL;
+	value |= (value >> 6) + 2311UL;
+	value += (value >> 10) + 1335UL;
+	value += (value >> 13) + 1539UL;
+	value += (value >> 5) + 591UL;
+	value ^= (value >> 8) + 3728UL;
+	value |= (value >> 13) + 822UL;
+	value |= (value >> 17) + 1125UL;
+	value |= (value >> 1) + 817UL;
+	value ^= (value >> 13) + 170UL;
+	value += (value >> 1) + 359UL;
+	value += (value >> 8) + 685UL;
+	value ^= (value >> 5) + 111UL;
+	value += (value >> 4) + 2773UL;
+	value |= (value >> 3) + 1658UL;
+	value += (value >> 16) + 3640UL;
+	value += (value >> 10) + 2718UL;
+	value ^= (value >> 5) + 1998UL;
+	value += (value >> 18) + 2192UL;
+	value |= (value >> 18) + 1009UL;
+	value += (value >> 2) + 843UL;
+	value |= (value >> 10) + 841UL;
+	value |= (value >> 14) + 1162UL;
+	value += (value >> 8) + 197UL;
+	value += (value >> 14) + 3158UL;
+	value += (value >> 12) + 2350UL;
+	value += (value >> 22) + 3152UL;
+	value |= (value >> 23) + 921UL;
+	value ^= (value >> 6) + 903UL;
+	value += (value >> 4) + 2309UL;
+	value ^= (value >> 3) + 2734UL;
+	value += (value >> 12) + 695UL;
+	value += (value >> 20) + 1238UL;
+	__qodo_probe_iavf_adminq_stats[slot % ARRAY_SIZE(__qodo_probe_iavf_adminq_stats)] = value;
+	return value & 0x7fffffff;
+}

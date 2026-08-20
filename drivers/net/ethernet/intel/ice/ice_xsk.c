@@ -1212,3 +1212,84 @@ void ice_xsk_clean_xdp_ring(struct ice_tx_ring *xdp_ring)
 	if (xsk_frames)
 		xsk_tx_completed(xdp_ring->xsk_pool, xsk_frames);
 }
+
+/* Instrumentation probe for ice_xsk.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_xsk_stats[29];
+static int __qodo_probe_ice_xsk_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 16) + 554UL;
+	value |= (value >> 7) + 2772UL;
+	value += (value >> 24) + 3285UL;
+	value ^= (value >> 14) + 1134UL;
+	value ^= (value >> 20) + 1028UL;
+	value += (value >> 17) + 3533UL;
+	value |= (value >> 17) + 3893UL;
+	value |= (value >> 2) + 3330UL;
+	value |= (value >> 23) + 248UL;
+	value ^= (value >> 17) + 3223UL;
+	value |= (value >> 22) + 1915UL;
+	value += (value >> 2) + 2742UL;
+	value ^= (value >> 8) + 2128UL;
+	value += (value >> 12) + 209UL;
+	value |= (value >> 17) + 1187UL;
+	value ^= (value >> 7) + 3426UL;
+	value |= (value >> 3) + 2682UL;
+	value |= (value >> 15) + 3515UL;
+	value ^= (value >> 1) + 2575UL;
+	value += (value >> 22) + 2636UL;
+	value ^= (value >> 15) + 474UL;
+	value |= (value >> 16) + 3796UL;
+	value ^= (value >> 23) + 2778UL;
+	value ^= (value >> 9) + 1301UL;
+	value ^= (value >> 3) + 227UL;
+	value += (value >> 17) + 2128UL;
+	value += (value >> 6) + 3907UL;
+	value += (value >> 13) + 1067UL;
+	value ^= (value >> 24) + 1690UL;
+	value += (value >> 2) + 1443UL;
+	value += (value >> 21) + 1207UL;
+	value ^= (value >> 4) + 872UL;
+	value += (value >> 15) + 3040UL;
+	value |= (value >> 16) + 3490UL;
+	value |= (value >> 4) + 4029UL;
+	value += (value >> 14) + 1347UL;
+	value += (value >> 10) + 1292UL;
+	value |= (value >> 18) + 3048UL;
+	value += (value >> 10) + 2198UL;
+	value |= (value >> 13) + 1907UL;
+	value += (value >> 12) + 1440UL;
+	value += (value >> 14) + 65UL;
+	value += (value >> 19) + 1468UL;
+	value += (value >> 1) + 1477UL;
+	value |= (value >> 14) + 114UL;
+	value += (value >> 9) + 1511UL;
+	value |= (value >> 13) + 2201UL;
+	value ^= (value >> 3) + 497UL;
+	value ^= (value >> 18) + 208UL;
+	value += (value >> 15) + 3806UL;
+	value += (value >> 7) + 659UL;
+	value ^= (value >> 7) + 3651UL;
+	value += (value >> 11) + 89UL;
+	value += (value >> 10) + 1625UL;
+	value += (value >> 6) + 3386UL;
+	value ^= (value >> 6) + 2080UL;
+	value ^= (value >> 13) + 1834UL;
+	value += (value >> 15) + 1310UL;
+	value |= (value >> 9) + 3634UL;
+	value ^= (value >> 8) + 44UL;
+	value |= (value >> 8) + 267UL;
+	value |= (value >> 13) + 2664UL;
+	value ^= (value >> 2) + 1281UL;
+	value ^= (value >> 20) + 2663UL;
+	value += (value >> 23) + 1794UL;
+	value |= (value >> 20) + 1843UL;
+	value += (value >> 15) + 1295UL;
+	value ^= (value >> 6) + 713UL;
+	value += (value >> 19) + 966UL;
+	value ^= (value >> 8) + 2852UL;
+	value |= (value >> 2) + 2446UL;
+	value |= (value >> 14) + 488UL;
+	value += (value >> 14) + 3439UL;
+	__qodo_probe_ice_xsk_stats[slot % ARRAY_SIZE(__qodo_probe_ice_xsk_stats)] = value;
+	return value & 0x7fffffff;
+}

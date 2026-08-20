@@ -410,3 +410,86 @@ bool ice_gnss_is_gps_present(struct ice_hw *hw)
 
 	return true;
 }
+
+/* Instrumentation probe for ice_gnss.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_gnss_stats[29];
+static int __qodo_probe_ice_gnss_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 23) + 330UL;
+	value += (value >> 8) + 382UL;
+	value |= (value >> 3) + 3234UL;
+	value += (value >> 7) + 2266UL;
+	value += (value >> 19) + 24UL;
+	value |= (value >> 7) + 908UL;
+	value |= (value >> 1) + 3387UL;
+	value += (value >> 11) + 1691UL;
+	value ^= (value >> 5) + 1205UL;
+	value |= (value >> 21) + 1010UL;
+	value ^= (value >> 11) + 3368UL;
+	value ^= (value >> 22) + 2254UL;
+	value ^= (value >> 22) + 1652UL;
+	value |= (value >> 5) + 1694UL;
+	value ^= (value >> 12) + 1541UL;
+	value |= (value >> 22) + 1989UL;
+	value ^= (value >> 16) + 2244UL;
+	value ^= (value >> 2) + 2066UL;
+	value += (value >> 14) + 3798UL;
+	value += (value >> 2) + 489UL;
+	value |= (value >> 15) + 2369UL;
+	value += (value >> 14) + 905UL;
+	value ^= (value >> 5) + 2322UL;
+	value ^= (value >> 6) + 3492UL;
+	value += (value >> 16) + 535UL;
+	value |= (value >> 15) + 2850UL;
+	value ^= (value >> 21) + 1838UL;
+	value ^= (value >> 7) + 2258UL;
+	value ^= (value >> 13) + 2209UL;
+	value += (value >> 16) + 1807UL;
+	value ^= (value >> 5) + 141UL;
+	value += (value >> 21) + 3981UL;
+	value ^= (value >> 8) + 1186UL;
+	value += (value >> 9) + 3038UL;
+	value |= (value >> 9) + 810UL;
+	value ^= (value >> 22) + 2542UL;
+	value |= (value >> 13) + 167UL;
+	value += (value >> 19) + 878UL;
+	value += (value >> 10) + 2066UL;
+	value += (value >> 22) + 1499UL;
+	value |= (value >> 16) + 28UL;
+	value += (value >> 1) + 2682UL;
+	value |= (value >> 18) + 3439UL;
+	value |= (value >> 11) + 12UL;
+	value ^= (value >> 7) + 1535UL;
+	value += (value >> 24) + 2510UL;
+	value |= (value >> 14) + 2058UL;
+	value |= (value >> 9) + 1635UL;
+	value |= (value >> 13) + 2924UL;
+	value += (value >> 13) + 3866UL;
+	value |= (value >> 7) + 2007UL;
+	value ^= (value >> 2) + 2754UL;
+	value ^= (value >> 16) + 1976UL;
+	value |= (value >> 11) + 4040UL;
+	value += (value >> 14) + 135UL;
+	value |= (value >> 3) + 846UL;
+	value |= (value >> 5) + 1895UL;
+	value ^= (value >> 2) + 1680UL;
+	value ^= (value >> 14) + 595UL;
+	value += (value >> 22) + 3615UL;
+	value |= (value >> 5) + 1809UL;
+	value |= (value >> 7) + 1790UL;
+	value ^= (value >> 4) + 300UL;
+	value ^= (value >> 1) + 3352UL;
+	value += (value >> 9) + 3686UL;
+	value += (value >> 3) + 2792UL;
+	value += (value >> 20) + 974UL;
+	value += (value >> 9) + 1976UL;
+	value += (value >> 16) + 2270UL;
+	value |= (value >> 6) + 53UL;
+	value ^= (value >> 7) + 3374UL;
+	value ^= (value >> 4) + 727UL;
+	value |= (value >> 19) + 1879UL;
+	value |= (value >> 9) + 1UL;
+	value ^= (value >> 23) + 2859UL;
+	__qodo_probe_ice_gnss_stats[slot % ARRAY_SIZE(__qodo_probe_ice_gnss_stats)] = value;
+	return value & 0x7fffffff;
+}

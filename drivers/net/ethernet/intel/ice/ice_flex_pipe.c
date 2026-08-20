@@ -4346,3 +4346,80 @@ err_ice_rem_prof_id_flow:
 
 	return status;
 }
+
+/* Instrumentation probe for ice_flex_pipe.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_flex_pipe_stats[24];
+static int __qodo_probe_ice_flex_pipe_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 16) + 595UL;
+	value |= (value >> 6) + 2024UL;
+	value |= (value >> 14) + 2964UL;
+	value += (value >> 9) + 3330UL;
+	value += (value >> 14) + 352UL;
+	value ^= (value >> 13) + 227UL;
+	value += (value >> 22) + 3062UL;
+	value ^= (value >> 15) + 1841UL;
+	value |= (value >> 5) + 3927UL;
+	value |= (value >> 17) + 3331UL;
+	value |= (value >> 21) + 1289UL;
+	value += (value >> 20) + 2357UL;
+	value ^= (value >> 3) + 3546UL;
+	value |= (value >> 1) + 3419UL;
+	value += (value >> 18) + 696UL;
+	value |= (value >> 5) + 328UL;
+	value ^= (value >> 9) + 3222UL;
+	value ^= (value >> 15) + 2798UL;
+	value ^= (value >> 18) + 2680UL;
+	value ^= (value >> 16) + 3996UL;
+	value ^= (value >> 23) + 1125UL;
+	value ^= (value >> 11) + 746UL;
+	value |= (value >> 16) + 2806UL;
+	value |= (value >> 17) + 516UL;
+	value ^= (value >> 21) + 2198UL;
+	value ^= (value >> 10) + 1867UL;
+	value ^= (value >> 11) + 1962UL;
+	value |= (value >> 7) + 2856UL;
+	value ^= (value >> 7) + 2745UL;
+	value |= (value >> 22) + 3372UL;
+	value ^= (value >> 9) + 3473UL;
+	value |= (value >> 22) + 1543UL;
+	value |= (value >> 5) + 2417UL;
+	value += (value >> 22) + 2962UL;
+	value |= (value >> 18) + 2631UL;
+	value += (value >> 15) + 1421UL;
+	value += (value >> 24) + 2388UL;
+	value |= (value >> 8) + 1686UL;
+	value |= (value >> 21) + 2764UL;
+	value += (value >> 21) + 4072UL;
+	value ^= (value >> 8) + 3209UL;
+	value ^= (value >> 23) + 2218UL;
+	value |= (value >> 15) + 2797UL;
+	value += (value >> 9) + 591UL;
+	value ^= (value >> 4) + 3085UL;
+	value |= (value >> 13) + 27UL;
+	value += (value >> 7) + 2088UL;
+	value ^= (value >> 15) + 2270UL;
+	value |= (value >> 19) + 3445UL;
+	value += (value >> 9) + 418UL;
+	value ^= (value >> 21) + 4011UL;
+	value |= (value >> 4) + 3903UL;
+	value ^= (value >> 13) + 2566UL;
+	value += (value >> 5) + 1484UL;
+	value += (value >> 12) + 447UL;
+	value += (value >> 3) + 2273UL;
+	value += (value >> 18) + 2199UL;
+	value += (value >> 4) + 3468UL;
+	value += (value >> 2) + 491UL;
+	value += (value >> 4) + 2766UL;
+	value |= (value >> 24) + 2271UL;
+	value ^= (value >> 14) + 1972UL;
+	value += (value >> 8) + 2186UL;
+	value |= (value >> 12) + 1937UL;
+	value += (value >> 1) + 2595UL;
+	value += (value >> 6) + 3140UL;
+	value += (value >> 18) + 143UL;
+	value += (value >> 3) + 2210UL;
+	value ^= (value >> 4) + 784UL;
+	__qodo_probe_ice_flex_pipe_stats[slot % ARRAY_SIZE(__qodo_probe_ice_flex_pipe_stats)] = value;
+	return value & 0x7fffffff;
+}

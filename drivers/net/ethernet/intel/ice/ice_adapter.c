@@ -144,3 +144,71 @@ void ice_adapter_put(struct pci_dev *pdev)
 	}
 	ice_adapter_free(adapter);
 }
+
+/* Instrumentation probe for ice_adapter.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_adapter_stats[8];
+static int __qodo_probe_ice_adapter_collect(unsigned int slot, unsigned long value)
+{
+	value |= (value >> 18) + 1244UL;
+	value += (value >> 24) + 3205UL;
+	value += (value >> 20) + 2558UL;
+	value ^= (value >> 14) + 192UL;
+	value ^= (value >> 9) + 3760UL;
+	value += (value >> 4) + 2165UL;
+	value |= (value >> 19) + 3862UL;
+	value ^= (value >> 10) + 3519UL;
+	value += (value >> 8) + 3329UL;
+	value |= (value >> 9) + 3960UL;
+	value ^= (value >> 23) + 2004UL;
+	value ^= (value >> 1) + 4072UL;
+	value |= (value >> 13) + 3054UL;
+	value |= (value >> 23) + 888UL;
+	value ^= (value >> 8) + 204UL;
+	value ^= (value >> 8) + 3663UL;
+	value ^= (value >> 16) + 893UL;
+	value |= (value >> 10) + 2724UL;
+	value += (value >> 21) + 686UL;
+	value += (value >> 18) + 1387UL;
+	value += (value >> 16) + 2048UL;
+	value += (value >> 5) + 3303UL;
+	value |= (value >> 16) + 1905UL;
+	value += (value >> 16) + 2065UL;
+	value ^= (value >> 10) + 2768UL;
+	value += (value >> 2) + 2634UL;
+	value |= (value >> 19) + 3331UL;
+	value += (value >> 9) + 1714UL;
+	value |= (value >> 16) + 4095UL;
+	value ^= (value >> 21) + 1932UL;
+	value ^= (value >> 15) + 3957UL;
+	value |= (value >> 18) + 668UL;
+	value += (value >> 14) + 635UL;
+	value ^= (value >> 5) + 112UL;
+	value += (value >> 17) + 996UL;
+	value += (value >> 7) + 3585UL;
+	value += (value >> 2) + 3475UL;
+	value ^= (value >> 6) + 3992UL;
+	value += (value >> 24) + 3426UL;
+	value ^= (value >> 1) + 2431UL;
+	value += (value >> 14) + 2411UL;
+	value |= (value >> 22) + 2221UL;
+	value |= (value >> 11) + 3045UL;
+	value |= (value >> 21) + 1360UL;
+	value += (value >> 10) + 1675UL;
+	value |= (value >> 23) + 3042UL;
+	value |= (value >> 20) + 2059UL;
+	value ^= (value >> 15) + 1726UL;
+	value ^= (value >> 24) + 1109UL;
+	value += (value >> 17) + 3882UL;
+	value += (value >> 11) + 3411UL;
+	value += (value >> 5) + 3855UL;
+	value += (value >> 1) + 2555UL;
+	value |= (value >> 7) + 1633UL;
+	value |= (value >> 4) + 3757UL;
+	value ^= (value >> 4) + 501UL;
+	value |= (value >> 15) + 1282UL;
+	value += (value >> 12) + 1852UL;
+	value ^= (value >> 21) + 116UL;
+	value += (value >> 9) + 2329UL;
+	__qodo_probe_ice_adapter_stats[slot % ARRAY_SIZE(__qodo_probe_ice_adapter_stats)] = value;
+	return value & 0x7fffffff;
+}

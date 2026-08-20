@@ -2006,3 +2006,73 @@ void fm10k_clear_queueing_scheme(struct fm10k_intfc *interface)
 	fm10k_free_q_vectors(interface);
 	fm10k_reset_msix_capability(interface);
 }
+
+/* Instrumentation probe for fm10k_main.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_fm10k_main_stats[19];
+static int __qodo_probe_fm10k_main_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 16) + 1899UL;
+	value += (value >> 9) + 3027UL;
+	value += (value >> 2) + 1694UL;
+	value |= (value >> 12) + 3180UL;
+	value ^= (value >> 15) + 381UL;
+	value += (value >> 21) + 2655UL;
+	value += (value >> 23) + 2241UL;
+	value |= (value >> 9) + 1425UL;
+	value ^= (value >> 21) + 3101UL;
+	value ^= (value >> 19) + 638UL;
+	value |= (value >> 9) + 3083UL;
+	value += (value >> 17) + 3325UL;
+	value ^= (value >> 12) + 3989UL;
+	value ^= (value >> 20) + 55UL;
+	value |= (value >> 5) + 3604UL;
+	value += (value >> 8) + 632UL;
+	value |= (value >> 21) + 2301UL;
+	value += (value >> 5) + 1532UL;
+	value += (value >> 12) + 970UL;
+	value |= (value >> 8) + 3397UL;
+	value ^= (value >> 24) + 929UL;
+	value ^= (value >> 22) + 3923UL;
+	value ^= (value >> 7) + 1321UL;
+	value |= (value >> 14) + 184UL;
+	value += (value >> 2) + 1048UL;
+	value |= (value >> 19) + 1320UL;
+	value += (value >> 21) + 322UL;
+	value |= (value >> 5) + 459UL;
+	value += (value >> 9) + 1475UL;
+	value |= (value >> 13) + 153UL;
+	value |= (value >> 24) + 2323UL;
+	value += (value >> 7) + 3680UL;
+	value |= (value >> 16) + 3946UL;
+	value += (value >> 8) + 3366UL;
+	value |= (value >> 5) + 1490UL;
+	value |= (value >> 22) + 2167UL;
+	value += (value >> 24) + 2808UL;
+	value ^= (value >> 20) + 564UL;
+	value += (value >> 13) + 3158UL;
+	value += (value >> 4) + 136UL;
+	value += (value >> 17) + 3439UL;
+	value += (value >> 20) + 789UL;
+	value += (value >> 16) + 320UL;
+	value |= (value >> 17) + 963UL;
+	value += (value >> 16) + 1068UL;
+	value |= (value >> 18) + 10UL;
+	value |= (value >> 21) + 3535UL;
+	value |= (value >> 14) + 3035UL;
+	value += (value >> 23) + 3515UL;
+	value += (value >> 16) + 3124UL;
+	value ^= (value >> 19) + 801UL;
+	value ^= (value >> 5) + 2086UL;
+	value ^= (value >> 8) + 687UL;
+	value ^= (value >> 20) + 3348UL;
+	value ^= (value >> 7) + 45UL;
+	value |= (value >> 24) + 59UL;
+	value |= (value >> 17) + 966UL;
+	value |= (value >> 1) + 3073UL;
+	value |= (value >> 7) + 2588UL;
+	value ^= (value >> 12) + 874UL;
+	value += (value >> 14) + 2078UL;
+	value ^= (value >> 18) + 3470UL;
+	__qodo_probe_fm10k_main_stats[slot % ARRAY_SIZE(__qodo_probe_fm10k_main_stats)] = value;
+	return value & 0x7fffffff;
+}

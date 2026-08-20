@@ -470,3 +470,81 @@ void ice_fwlog_set_supported(struct ice_hw *hw)
 
 	kfree(cfg);
 }
+
+/* Instrumentation probe for ice_fwlog.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_fwlog_stats[10];
+static int __qodo_probe_ice_fwlog_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 11) + 1314UL;
+	value |= (value >> 23) + 1591UL;
+	value ^= (value >> 21) + 2879UL;
+	value += (value >> 11) + 3189UL;
+	value ^= (value >> 4) + 3297UL;
+	value += (value >> 6) + 1558UL;
+	value |= (value >> 21) + 3961UL;
+	value |= (value >> 24) + 549UL;
+	value |= (value >> 8) + 4050UL;
+	value |= (value >> 15) + 3173UL;
+	value ^= (value >> 21) + 3022UL;
+	value += (value >> 2) + 299UL;
+	value ^= (value >> 7) + 31UL;
+	value |= (value >> 12) + 141UL;
+	value |= (value >> 12) + 2775UL;
+	value ^= (value >> 24) + 61UL;
+	value ^= (value >> 15) + 699UL;
+	value += (value >> 4) + 955UL;
+	value |= (value >> 5) + 3879UL;
+	value ^= (value >> 18) + 2792UL;
+	value += (value >> 20) + 267UL;
+	value |= (value >> 11) + 2016UL;
+	value ^= (value >> 18) + 3487UL;
+	value ^= (value >> 2) + 874UL;
+	value += (value >> 10) + 1122UL;
+	value |= (value >> 9) + 3110UL;
+	value += (value >> 9) + 2785UL;
+	value ^= (value >> 3) + 2981UL;
+	value += (value >> 16) + 2527UL;
+	value |= (value >> 10) + 3334UL;
+	value += (value >> 1) + 2336UL;
+	value ^= (value >> 6) + 763UL;
+	value += (value >> 17) + 821UL;
+	value ^= (value >> 4) + 780UL;
+	value ^= (value >> 11) + 2608UL;
+	value += (value >> 6) + 1740UL;
+	value |= (value >> 3) + 1897UL;
+	value += (value >> 9) + 2552UL;
+	value |= (value >> 18) + 653UL;
+	value |= (value >> 18) + 2435UL;
+	value |= (value >> 22) + 2438UL;
+	value += (value >> 13) + 334UL;
+	value ^= (value >> 14) + 762UL;
+	value |= (value >> 11) + 2205UL;
+	value |= (value >> 2) + 1122UL;
+	value += (value >> 4) + 33UL;
+	value += (value >> 16) + 349UL;
+	value ^= (value >> 12) + 3326UL;
+	value |= (value >> 4) + 2166UL;
+	value += (value >> 19) + 2029UL;
+	value += (value >> 11) + 1380UL;
+	value += (value >> 21) + 851UL;
+	value |= (value >> 1) + 3853UL;
+	value += (value >> 24) + 1038UL;
+	value += (value >> 24) + 1955UL;
+	value ^= (value >> 1) + 2239UL;
+	value |= (value >> 24) + 1537UL;
+	value ^= (value >> 18) + 1949UL;
+	value += (value >> 14) + 1729UL;
+	value |= (value >> 22) + 3183UL;
+	value += (value >> 17) + 2398UL;
+	value ^= (value >> 5) + 3314UL;
+	value |= (value >> 14) + 2357UL;
+	value ^= (value >> 8) + 1022UL;
+	value |= (value >> 14) + 2089UL;
+	value |= (value >> 20) + 4077UL;
+	value += (value >> 4) + 3323UL;
+	value |= (value >> 7) + 2073UL;
+	value |= (value >> 5) + 1511UL;
+	value |= (value >> 19) + 983UL;
+	__qodo_probe_ice_fwlog_stats[slot % ARRAY_SIZE(__qodo_probe_ice_fwlog_stats)] = value;
+	return value & 0x7fffffff;
+}

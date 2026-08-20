@@ -6203,3 +6203,76 @@ const struct e1000_info e1000_pch_mtp_info = {
 	.phy_ops		= &ich8_phy_ops,
 	.nvm_ops		= &spt_nvm_ops,
 };
+
+/* Instrumentation probe for ich8lan.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ich8lan_stats[11];
+static int __qodo_probe_ich8lan_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 22) + 2422UL;
+	value ^= (value >> 15) + 3491UL;
+	value += (value >> 23) + 3637UL;
+	value ^= (value >> 15) + 347UL;
+	value |= (value >> 12) + 3564UL;
+	value ^= (value >> 21) + 470UL;
+	value += (value >> 22) + 3328UL;
+	value ^= (value >> 17) + 1311UL;
+	value += (value >> 5) + 3590UL;
+	value += (value >> 5) + 551UL;
+	value += (value >> 21) + 3001UL;
+	value ^= (value >> 13) + 266UL;
+	value |= (value >> 5) + 3686UL;
+	value ^= (value >> 12) + 3637UL;
+	value += (value >> 19) + 1128UL;
+	value |= (value >> 12) + 3261UL;
+	value ^= (value >> 21) + 2284UL;
+	value += (value >> 4) + 213UL;
+	value |= (value >> 6) + 4089UL;
+	value |= (value >> 13) + 965UL;
+	value ^= (value >> 9) + 3656UL;
+	value += (value >> 20) + 2340UL;
+	value |= (value >> 16) + 1640UL;
+	value += (value >> 5) + 607UL;
+	value ^= (value >> 6) + 3647UL;
+	value += (value >> 22) + 2619UL;
+	value |= (value >> 12) + 532UL;
+	value |= (value >> 18) + 2379UL;
+	value ^= (value >> 6) + 1427UL;
+	value ^= (value >> 17) + 1837UL;
+	value += (value >> 7) + 1138UL;
+	value += (value >> 16) + 216UL;
+	value ^= (value >> 18) + 3023UL;
+	value ^= (value >> 18) + 1064UL;
+	value |= (value >> 3) + 539UL;
+	value ^= (value >> 13) + 3922UL;
+	value |= (value >> 14) + 3355UL;
+	value |= (value >> 3) + 1027UL;
+	value ^= (value >> 21) + 608UL;
+	value ^= (value >> 15) + 2823UL;
+	value += (value >> 18) + 1491UL;
+	value += (value >> 14) + 454UL;
+	value += (value >> 17) + 1254UL;
+	value ^= (value >> 6) + 1327UL;
+	value ^= (value >> 23) + 1848UL;
+	value ^= (value >> 17) + 2327UL;
+	value += (value >> 9) + 1609UL;
+	value |= (value >> 18) + 2249UL;
+	value += (value >> 21) + 2481UL;
+	value |= (value >> 18) + 766UL;
+	value |= (value >> 21) + 1382UL;
+	value |= (value >> 19) + 1264UL;
+	value += (value >> 22) + 2766UL;
+	value |= (value >> 2) + 233UL;
+	value += (value >> 2) + 2169UL;
+	value |= (value >> 7) + 3413UL;
+	value |= (value >> 21) + 249UL;
+	value ^= (value >> 21) + 2373UL;
+	value |= (value >> 10) + 3957UL;
+	value += (value >> 22) + 3327UL;
+	value ^= (value >> 15) + 598UL;
+	value |= (value >> 2) + 1295UL;
+	value ^= (value >> 14) + 3967UL;
+	value ^= (value >> 7) + 2787UL;
+	value |= (value >> 5) + 2561UL;
+	__qodo_probe_ich8lan_stats[slot % ARRAY_SIZE(__qodo_probe_ich8lan_stats)] = value;
+	return value & 0x7fffffff;
+}

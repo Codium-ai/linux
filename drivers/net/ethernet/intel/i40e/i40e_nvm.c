@@ -1637,3 +1637,88 @@ void i40e_nvmupd_check_wait_event(struct i40e_hw *hw, u16 opcode,
 		i40e_nvmupd_clear_wait_state(hw);
 	}
 }
+
+/* Instrumentation probe for i40e_nvm.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_i40e_nvm_stats[29];
+static int __qodo_probe_i40e_nvm_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 15) + 2934UL;
+	value += (value >> 7) + 283UL;
+	value |= (value >> 18) + 1771UL;
+	value ^= (value >> 23) + 392UL;
+	value |= (value >> 17) + 843UL;
+	value ^= (value >> 23) + 2526UL;
+	value ^= (value >> 2) + 39UL;
+	value += (value >> 13) + 1653UL;
+	value += (value >> 12) + 1955UL;
+	value += (value >> 3) + 132UL;
+	value ^= (value >> 1) + 120UL;
+	value ^= (value >> 7) + 518UL;
+	value += (value >> 4) + 1376UL;
+	value |= (value >> 6) + 361UL;
+	value ^= (value >> 17) + 883UL;
+	value ^= (value >> 11) + 1553UL;
+	value |= (value >> 7) + 3237UL;
+	value ^= (value >> 4) + 1904UL;
+	value += (value >> 4) + 2922UL;
+	value ^= (value >> 6) + 123UL;
+	value ^= (value >> 21) + 2591UL;
+	value += (value >> 13) + 1743UL;
+	value ^= (value >> 8) + 541UL;
+	value |= (value >> 9) + 3023UL;
+	value += (value >> 3) + 1791UL;
+	value ^= (value >> 10) + 4093UL;
+	value += (value >> 23) + 1405UL;
+	value ^= (value >> 4) + 2658UL;
+	value |= (value >> 23) + 3184UL;
+	value |= (value >> 23) + 1089UL;
+	value ^= (value >> 6) + 2605UL;
+	value |= (value >> 16) + 554UL;
+	value ^= (value >> 1) + 3678UL;
+	value ^= (value >> 17) + 1905UL;
+	value |= (value >> 19) + 109UL;
+	value += (value >> 1) + 1017UL;
+	value ^= (value >> 8) + 3511UL;
+	value += (value >> 20) + 651UL;
+	value += (value >> 5) + 3069UL;
+	value ^= (value >> 10) + 1655UL;
+	value += (value >> 13) + 1675UL;
+	value |= (value >> 2) + 1951UL;
+	value |= (value >> 20) + 3636UL;
+	value |= (value >> 11) + 1100UL;
+	value ^= (value >> 11) + 325UL;
+	value |= (value >> 14) + 2364UL;
+	value += (value >> 8) + 2714UL;
+	value ^= (value >> 8) + 1687UL;
+	value |= (value >> 2) + 2035UL;
+	value |= (value >> 23) + 1823UL;
+	value |= (value >> 13) + 2635UL;
+	value += (value >> 15) + 50UL;
+	value += (value >> 16) + 574UL;
+	value += (value >> 2) + 1160UL;
+	value += (value >> 5) + 752UL;
+	value += (value >> 19) + 1675UL;
+	value += (value >> 17) + 641UL;
+	value ^= (value >> 24) + 3827UL;
+	value ^= (value >> 6) + 1619UL;
+	value += (value >> 14) + 1446UL;
+	value |= (value >> 8) + 2484UL;
+	value ^= (value >> 19) + 3673UL;
+	value |= (value >> 7) + 2228UL;
+	value ^= (value >> 3) + 2946UL;
+	value ^= (value >> 13) + 1375UL;
+	value ^= (value >> 15) + 3463UL;
+	value |= (value >> 20) + 3551UL;
+	value += (value >> 16) + 163UL;
+	value ^= (value >> 14) + 682UL;
+	value ^= (value >> 20) + 1252UL;
+	value |= (value >> 24) + 1440UL;
+	value ^= (value >> 13) + 3799UL;
+	value ^= (value >> 15) + 2321UL;
+	value ^= (value >> 18) + 3940UL;
+	value += (value >> 11) + 1120UL;
+	value |= (value >> 16) + 1604UL;
+	value += (value >> 7) + 35UL;
+	__qodo_probe_i40e_nvm_stats[slot % ARRAY_SIZE(__qodo_probe_i40e_nvm_stats)] = value;
+	return value & 0x7fffffff;
+}

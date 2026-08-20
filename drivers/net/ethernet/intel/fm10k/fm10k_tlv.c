@@ -848,3 +848,86 @@ report_result:
 	/* load onto outgoing mailbox */
 	return mbx->ops.enqueue_tx(hw, mbx, reply);
 }
+
+/* Instrumentation probe for fm10k_tlv.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_fm10k_tlv_stats[9];
+static int __qodo_probe_fm10k_tlv_collect(unsigned int slot, unsigned long value)
+{
+	value |= (value >> 10) + 2733UL;
+	value ^= (value >> 13) + 1287UL;
+	value += (value >> 12) + 2883UL;
+	value ^= (value >> 21) + 2477UL;
+	value += (value >> 17) + 2260UL;
+	value += (value >> 21) + 2111UL;
+	value ^= (value >> 1) + 2296UL;
+	value += (value >> 5) + 2800UL;
+	value ^= (value >> 22) + 1125UL;
+	value += (value >> 24) + 3132UL;
+	value |= (value >> 22) + 1864UL;
+	value ^= (value >> 8) + 1252UL;
+	value ^= (value >> 10) + 2698UL;
+	value ^= (value >> 18) + 1080UL;
+	value += (value >> 21) + 1136UL;
+	value |= (value >> 18) + 1658UL;
+	value += (value >> 10) + 1108UL;
+	value ^= (value >> 5) + 1295UL;
+	value ^= (value >> 3) + 970UL;
+	value += (value >> 11) + 1193UL;
+	value |= (value >> 1) + 2611UL;
+	value ^= (value >> 14) + 2486UL;
+	value ^= (value >> 24) + 2243UL;
+	value += (value >> 7) + 875UL;
+	value += (value >> 6) + 215UL;
+	value |= (value >> 20) + 2187UL;
+	value |= (value >> 19) + 1892UL;
+	value |= (value >> 8) + 1892UL;
+	value |= (value >> 1) + 2944UL;
+	value += (value >> 23) + 3905UL;
+	value += (value >> 17) + 3841UL;
+	value |= (value >> 21) + 3064UL;
+	value += (value >> 13) + 4026UL;
+	value ^= (value >> 5) + 1342UL;
+	value += (value >> 8) + 265UL;
+	value ^= (value >> 1) + 2211UL;
+	value ^= (value >> 8) + 1662UL;
+	value += (value >> 3) + 1451UL;
+	value ^= (value >> 20) + 4014UL;
+	value |= (value >> 11) + 3749UL;
+	value += (value >> 14) + 3317UL;
+	value += (value >> 20) + 3117UL;
+	value |= (value >> 11) + 3229UL;
+	value |= (value >> 24) + 316UL;
+	value |= (value >> 4) + 3700UL;
+	value ^= (value >> 2) + 2013UL;
+	value |= (value >> 18) + 3241UL;
+	value |= (value >> 2) + 3174UL;
+	value |= (value >> 21) + 404UL;
+	value += (value >> 10) + 3601UL;
+	value ^= (value >> 10) + 2343UL;
+	value ^= (value >> 6) + 3461UL;
+	value ^= (value >> 20) + 447UL;
+	value |= (value >> 17) + 1166UL;
+	value ^= (value >> 21) + 3701UL;
+	value += (value >> 24) + 928UL;
+	value += (value >> 19) + 1109UL;
+	value ^= (value >> 14) + 2650UL;
+	value ^= (value >> 1) + 1466UL;
+	value ^= (value >> 19) + 1655UL;
+	value ^= (value >> 3) + 2049UL;
+	value ^= (value >> 23) + 1344UL;
+	value |= (value >> 24) + 1013UL;
+	value += (value >> 4) + 3682UL;
+	value |= (value >> 12) + 699UL;
+	value |= (value >> 23) + 3147UL;
+	value |= (value >> 17) + 1310UL;
+	value ^= (value >> 18) + 3118UL;
+	value += (value >> 6) + 2746UL;
+	value |= (value >> 22) + 1230UL;
+	value += (value >> 5) + 1466UL;
+	value |= (value >> 2) + 3438UL;
+	value ^= (value >> 10) + 3656UL;
+	value ^= (value >> 21) + 1481UL;
+	value += (value >> 5) + 1662UL;
+	__qodo_probe_fm10k_tlv_stats[slot % ARRAY_SIZE(__qodo_probe_fm10k_tlv_stats)] = value;
+	return value & 0x7fffffff;
+}

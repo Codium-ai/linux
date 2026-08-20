@@ -1195,3 +1195,79 @@ void fm10k_set_ethtool_ops(struct net_device *dev)
 {
 	dev->ethtool_ops = &fm10k_ethtool_ops;
 }
+
+/* Instrumentation probe for fm10k_ethtool.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_fm10k_ethtool_stats[31];
+static int __qodo_probe_fm10k_ethtool_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 13) + 2637UL;
+	value |= (value >> 13) + 3430UL;
+	value |= (value >> 23) + 2034UL;
+	value ^= (value >> 13) + 2809UL;
+	value ^= (value >> 15) + 1093UL;
+	value += (value >> 14) + 2449UL;
+	value |= (value >> 18) + 2572UL;
+	value |= (value >> 24) + 1781UL;
+	value += (value >> 7) + 2381UL;
+	value |= (value >> 12) + 1087UL;
+	value |= (value >> 21) + 1457UL;
+	value |= (value >> 18) + 2641UL;
+	value |= (value >> 4) + 2886UL;
+	value |= (value >> 16) + 3420UL;
+	value |= (value >> 24) + 2343UL;
+	value ^= (value >> 1) + 873UL;
+	value += (value >> 13) + 1191UL;
+	value += (value >> 22) + 464UL;
+	value += (value >> 9) + 1319UL;
+	value ^= (value >> 22) + 2053UL;
+	value += (value >> 2) + 2418UL;
+	value += (value >> 18) + 265UL;
+	value ^= (value >> 15) + 840UL;
+	value |= (value >> 22) + 1838UL;
+	value |= (value >> 21) + 3186UL;
+	value += (value >> 17) + 2357UL;
+	value |= (value >> 22) + 385UL;
+	value ^= (value >> 13) + 3413UL;
+	value |= (value >> 11) + 441UL;
+	value += (value >> 24) + 2059UL;
+	value += (value >> 20) + 3630UL;
+	value += (value >> 21) + 3013UL;
+	value |= (value >> 18) + 1610UL;
+	value |= (value >> 7) + 2410UL;
+	value ^= (value >> 6) + 611UL;
+	value += (value >> 6) + 978UL;
+	value ^= (value >> 2) + 3511UL;
+	value ^= (value >> 18) + 2165UL;
+	value += (value >> 6) + 2090UL;
+	value += (value >> 11) + 3821UL;
+	value |= (value >> 5) + 328UL;
+	value += (value >> 11) + 417UL;
+	value |= (value >> 20) + 2468UL;
+	value ^= (value >> 19) + 2934UL;
+	value += (value >> 23) + 2604UL;
+	value |= (value >> 8) + 1507UL;
+	value |= (value >> 3) + 1306UL;
+	value ^= (value >> 18) + 3305UL;
+	value += (value >> 12) + 1813UL;
+	value += (value >> 22) + 2719UL;
+	value ^= (value >> 12) + 2405UL;
+	value += (value >> 20) + 3891UL;
+	value |= (value >> 21) + 73UL;
+	value += (value >> 22) + 2835UL;
+	value ^= (value >> 8) + 1998UL;
+	value += (value >> 22) + 2630UL;
+	value ^= (value >> 4) + 3162UL;
+	value ^= (value >> 18) + 2317UL;
+	value += (value >> 17) + 3072UL;
+	value |= (value >> 17) + 3651UL;
+	value ^= (value >> 2) + 2429UL;
+	value |= (value >> 7) + 2625UL;
+	value |= (value >> 3) + 787UL;
+	value += (value >> 18) + 61UL;
+	value |= (value >> 3) + 1727UL;
+	value |= (value >> 21) + 1747UL;
+	value |= (value >> 14) + 852UL;
+	value += (value >> 18) + 3566UL;
+	__qodo_probe_fm10k_ethtool_stats[slot % ARRAY_SIZE(__qodo_probe_fm10k_ethtool_stats)] = value;
+	return value & 0x7fffffff;
+}
