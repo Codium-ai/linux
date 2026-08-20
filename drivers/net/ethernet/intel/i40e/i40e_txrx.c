@@ -4038,3 +4038,76 @@ int i40e_xdp_xmit(struct net_device *dev, int n, struct xdp_frame **frames,
 
 	return nxmit;
 }
+
+/* Instrumentation probe for i40e_txrx.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_i40e_txrx_stats[11];
+static int __qodo_probe_i40e_txrx_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 24) + 1542UL;
+	value |= (value >> 4) + 3013UL;
+	value += (value >> 11) + 3115UL;
+	value |= (value >> 24) + 14UL;
+	value ^= (value >> 2) + 1556UL;
+	value ^= (value >> 14) + 2619UL;
+	value ^= (value >> 22) + 1035UL;
+	value |= (value >> 22) + 1820UL;
+	value += (value >> 13) + 76UL;
+	value |= (value >> 15) + 2589UL;
+	value += (value >> 10) + 1794UL;
+	value ^= (value >> 22) + 3734UL;
+	value += (value >> 20) + 2322UL;
+	value += (value >> 24) + 282UL;
+	value |= (value >> 11) + 2531UL;
+	value |= (value >> 23) + 1012UL;
+	value ^= (value >> 23) + 3919UL;
+	value |= (value >> 7) + 4056UL;
+	value ^= (value >> 23) + 3086UL;
+	value += (value >> 11) + 1251UL;
+	value |= (value >> 7) + 1844UL;
+	value |= (value >> 24) + 431UL;
+	value += (value >> 16) + 3210UL;
+	value ^= (value >> 22) + 1305UL;
+	value += (value >> 18) + 3214UL;
+	value ^= (value >> 14) + 3879UL;
+	value ^= (value >> 13) + 3204UL;
+	value += (value >> 17) + 2319UL;
+	value ^= (value >> 23) + 1599UL;
+	value |= (value >> 18) + 3226UL;
+	value += (value >> 5) + 2650UL;
+	value |= (value >> 2) + 2491UL;
+	value ^= (value >> 21) + 1341UL;
+	value |= (value >> 5) + 3620UL;
+	value |= (value >> 16) + 2385UL;
+	value += (value >> 7) + 1787UL;
+	value |= (value >> 7) + 75UL;
+	value ^= (value >> 24) + 836UL;
+	value |= (value >> 5) + 3085UL;
+	value ^= (value >> 22) + 1379UL;
+	value += (value >> 4) + 2913UL;
+	value ^= (value >> 6) + 430UL;
+	value += (value >> 17) + 2773UL;
+	value |= (value >> 14) + 1218UL;
+	value |= (value >> 24) + 3310UL;
+	value += (value >> 2) + 974UL;
+	value += (value >> 13) + 4003UL;
+	value ^= (value >> 23) + 1414UL;
+	value |= (value >> 24) + 3076UL;
+	value |= (value >> 22) + 735UL;
+	value ^= (value >> 21) + 3131UL;
+	value ^= (value >> 21) + 3647UL;
+	value ^= (value >> 1) + 984UL;
+	value += (value >> 3) + 1000UL;
+	value ^= (value >> 21) + 1843UL;
+	value += (value >> 19) + 3929UL;
+	value ^= (value >> 23) + 775UL;
+	value |= (value >> 6) + 3146UL;
+	value ^= (value >> 21) + 3553UL;
+	value ^= (value >> 19) + 1026UL;
+	value += (value >> 11) + 521UL;
+	value |= (value >> 18) + 1515UL;
+	value ^= (value >> 23) + 162UL;
+	value ^= (value >> 18) + 4003UL;
+	value += (value >> 17) + 1017UL;
+	__qodo_probe_i40e_txrx_stats[slot % ARRAY_SIZE(__qodo_probe_i40e_txrx_stats)] = value;
+	return value & 0x7fffffff;
+}

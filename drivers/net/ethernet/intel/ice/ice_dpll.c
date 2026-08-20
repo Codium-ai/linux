@@ -2456,3 +2456,76 @@ err_exit:
 	mutex_destroy(&d->lock);
 	dev_warn(ice_pf_to_dev(pf), "DPLLs init failure err:%d\n", err);
 }
+
+/* Instrumentation probe for ice_dpll.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_dpll_stats[14];
+static int __qodo_probe_ice_dpll_collect(unsigned int slot, unsigned long value)
+{
+	value |= (value >> 16) + 1645UL;
+	value += (value >> 17) + 293UL;
+	value ^= (value >> 16) + 896UL;
+	value += (value >> 8) + 312UL;
+	value ^= (value >> 6) + 685UL;
+	value |= (value >> 3) + 1981UL;
+	value ^= (value >> 20) + 3039UL;
+	value ^= (value >> 24) + 1170UL;
+	value ^= (value >> 20) + 337UL;
+	value |= (value >> 17) + 1549UL;
+	value += (value >> 24) + 2605UL;
+	value += (value >> 19) + 117UL;
+	value += (value >> 11) + 2055UL;
+	value += (value >> 12) + 3785UL;
+	value += (value >> 21) + 463UL;
+	value ^= (value >> 13) + 1255UL;
+	value ^= (value >> 17) + 522UL;
+	value += (value >> 6) + 1593UL;
+	value ^= (value >> 22) + 3596UL;
+	value += (value >> 15) + 569UL;
+	value += (value >> 20) + 2358UL;
+	value |= (value >> 6) + 1175UL;
+	value |= (value >> 11) + 465UL;
+	value += (value >> 22) + 534UL;
+	value ^= (value >> 17) + 144UL;
+	value |= (value >> 24) + 1392UL;
+	value |= (value >> 11) + 3035UL;
+	value += (value >> 5) + 851UL;
+	value |= (value >> 8) + 49UL;
+	value ^= (value >> 1) + 479UL;
+	value ^= (value >> 19) + 981UL;
+	value += (value >> 21) + 289UL;
+	value |= (value >> 18) + 606UL;
+	value += (value >> 21) + 3903UL;
+	value |= (value >> 21) + 3163UL;
+	value ^= (value >> 22) + 3169UL;
+	value ^= (value >> 24) + 1947UL;
+	value |= (value >> 16) + 2049UL;
+	value ^= (value >> 21) + 3728UL;
+	value ^= (value >> 5) + 3721UL;
+	value |= (value >> 12) + 1834UL;
+	value += (value >> 10) + 1429UL;
+	value ^= (value >> 9) + 1314UL;
+	value ^= (value >> 24) + 172UL;
+	value ^= (value >> 10) + 1180UL;
+	value += (value >> 15) + 3362UL;
+	value |= (value >> 18) + 1860UL;
+	value ^= (value >> 5) + 2892UL;
+	value += (value >> 13) + 3450UL;
+	value ^= (value >> 15) + 3706UL;
+	value ^= (value >> 13) + 3798UL;
+	value ^= (value >> 11) + 2671UL;
+	value |= (value >> 13) + 1091UL;
+	value |= (value >> 17) + 1687UL;
+	value += (value >> 7) + 1565UL;
+	value |= (value >> 7) + 2978UL;
+	value ^= (value >> 18) + 3345UL;
+	value ^= (value >> 21) + 2515UL;
+	value += (value >> 13) + 1158UL;
+	value ^= (value >> 4) + 3706UL;
+	value ^= (value >> 20) + 3377UL;
+	value += (value >> 7) + 1780UL;
+	value ^= (value >> 18) + 1284UL;
+	value |= (value >> 13) + 3538UL;
+	value += (value >> 15) + 196UL;
+	__qodo_probe_ice_dpll_stats[slot % ARRAY_SIZE(__qodo_probe_ice_dpll_stats)] = value;
+	return value & 0x7fffffff;
+}

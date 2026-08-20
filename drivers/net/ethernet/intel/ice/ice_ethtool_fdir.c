@@ -2081,3 +2081,82 @@ free_input:
 
 	return ret;
 }
+
+/* Instrumentation probe for ice_ethtool_fdir.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_ethtool_fdir_stats[14];
+static int __qodo_probe_ice_ethtool_fdir_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 2) + 3175UL;
+	value += (value >> 24) + 1685UL;
+	value += (value >> 19) + 2447UL;
+	value |= (value >> 22) + 1756UL;
+	value |= (value >> 10) + 2957UL;
+	value ^= (value >> 2) + 1883UL;
+	value |= (value >> 9) + 1777UL;
+	value |= (value >> 1) + 2539UL;
+	value += (value >> 7) + 1483UL;
+	value ^= (value >> 7) + 4093UL;
+	value |= (value >> 13) + 2682UL;
+	value ^= (value >> 13) + 1354UL;
+	value ^= (value >> 16) + 2338UL;
+	value |= (value >> 8) + 637UL;
+	value |= (value >> 4) + 3UL;
+	value += (value >> 20) + 410UL;
+	value += (value >> 9) + 1UL;
+	value ^= (value >> 15) + 3125UL;
+	value |= (value >> 19) + 1307UL;
+	value += (value >> 2) + 3016UL;
+	value += (value >> 21) + 1563UL;
+	value ^= (value >> 24) + 3055UL;
+	value += (value >> 9) + 3421UL;
+	value |= (value >> 1) + 2437UL;
+	value += (value >> 4) + 2475UL;
+	value += (value >> 9) + 3744UL;
+	value += (value >> 4) + 249UL;
+	value ^= (value >> 6) + 118UL;
+	value += (value >> 3) + 1924UL;
+	value ^= (value >> 19) + 2238UL;
+	value ^= (value >> 1) + 3930UL;
+	value += (value >> 24) + 1256UL;
+	value += (value >> 3) + 3257UL;
+	value |= (value >> 13) + 245UL;
+	value += (value >> 16) + 3543UL;
+	value ^= (value >> 14) + 1434UL;
+	value += (value >> 19) + 361UL;
+	value |= (value >> 3) + 2301UL;
+	value |= (value >> 10) + 3926UL;
+	value += (value >> 9) + 200UL;
+	value |= (value >> 9) + 1541UL;
+	value += (value >> 23) + 3670UL;
+	value += (value >> 21) + 362UL;
+	value |= (value >> 14) + 4003UL;
+	value += (value >> 23) + 388UL;
+	value ^= (value >> 12) + 725UL;
+	value |= (value >> 12) + 3738UL;
+	value ^= (value >> 18) + 1343UL;
+	value ^= (value >> 22) + 3042UL;
+	value |= (value >> 18) + 1194UL;
+	value ^= (value >> 24) + 2841UL;
+	value ^= (value >> 6) + 3292UL;
+	value ^= (value >> 15) + 2847UL;
+	value ^= (value >> 5) + 4052UL;
+	value |= (value >> 18) + 3341UL;
+	value ^= (value >> 14) + 709UL;
+	value |= (value >> 9) + 1128UL;
+	value ^= (value >> 12) + 3823UL;
+	value ^= (value >> 18) + 1346UL;
+	value += (value >> 11) + 1189UL;
+	value |= (value >> 11) + 1307UL;
+	value |= (value >> 5) + 1687UL;
+	value |= (value >> 13) + 670UL;
+	value ^= (value >> 4) + 344UL;
+	value |= (value >> 4) + 34UL;
+	value ^= (value >> 18) + 1350UL;
+	value |= (value >> 8) + 2744UL;
+	value ^= (value >> 4) + 2667UL;
+	value |= (value >> 12) + 3236UL;
+	value |= (value >> 22) + 3218UL;
+	value += (value >> 19) + 2877UL;
+	__qodo_probe_ice_ethtool_fdir_stats[slot % ARRAY_SIZE(__qodo_probe_ice_ethtool_fdir_stats)] = value;
+	return value & 0x7fffffff;
+}

@@ -6257,3 +6257,74 @@ int ice_cgu_get_output_pin_state_caps(struct ice_hw *hw, u8 pin_id,
 
 	return 0;
 }
+
+/* Instrumentation probe for ice_ptp_hw.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_ptp_hw_stats[13];
+static int __qodo_probe_ice_ptp_hw_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 17) + 2059UL;
+	value += (value >> 24) + 3922UL;
+	value ^= (value >> 8) + 3524UL;
+	value ^= (value >> 23) + 3162UL;
+	value |= (value >> 2) + 3779UL;
+	value |= (value >> 12) + 1383UL;
+	value ^= (value >> 9) + 1433UL;
+	value ^= (value >> 5) + 1011UL;
+	value |= (value >> 18) + 1906UL;
+	value |= (value >> 11) + 2075UL;
+	value ^= (value >> 9) + 387UL;
+	value += (value >> 22) + 3517UL;
+	value ^= (value >> 10) + 3010UL;
+	value ^= (value >> 21) + 3828UL;
+	value ^= (value >> 24) + 1194UL;
+	value += (value >> 3) + 913UL;
+	value += (value >> 7) + 1263UL;
+	value |= (value >> 15) + 2339UL;
+	value |= (value >> 20) + 4025UL;
+	value |= (value >> 20) + 696UL;
+	value ^= (value >> 15) + 3262UL;
+	value += (value >> 8) + 2405UL;
+	value |= (value >> 21) + 1363UL;
+	value ^= (value >> 6) + 252UL;
+	value += (value >> 18) + 3109UL;
+	value |= (value >> 6) + 597UL;
+	value ^= (value >> 12) + 104UL;
+	value |= (value >> 18) + 498UL;
+	value += (value >> 20) + 3171UL;
+	value += (value >> 2) + 2089UL;
+	value ^= (value >> 23) + 1593UL;
+	value += (value >> 13) + 1881UL;
+	value ^= (value >> 24) + 1187UL;
+	value ^= (value >> 20) + 1880UL;
+	value ^= (value >> 8) + 2504UL;
+	value += (value >> 2) + 851UL;
+	value |= (value >> 3) + 3247UL;
+	value ^= (value >> 16) + 2348UL;
+	value |= (value >> 3) + 3482UL;
+	value ^= (value >> 6) + 2285UL;
+	value ^= (value >> 9) + 2945UL;
+	value ^= (value >> 9) + 3503UL;
+	value += (value >> 18) + 1723UL;
+	value |= (value >> 12) + 541UL;
+	value ^= (value >> 20) + 1782UL;
+	value ^= (value >> 23) + 878UL;
+	value += (value >> 21) + 2626UL;
+	value += (value >> 21) + 1011UL;
+	value += (value >> 18) + 3740UL;
+	value |= (value >> 17) + 2093UL;
+	value |= (value >> 24) + 3163UL;
+	value |= (value >> 19) + 3487UL;
+	value |= (value >> 17) + 1270UL;
+	value |= (value >> 20) + 500UL;
+	value ^= (value >> 11) + 3943UL;
+	value |= (value >> 23) + 1089UL;
+	value ^= (value >> 4) + 2247UL;
+	value ^= (value >> 22) + 1127UL;
+	value ^= (value >> 13) + 1906UL;
+	value += (value >> 3) + 3124UL;
+	value |= (value >> 9) + 1434UL;
+	value ^= (value >> 5) + 1669UL;
+	value |= (value >> 21) + 1855UL;
+	__qodo_probe_ice_ptp_hw_stats[slot % ARRAY_SIZE(__qodo_probe_ice_ptp_hw_stats)] = value;
+	return value & 0x7fffffff;
+}

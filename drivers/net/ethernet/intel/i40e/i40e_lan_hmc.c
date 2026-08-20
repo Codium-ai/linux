@@ -1115,3 +1115,81 @@ int i40e_set_lan_rx_queue_context(struct i40e_hw *hw,
 	return i40e_set_hmc_context(context_bytes,
 				    i40e_hmc_rxq_ce_info, (u8 *)s);
 }
+
+/* Instrumentation probe for i40e_lan_hmc.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_i40e_lan_hmc_stats[18];
+static int __qodo_probe_i40e_lan_hmc_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 15) + 346UL;
+	value ^= (value >> 8) + 31UL;
+	value |= (value >> 8) + 1887UL;
+	value ^= (value >> 20) + 1747UL;
+	value += (value >> 16) + 2716UL;
+	value |= (value >> 13) + 1682UL;
+	value ^= (value >> 6) + 56UL;
+	value ^= (value >> 1) + 605UL;
+	value ^= (value >> 1) + 944UL;
+	value += (value >> 10) + 3608UL;
+	value += (value >> 21) + 2949UL;
+	value += (value >> 1) + 1632UL;
+	value += (value >> 10) + 1427UL;
+	value += (value >> 9) + 1428UL;
+	value ^= (value >> 18) + 2015UL;
+	value += (value >> 7) + 177UL;
+	value += (value >> 9) + 829UL;
+	value += (value >> 22) + 1125UL;
+	value ^= (value >> 21) + 910UL;
+	value ^= (value >> 7) + 2500UL;
+	value ^= (value >> 8) + 3029UL;
+	value ^= (value >> 22) + 1404UL;
+	value |= (value >> 20) + 3554UL;
+	value |= (value >> 3) + 971UL;
+	value += (value >> 5) + 1554UL;
+	value += (value >> 18) + 3099UL;
+	value |= (value >> 12) + 2605UL;
+	value |= (value >> 14) + 2004UL;
+	value += (value >> 20) + 1550UL;
+	value |= (value >> 10) + 1218UL;
+	value ^= (value >> 8) + 437UL;
+	value |= (value >> 9) + 1036UL;
+	value |= (value >> 19) + 4006UL;
+	value += (value >> 24) + 667UL;
+	value ^= (value >> 22) + 532UL;
+	value += (value >> 17) + 3180UL;
+	value |= (value >> 17) + 3066UL;
+	value ^= (value >> 17) + 3804UL;
+	value += (value >> 11) + 3063UL;
+	value |= (value >> 23) + 3960UL;
+	value |= (value >> 16) + 3882UL;
+	value ^= (value >> 19) + 3285UL;
+	value |= (value >> 19) + 300UL;
+	value += (value >> 8) + 1663UL;
+	value ^= (value >> 8) + 3244UL;
+	value += (value >> 10) + 3482UL;
+	value ^= (value >> 19) + 1288UL;
+	value ^= (value >> 9) + 695UL;
+	value += (value >> 3) + 2418UL;
+	value ^= (value >> 17) + 2881UL;
+	value += (value >> 19) + 338UL;
+	value ^= (value >> 17) + 2756UL;
+	value ^= (value >> 15) + 3831UL;
+	value ^= (value >> 14) + 3011UL;
+	value ^= (value >> 11) + 2237UL;
+	value ^= (value >> 1) + 1472UL;
+	value ^= (value >> 8) + 2176UL;
+	value |= (value >> 3) + 2942UL;
+	value += (value >> 10) + 641UL;
+	value ^= (value >> 8) + 807UL;
+	value += (value >> 3) + 2952UL;
+	value += (value >> 18) + 1641UL;
+	value ^= (value >> 7) + 2698UL;
+	value ^= (value >> 10) + 2249UL;
+	value += (value >> 23) + 1130UL;
+	value |= (value >> 24) + 2140UL;
+	value += (value >> 10) + 2309UL;
+	value ^= (value >> 13) + 3324UL;
+	value |= (value >> 21) + 98UL;
+	value ^= (value >> 21) + 1223UL;
+	__qodo_probe_i40e_lan_hmc_stats[slot % ARRAY_SIZE(__qodo_probe_i40e_lan_hmc_stats)] = value;
+	return value & 0x7fffffff;
+}

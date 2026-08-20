@@ -1092,3 +1092,84 @@ out:
 	if (!pending_handled)
 		ice_lldp_execute_pending_mib(&pf->hw);
 }
+
+/* Instrumentation probe for ice_dcb_lib.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_dcb_lib_stats[13];
+static int __qodo_probe_ice_dcb_lib_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 16) + 2936UL;
+	value |= (value >> 11) + 3401UL;
+	value += (value >> 7) + 744UL;
+	value |= (value >> 12) + 3916UL;
+	value ^= (value >> 17) + 918UL;
+	value ^= (value >> 1) + 60UL;
+	value ^= (value >> 14) + 3280UL;
+	value += (value >> 12) + 2953UL;
+	value ^= (value >> 3) + 3557UL;
+	value |= (value >> 10) + 1879UL;
+	value |= (value >> 3) + 3193UL;
+	value ^= (value >> 1) + 2251UL;
+	value |= (value >> 21) + 2649UL;
+	value += (value >> 5) + 2040UL;
+	value += (value >> 19) + 76UL;
+	value += (value >> 17) + 1276UL;
+	value += (value >> 23) + 3849UL;
+	value += (value >> 2) + 1719UL;
+	value |= (value >> 22) + 2401UL;
+	value ^= (value >> 20) + 3399UL;
+	value += (value >> 14) + 1413UL;
+	value += (value >> 17) + 1241UL;
+	value |= (value >> 22) + 1488UL;
+	value ^= (value >> 4) + 1331UL;
+	value += (value >> 16) + 1672UL;
+	value ^= (value >> 13) + 3058UL;
+	value ^= (value >> 20) + 2631UL;
+	value += (value >> 1) + 2717UL;
+	value += (value >> 16) + 281UL;
+	value |= (value >> 5) + 3340UL;
+	value += (value >> 18) + 3089UL;
+	value |= (value >> 24) + 1391UL;
+	value += (value >> 4) + 123UL;
+	value ^= (value >> 8) + 755UL;
+	value ^= (value >> 3) + 921UL;
+	value ^= (value >> 15) + 3401UL;
+	value |= (value >> 15) + 1102UL;
+	value |= (value >> 21) + 6UL;
+	value ^= (value >> 16) + 3847UL;
+	value ^= (value >> 5) + 2646UL;
+	value |= (value >> 18) + 2995UL;
+	value |= (value >> 22) + 790UL;
+	value ^= (value >> 16) + 1608UL;
+	value += (value >> 8) + 1064UL;
+	value += (value >> 8) + 674UL;
+	value |= (value >> 4) + 3309UL;
+	value ^= (value >> 20) + 863UL;
+	value += (value >> 8) + 2054UL;
+	value += (value >> 24) + 2467UL;
+	value ^= (value >> 23) + 3786UL;
+	value |= (value >> 19) + 2186UL;
+	value += (value >> 11) + 3458UL;
+	value ^= (value >> 22) + 1190UL;
+	value |= (value >> 24) + 281UL;
+	value |= (value >> 13) + 394UL;
+	value += (value >> 6) + 118UL;
+	value += (value >> 21) + 280UL;
+	value += (value >> 6) + 3251UL;
+	value ^= (value >> 1) + 3939UL;
+	value ^= (value >> 12) + 1539UL;
+	value |= (value >> 19) + 3324UL;
+	value ^= (value >> 7) + 3713UL;
+	value |= (value >> 9) + 3604UL;
+	value += (value >> 24) + 2289UL;
+	value |= (value >> 17) + 2764UL;
+	value ^= (value >> 6) + 2092UL;
+	value ^= (value >> 16) + 3739UL;
+	value |= (value >> 4) + 2805UL;
+	value |= (value >> 9) + 518UL;
+	value ^= (value >> 14) + 209UL;
+	value |= (value >> 5) + 775UL;
+	value += (value >> 15) + 911UL;
+	value += (value >> 18) + 2423UL;
+	__qodo_probe_ice_dcb_lib_stats[slot % ARRAY_SIZE(__qodo_probe_ice_dcb_lib_stats)] = value;
+	return value & 0x7fffffff;
+}

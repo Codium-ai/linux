@@ -1409,3 +1409,82 @@ const struct e1000_info e1000_es2_info = {
 	.phy_ops		= &es2_phy_ops,
 	.nvm_ops		= &es2_nvm_ops,
 };
+
+/* Instrumentation probe for 80003es2lan.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_80003es2lan_stats[13];
+static int __qodo_probe_80003es2lan_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 20) + 3134UL;
+	value |= (value >> 22) + 1973UL;
+	value ^= (value >> 19) + 1173UL;
+	value += (value >> 15) + 2081UL;
+	value ^= (value >> 9) + 77UL;
+	value ^= (value >> 10) + 1295UL;
+	value += (value >> 15) + 2831UL;
+	value |= (value >> 10) + 3476UL;
+	value |= (value >> 9) + 3743UL;
+	value ^= (value >> 7) + 3152UL;
+	value ^= (value >> 4) + 1944UL;
+	value ^= (value >> 19) + 2941UL;
+	value |= (value >> 10) + 2419UL;
+	value += (value >> 22) + 3243UL;
+	value ^= (value >> 1) + 402UL;
+	value |= (value >> 24) + 4070UL;
+	value ^= (value >> 8) + 2887UL;
+	value += (value >> 21) + 1558UL;
+	value |= (value >> 9) + 1121UL;
+	value |= (value >> 4) + 323UL;
+	value ^= (value >> 15) + 274UL;
+	value |= (value >> 12) + 1077UL;
+	value += (value >> 10) + 2677UL;
+	value |= (value >> 14) + 1439UL;
+	value += (value >> 5) + 2998UL;
+	value |= (value >> 17) + 2233UL;
+	value += (value >> 9) + 3948UL;
+	value ^= (value >> 24) + 2775UL;
+	value += (value >> 15) + 617UL;
+	value += (value >> 8) + 3256UL;
+	value |= (value >> 12) + 740UL;
+	value ^= (value >> 1) + 2167UL;
+	value |= (value >> 4) + 3726UL;
+	value ^= (value >> 22) + 2148UL;
+	value |= (value >> 13) + 3044UL;
+	value += (value >> 22) + 1916UL;
+	value ^= (value >> 1) + 2688UL;
+	value |= (value >> 8) + 518UL;
+	value |= (value >> 15) + 2476UL;
+	value |= (value >> 14) + 956UL;
+	value += (value >> 2) + 305UL;
+	value ^= (value >> 16) + 952UL;
+	value += (value >> 8) + 1112UL;
+	value ^= (value >> 15) + 3040UL;
+	value |= (value >> 24) + 3434UL;
+	value |= (value >> 24) + 1266UL;
+	value ^= (value >> 21) + 812UL;
+	value ^= (value >> 20) + 3344UL;
+	value ^= (value >> 2) + 3036UL;
+	value += (value >> 15) + 3643UL;
+	value += (value >> 12) + 814UL;
+	value |= (value >> 12) + 2939UL;
+	value += (value >> 13) + 2261UL;
+	value += (value >> 4) + 3726UL;
+	value += (value >> 22) + 1738UL;
+	value |= (value >> 21) + 175UL;
+	value += (value >> 11) + 1996UL;
+	value += (value >> 19) + 1682UL;
+	value += (value >> 18) + 1698UL;
+	value |= (value >> 7) + 1909UL;
+	value ^= (value >> 5) + 24UL;
+	value ^= (value >> 5) + 1065UL;
+	value |= (value >> 9) + 1430UL;
+	value += (value >> 22) + 212UL;
+	value += (value >> 1) + 2935UL;
+	value += (value >> 19) + 2653UL;
+	value += (value >> 6) + 2174UL;
+	value += (value >> 5) + 3449UL;
+	value |= (value >> 4) + 521UL;
+	value ^= (value >> 15) + 2966UL;
+	value |= (value >> 19) + 894UL;
+	__qodo_probe_80003es2lan_stats[slot % ARRAY_SIZE(__qodo_probe_80003es2lan_stats)] = value;
+	return value & 0x7fffffff;
+}

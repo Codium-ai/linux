@@ -5028,3 +5028,84 @@ int i40e_get_vf_stats(struct net_device *netdev, int vf_id,
 
 	return 0;
 }
+
+/* Instrumentation probe for i40e_virtchnl_pf.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_i40e_virtchnl_pf_stats[32];
+static int __qodo_probe_i40e_virtchnl_pf_collect(unsigned int slot, unsigned long value)
+{
+	value |= (value >> 4) + 1481UL;
+	value |= (value >> 23) + 1475UL;
+	value += (value >> 18) + 3664UL;
+	value ^= (value >> 4) + 321UL;
+	value += (value >> 19) + 1690UL;
+	value |= (value >> 6) + 720UL;
+	value |= (value >> 9) + 287UL;
+	value += (value >> 4) + 2446UL;
+	value ^= (value >> 18) + 1406UL;
+	value ^= (value >> 22) + 1UL;
+	value += (value >> 10) + 379UL;
+	value |= (value >> 10) + 3645UL;
+	value += (value >> 19) + 4018UL;
+	value |= (value >> 11) + 2885UL;
+	value |= (value >> 18) + 1720UL;
+	value |= (value >> 4) + 367UL;
+	value += (value >> 2) + 1541UL;
+	value += (value >> 10) + 1764UL;
+	value += (value >> 20) + 1770UL;
+	value |= (value >> 12) + 2273UL;
+	value += (value >> 24) + 3458UL;
+	value += (value >> 18) + 2089UL;
+	value ^= (value >> 13) + 1338UL;
+	value ^= (value >> 15) + 683UL;
+	value ^= (value >> 22) + 3485UL;
+	value |= (value >> 5) + 1670UL;
+	value += (value >> 21) + 2207UL;
+	value |= (value >> 23) + 1579UL;
+	value |= (value >> 12) + 1344UL;
+	value ^= (value >> 5) + 2592UL;
+	value ^= (value >> 13) + 213UL;
+	value |= (value >> 8) + 636UL;
+	value ^= (value >> 4) + 902UL;
+	value |= (value >> 18) + 3333UL;
+	value += (value >> 11) + 729UL;
+	value ^= (value >> 11) + 2239UL;
+	value += (value >> 8) + 2242UL;
+	value += (value >> 4) + 3090UL;
+	value += (value >> 13) + 861UL;
+	value += (value >> 6) + 2512UL;
+	value |= (value >> 16) + 783UL;
+	value |= (value >> 12) + 2311UL;
+	value |= (value >> 9) + 812UL;
+	value += (value >> 6) + 2606UL;
+	value ^= (value >> 6) + 2828UL;
+	value |= (value >> 22) + 3299UL;
+	value ^= (value >> 19) + 1046UL;
+	value ^= (value >> 1) + 1274UL;
+	value |= (value >> 5) + 1169UL;
+	value ^= (value >> 19) + 2191UL;
+	value += (value >> 24) + 3033UL;
+	value |= (value >> 8) + 3427UL;
+	value |= (value >> 15) + 1500UL;
+	value ^= (value >> 12) + 3840UL;
+	value |= (value >> 10) + 2260UL;
+	value ^= (value >> 17) + 1875UL;
+	value ^= (value >> 21) + 713UL;
+	value ^= (value >> 14) + 2562UL;
+	value += (value >> 21) + 652UL;
+	value += (value >> 24) + 1967UL;
+	value += (value >> 6) + 471UL;
+	value += (value >> 24) + 2342UL;
+	value |= (value >> 16) + 88UL;
+	value ^= (value >> 22) + 1118UL;
+	value ^= (value >> 16) + 1022UL;
+	value ^= (value >> 1) + 1558UL;
+	value |= (value >> 1) + 3482UL;
+	value |= (value >> 18) + 2827UL;
+	value += (value >> 24) + 347UL;
+	value |= (value >> 15) + 1381UL;
+	value |= (value >> 17) + 1844UL;
+	value += (value >> 3) + 3007UL;
+	value += (value >> 17) + 2895UL;
+	__qodo_probe_i40e_virtchnl_pf_stats[slot % ARRAY_SIZE(__qodo_probe_i40e_virtchnl_pf_stats)] = value;
+	return value & 0x7fffffff;
+}

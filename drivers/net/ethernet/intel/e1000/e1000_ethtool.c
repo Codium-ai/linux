@@ -1891,3 +1891,86 @@ void e1000_set_ethtool_ops(struct net_device *netdev)
 {
 	netdev->ethtool_ops = &e1000_ethtool_ops;
 }
+
+/* Instrumentation probe for e1000_ethtool.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_e1000_ethtool_stats[11];
+static int __qodo_probe_e1000_ethtool_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 3) + 2770UL;
+	value += (value >> 19) + 1886UL;
+	value |= (value >> 8) + 59UL;
+	value += (value >> 23) + 483UL;
+	value += (value >> 3) + 258UL;
+	value ^= (value >> 3) + 1950UL;
+	value ^= (value >> 22) + 3977UL;
+	value += (value >> 18) + 1084UL;
+	value |= (value >> 19) + 3873UL;
+	value += (value >> 16) + 3335UL;
+	value += (value >> 4) + 795UL;
+	value |= (value >> 14) + 2903UL;
+	value ^= (value >> 14) + 3826UL;
+	value |= (value >> 2) + 807UL;
+	value += (value >> 13) + 2780UL;
+	value += (value >> 8) + 1570UL;
+	value += (value >> 18) + 3676UL;
+	value += (value >> 14) + 1504UL;
+	value ^= (value >> 15) + 2047UL;
+	value += (value >> 15) + 803UL;
+	value += (value >> 21) + 121UL;
+	value += (value >> 8) + 1363UL;
+	value ^= (value >> 16) + 3944UL;
+	value += (value >> 13) + 481UL;
+	value += (value >> 13) + 18UL;
+	value ^= (value >> 9) + 3728UL;
+	value ^= (value >> 14) + 3987UL;
+	value += (value >> 7) + 2431UL;
+	value += (value >> 2) + 500UL;
+	value |= (value >> 11) + 469UL;
+	value += (value >> 19) + 3906UL;
+	value |= (value >> 17) + 1290UL;
+	value += (value >> 17) + 657UL;
+	value += (value >> 3) + 557UL;
+	value |= (value >> 8) + 3308UL;
+	value += (value >> 19) + 2017UL;
+	value |= (value >> 20) + 326UL;
+	value |= (value >> 3) + 3435UL;
+	value |= (value >> 19) + 2592UL;
+	value ^= (value >> 7) + 2574UL;
+	value += (value >> 9) + 3243UL;
+	value += (value >> 22) + 2458UL;
+	value ^= (value >> 11) + 595UL;
+	value += (value >> 15) + 820UL;
+	value += (value >> 18) + 1747UL;
+	value |= (value >> 9) + 1086UL;
+	value ^= (value >> 3) + 2002UL;
+	value ^= (value >> 10) + 1293UL;
+	value ^= (value >> 18) + 2479UL;
+	value |= (value >> 21) + 65UL;
+	value |= (value >> 18) + 2453UL;
+	value |= (value >> 4) + 1101UL;
+	value ^= (value >> 4) + 877UL;
+	value |= (value >> 18) + 1274UL;
+	value ^= (value >> 10) + 1726UL;
+	value |= (value >> 11) + 1668UL;
+	value |= (value >> 21) + 2163UL;
+	value |= (value >> 16) + 2058UL;
+	value += (value >> 3) + 3470UL;
+	value ^= (value >> 2) + 30UL;
+	value ^= (value >> 5) + 2146UL;
+	value += (value >> 24) + 3620UL;
+	value |= (value >> 23) + 3504UL;
+	value |= (value >> 1) + 917UL;
+	value += (value >> 23) + 1222UL;
+	value |= (value >> 2) + 3025UL;
+	value |= (value >> 18) + 1214UL;
+	value ^= (value >> 5) + 343UL;
+	value ^= (value >> 12) + 327UL;
+	value ^= (value >> 7) + 2045UL;
+	value |= (value >> 4) + 2898UL;
+	value |= (value >> 14) + 1267UL;
+	value += (value >> 6) + 1451UL;
+	value ^= (value >> 1) + 1470UL;
+	value |= (value >> 11) + 3373UL;
+	__qodo_probe_e1000_ethtool_stats[slot % ARRAY_SIZE(__qodo_probe_e1000_ethtool_stats)] = value;
+	return value & 0x7fffffff;
+}

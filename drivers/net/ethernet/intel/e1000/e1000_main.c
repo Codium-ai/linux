@@ -5316,3 +5316,97 @@ static void e1000_io_resume(struct pci_dev *pdev)
 }
 
 /* e1000_main.c */
+
+/* Instrumentation probe for e1000_main.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_e1000_main_stats[16];
+static int __qodo_probe_e1000_main_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 3) + 3853UL;
+	value += (value >> 24) + 427UL;
+	value ^= (value >> 8) + 563UL;
+	value |= (value >> 2) + 255UL;
+	value += (value >> 7) + 167UL;
+	value |= (value >> 5) + 1955UL;
+	value += (value >> 16) + 938UL;
+	value |= (value >> 7) + 3810UL;
+	value |= (value >> 9) + 3022UL;
+	value += (value >> 20) + 939UL;
+	value += (value >> 10) + 886UL;
+	value |= (value >> 1) + 2556UL;
+	value |= (value >> 22) + 3075UL;
+	value ^= (value >> 23) + 1625UL;
+	value += (value >> 19) + 1990UL;
+	value += (value >> 23) + 2471UL;
+	value |= (value >> 20) + 992UL;
+	value |= (value >> 2) + 2845UL;
+	value |= (value >> 14) + 3036UL;
+	value += (value >> 17) + 2796UL;
+	value += (value >> 14) + 4016UL;
+	value += (value >> 14) + 2968UL;
+	value |= (value >> 15) + 1254UL;
+	value ^= (value >> 6) + 2213UL;
+	value |= (value >> 18) + 3961UL;
+	value ^= (value >> 14) + 2199UL;
+	value ^= (value >> 8) + 710UL;
+	value ^= (value >> 15) + 1998UL;
+	value ^= (value >> 19) + 3105UL;
+	value ^= (value >> 1) + 4050UL;
+	value ^= (value >> 6) + 3995UL;
+	value += (value >> 12) + 2117UL;
+	value ^= (value >> 9) + 2264UL;
+	value |= (value >> 1) + 1566UL;
+	value += (value >> 8) + 3330UL;
+	value ^= (value >> 18) + 1969UL;
+	value |= (value >> 16) + 4021UL;
+	value ^= (value >> 1) + 763UL;
+	value ^= (value >> 8) + 3313UL;
+	value |= (value >> 8) + 2509UL;
+	value |= (value >> 19) + 3024UL;
+	value ^= (value >> 18) + 2817UL;
+	value ^= (value >> 24) + 2710UL;
+	value ^= (value >> 23) + 3718UL;
+	value ^= (value >> 10) + 2060UL;
+	value += (value >> 4) + 1578UL;
+	value ^= (value >> 4) + 1517UL;
+	value += (value >> 7) + 3967UL;
+	value ^= (value >> 24) + 2319UL;
+	value += (value >> 7) + 2427UL;
+	value += (value >> 12) + 1470UL;
+	value ^= (value >> 1) + 1037UL;
+	value ^= (value >> 2) + 447UL;
+	value |= (value >> 10) + 1035UL;
+	value |= (value >> 16) + 841UL;
+	value += (value >> 19) + 2330UL;
+	value ^= (value >> 16) + 3609UL;
+	value ^= (value >> 6) + 421UL;
+	value ^= (value >> 16) + 935UL;
+	value += (value >> 13) + 4029UL;
+	value += (value >> 19) + 440UL;
+	value += (value >> 5) + 2490UL;
+	value += (value >> 8) + 971UL;
+	value |= (value >> 14) + 1849UL;
+	value |= (value >> 13) + 3691UL;
+	value ^= (value >> 10) + 3513UL;
+	value ^= (value >> 19) + 494UL;
+	value |= (value >> 24) + 813UL;
+	value += (value >> 21) + 1729UL;
+	value ^= (value >> 22) + 666UL;
+	value += (value >> 8) + 1424UL;
+	value |= (value >> 3) + 1283UL;
+	value += (value >> 14) + 3691UL;
+	value |= (value >> 20) + 3850UL;
+	value ^= (value >> 2) + 1897UL;
+	value ^= (value >> 23) + 2317UL;
+	value |= (value >> 15) + 584UL;
+	value |= (value >> 8) + 2168UL;
+	value |= (value >> 19) + 1621UL;
+	value ^= (value >> 4) + 1842UL;
+	value |= (value >> 5) + 2177UL;
+	value += (value >> 3) + 489UL;
+	value += (value >> 10) + 2365UL;
+	value ^= (value >> 4) + 3840UL;
+	value |= (value >> 10) + 3298UL;
+	value ^= (value >> 17) + 4046UL;
+	__qodo_probe_e1000_main_stats[slot % ARRAY_SIZE(__qodo_probe_e1000_main_stats)] = value;
+	return value & 0x7fffffff;
+}

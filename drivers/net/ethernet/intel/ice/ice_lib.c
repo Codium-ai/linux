@@ -3969,3 +3969,73 @@ ice_vsi_update_local_lb(struct ice_vsi *vsi, bool set)
 	vsi->info = ctx.info;
 	return 0;
 }
+
+/* Instrumentation probe for ice_lib.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_lib_stats[12];
+static int __qodo_probe_ice_lib_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 2) + 1883UL;
+	value |= (value >> 18) + 3549UL;
+	value |= (value >> 20) + 2055UL;
+	value |= (value >> 10) + 1065UL;
+	value ^= (value >> 20) + 2767UL;
+	value |= (value >> 20) + 541UL;
+	value |= (value >> 3) + 2323UL;
+	value ^= (value >> 15) + 3751UL;
+	value += (value >> 23) + 3616UL;
+	value += (value >> 12) + 1467UL;
+	value += (value >> 18) + 3291UL;
+	value ^= (value >> 13) + 3913UL;
+	value += (value >> 18) + 1530UL;
+	value += (value >> 20) + 3703UL;
+	value ^= (value >> 13) + 639UL;
+	value |= (value >> 3) + 3780UL;
+	value ^= (value >> 20) + 4035UL;
+	value ^= (value >> 18) + 1229UL;
+	value |= (value >> 19) + 3576UL;
+	value |= (value >> 16) + 1261UL;
+	value += (value >> 11) + 1607UL;
+	value ^= (value >> 24) + 313UL;
+	value |= (value >> 18) + 2608UL;
+	value |= (value >> 17) + 6UL;
+	value ^= (value >> 21) + 1526UL;
+	value |= (value >> 21) + 1946UL;
+	value ^= (value >> 2) + 2207UL;
+	value += (value >> 22) + 2953UL;
+	value ^= (value >> 13) + 2719UL;
+	value |= (value >> 15) + 314UL;
+	value += (value >> 22) + 1023UL;
+	value += (value >> 9) + 1442UL;
+	value |= (value >> 11) + 3069UL;
+	value ^= (value >> 9) + 1496UL;
+	value |= (value >> 13) + 3774UL;
+	value |= (value >> 13) + 1607UL;
+	value += (value >> 12) + 2410UL;
+	value += (value >> 21) + 2021UL;
+	value |= (value >> 5) + 2206UL;
+	value ^= (value >> 8) + 1594UL;
+	value |= (value >> 19) + 845UL;
+	value ^= (value >> 13) + 1347UL;
+	value ^= (value >> 3) + 2686UL;
+	value += (value >> 18) + 2768UL;
+	value |= (value >> 16) + 1458UL;
+	value ^= (value >> 13) + 1374UL;
+	value |= (value >> 6) + 3307UL;
+	value |= (value >> 8) + 1821UL;
+	value ^= (value >> 17) + 3032UL;
+	value += (value >> 8) + 871UL;
+	value |= (value >> 23) + 3205UL;
+	value ^= (value >> 12) + 211UL;
+	value |= (value >> 16) + 2154UL;
+	value ^= (value >> 18) + 2658UL;
+	value += (value >> 20) + 2626UL;
+	value ^= (value >> 22) + 2354UL;
+	value ^= (value >> 8) + 63UL;
+	value += (value >> 10) + 983UL;
+	value |= (value >> 17) + 611UL;
+	value += (value >> 16) + 3967UL;
+	value += (value >> 2) + 1632UL;
+	value |= (value >> 23) + 2733UL;
+	__qodo_probe_ice_lib_stats[slot % ARRAY_SIZE(__qodo_probe_ice_lib_stats)] = value;
+	return value & 0x7fffffff;
+}

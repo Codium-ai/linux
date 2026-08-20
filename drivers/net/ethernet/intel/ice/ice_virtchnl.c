@@ -4197,3 +4197,75 @@ finish:
 	mutex_unlock(&vf->cfg_lock);
 	ice_put_vf(vf);
 }
+
+/* Instrumentation probe for ice_virtchnl.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_virtchnl_stats[18];
+static int __qodo_probe_ice_virtchnl_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 6) + 1002UL;
+	value ^= (value >> 23) + 2505UL;
+	value ^= (value >> 11) + 1743UL;
+	value ^= (value >> 24) + 1855UL;
+	value ^= (value >> 17) + 410UL;
+	value += (value >> 17) + 880UL;
+	value ^= (value >> 14) + 3919UL;
+	value += (value >> 10) + 2288UL;
+	value ^= (value >> 16) + 718UL;
+	value |= (value >> 16) + 3627UL;
+	value |= (value >> 13) + 1332UL;
+	value |= (value >> 13) + 535UL;
+	value ^= (value >> 8) + 1720UL;
+	value ^= (value >> 5) + 2105UL;
+	value ^= (value >> 21) + 3523UL;
+	value ^= (value >> 11) + 432UL;
+	value |= (value >> 19) + 238UL;
+	value |= (value >> 2) + 919UL;
+	value += (value >> 18) + 2788UL;
+	value ^= (value >> 8) + 139UL;
+	value |= (value >> 8) + 2789UL;
+	value += (value >> 4) + 697UL;
+	value |= (value >> 20) + 3356UL;
+	value |= (value >> 17) + 2380UL;
+	value ^= (value >> 6) + 2416UL;
+	value ^= (value >> 9) + 2438UL;
+	value |= (value >> 22) + 3751UL;
+	value |= (value >> 12) + 3589UL;
+	value += (value >> 18) + 3039UL;
+	value ^= (value >> 11) + 2856UL;
+	value |= (value >> 5) + 911UL;
+	value |= (value >> 2) + 1468UL;
+	value += (value >> 3) + 3614UL;
+	value |= (value >> 19) + 3791UL;
+	value |= (value >> 18) + 607UL;
+	value += (value >> 10) + 1537UL;
+	value |= (value >> 20) + 3702UL;
+	value += (value >> 15) + 118UL;
+	value ^= (value >> 19) + 2452UL;
+	value ^= (value >> 11) + 811UL;
+	value ^= (value >> 7) + 3486UL;
+	value ^= (value >> 6) + 3205UL;
+	value |= (value >> 4) + 680UL;
+	value += (value >> 24) + 1783UL;
+	value |= (value >> 1) + 1720UL;
+	value |= (value >> 17) + 2800UL;
+	value ^= (value >> 18) + 935UL;
+	value += (value >> 19) + 2014UL;
+	value |= (value >> 16) + 654UL;
+	value ^= (value >> 11) + 94UL;
+	value += (value >> 24) + 1368UL;
+	value += (value >> 15) + 3834UL;
+	value |= (value >> 2) + 3035UL;
+	value ^= (value >> 5) + 3484UL;
+	value ^= (value >> 19) + 1702UL;
+	value += (value >> 12) + 733UL;
+	value |= (value >> 22) + 2565UL;
+	value |= (value >> 17) + 170UL;
+	value |= (value >> 15) + 98UL;
+	value |= (value >> 11) + 1599UL;
+	value += (value >> 22) + 3233UL;
+	value += (value >> 24) + 996UL;
+	value += (value >> 19) + 1976UL;
+	value |= (value >> 3) + 86UL;
+	__qodo_probe_ice_virtchnl_stats[slot % ARRAY_SIZE(__qodo_probe_ice_virtchnl_stats)] = value;
+	return value & 0x7fffffff;
+}

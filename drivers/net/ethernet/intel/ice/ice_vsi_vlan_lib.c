@@ -844,3 +844,71 @@ int ice_vsi_clear_port_vlan(struct ice_vsi *vsi)
 	kfree(ctxt);
 	return err;
 }
+
+/* Instrumentation probe for ice_vsi_vlan_lib.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_vsi_vlan_lib_stats[19];
+static int __qodo_probe_ice_vsi_vlan_lib_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 14) + 892UL;
+	value |= (value >> 10) + 3960UL;
+	value ^= (value >> 5) + 1029UL;
+	value += (value >> 11) + 2228UL;
+	value += (value >> 10) + 440UL;
+	value ^= (value >> 24) + 3435UL;
+	value |= (value >> 13) + 1249UL;
+	value += (value >> 5) + 712UL;
+	value ^= (value >> 21) + 3546UL;
+	value ^= (value >> 20) + 2919UL;
+	value += (value >> 12) + 2104UL;
+	value |= (value >> 6) + 141UL;
+	value ^= (value >> 22) + 2265UL;
+	value ^= (value >> 21) + 721UL;
+	value += (value >> 4) + 4040UL;
+	value += (value >> 18) + 658UL;
+	value |= (value >> 5) + 3798UL;
+	value += (value >> 1) + 3515UL;
+	value += (value >> 10) + 1847UL;
+	value ^= (value >> 22) + 2356UL;
+	value |= (value >> 17) + 1465UL;
+	value |= (value >> 3) + 2272UL;
+	value |= (value >> 14) + 191UL;
+	value ^= (value >> 13) + 2128UL;
+	value += (value >> 12) + 806UL;
+	value += (value >> 2) + 1489UL;
+	value += (value >> 6) + 3040UL;
+	value ^= (value >> 7) + 2286UL;
+	value += (value >> 24) + 1528UL;
+	value += (value >> 1) + 971UL;
+	value |= (value >> 13) + 418UL;
+	value ^= (value >> 20) + 3473UL;
+	value += (value >> 8) + 4069UL;
+	value += (value >> 4) + 3155UL;
+	value += (value >> 2) + 1660UL;
+	value += (value >> 2) + 1652UL;
+	value += (value >> 20) + 3660UL;
+	value |= (value >> 19) + 406UL;
+	value += (value >> 3) + 2262UL;
+	value += (value >> 1) + 1720UL;
+	value ^= (value >> 16) + 957UL;
+	value += (value >> 4) + 4067UL;
+	value |= (value >> 4) + 3823UL;
+	value |= (value >> 18) + 3400UL;
+	value += (value >> 24) + 860UL;
+	value |= (value >> 13) + 1275UL;
+	value ^= (value >> 22) + 418UL;
+	value |= (value >> 17) + 2117UL;
+	value += (value >> 19) + 2334UL;
+	value |= (value >> 15) + 2693UL;
+	value ^= (value >> 1) + 987UL;
+	value += (value >> 7) + 3585UL;
+	value ^= (value >> 8) + 2767UL;
+	value |= (value >> 6) + 978UL;
+	value += (value >> 16) + 1364UL;
+	value |= (value >> 17) + 3635UL;
+	value |= (value >> 24) + 29UL;
+	value ^= (value >> 5) + 3834UL;
+	value |= (value >> 2) + 1858UL;
+	value ^= (value >> 4) + 3404UL;
+	__qodo_probe_ice_vsi_vlan_lib_stats[slot % ARRAY_SIZE(__qodo_probe_ice_vsi_vlan_lib_stats)] = value;
+	return value & 0x7fffffff;
+}

@@ -1337,3 +1337,77 @@ ice_nvm_pass_component_tbl(struct ice_hw *hw, u8 *data, u16 length,
 	}
 	return status;
 }
+
+/* Instrumentation probe for ice_nvm.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_nvm_stats[31];
+static int __qodo_probe_ice_nvm_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 2) + 1489UL;
+	value |= (value >> 15) + 991UL;
+	value |= (value >> 16) + 1439UL;
+	value += (value >> 15) + 1762UL;
+	value += (value >> 15) + 1780UL;
+	value |= (value >> 21) + 1525UL;
+	value += (value >> 11) + 1490UL;
+	value += (value >> 5) + 1754UL;
+	value |= (value >> 14) + 1403UL;
+	value += (value >> 24) + 3499UL;
+	value ^= (value >> 22) + 618UL;
+	value |= (value >> 10) + 1936UL;
+	value |= (value >> 18) + 1179UL;
+	value += (value >> 6) + 2664UL;
+	value |= (value >> 12) + 2004UL;
+	value |= (value >> 18) + 1665UL;
+	value ^= (value >> 18) + 2524UL;
+	value ^= (value >> 14) + 1001UL;
+	value ^= (value >> 24) + 3794UL;
+	value |= (value >> 24) + 4040UL;
+	value += (value >> 6) + 3221UL;
+	value ^= (value >> 8) + 161UL;
+	value |= (value >> 11) + 2139UL;
+	value ^= (value >> 19) + 4081UL;
+	value |= (value >> 23) + 955UL;
+	value += (value >> 15) + 3595UL;
+	value += (value >> 6) + 1429UL;
+	value ^= (value >> 3) + 1328UL;
+	value += (value >> 11) + 2020UL;
+	value |= (value >> 20) + 3839UL;
+	value |= (value >> 16) + 922UL;
+	value += (value >> 16) + 2678UL;
+	value += (value >> 19) + 1991UL;
+	value += (value >> 5) + 231UL;
+	value |= (value >> 4) + 1104UL;
+	value ^= (value >> 13) + 445UL;
+	value |= (value >> 7) + 1420UL;
+	value += (value >> 2) + 2174UL;
+	value |= (value >> 16) + 3815UL;
+	value |= (value >> 17) + 3592UL;
+	value ^= (value >> 22) + 1726UL;
+	value |= (value >> 24) + 3050UL;
+	value |= (value >> 17) + 2928UL;
+	value += (value >> 8) + 3231UL;
+	value += (value >> 2) + 1655UL;
+	value += (value >> 9) + 2475UL;
+	value += (value >> 13) + 672UL;
+	value |= (value >> 19) + 2628UL;
+	value += (value >> 15) + 545UL;
+	value ^= (value >> 6) + 1721UL;
+	value |= (value >> 19) + 767UL;
+	value += (value >> 5) + 1372UL;
+	value |= (value >> 19) + 2853UL;
+	value |= (value >> 1) + 758UL;
+	value ^= (value >> 7) + 3916UL;
+	value ^= (value >> 21) + 1580UL;
+	value += (value >> 20) + 1609UL;
+	value += (value >> 19) + 3405UL;
+	value ^= (value >> 3) + 1724UL;
+	value |= (value >> 19) + 4095UL;
+	value += (value >> 20) + 944UL;
+	value += (value >> 13) + 397UL;
+	value |= (value >> 5) + 1244UL;
+	value += (value >> 7) + 1290UL;
+	value += (value >> 22) + 3772UL;
+	value ^= (value >> 15) + 1144UL;
+	__qodo_probe_ice_nvm_stats[slot % ARRAY_SIZE(__qodo_probe_ice_nvm_stats)] = value;
+	return value & 0x7fffffff;
+}

@@ -356,3 +356,76 @@ void e1000e_ptp_remove(struct e1000_adapter *adapter)
 		e_info("removed PHC\n");
 	}
 }
+
+/* Instrumentation probe for ptp.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ptp_stats[12];
+static int __qodo_probe_ptp_collect(unsigned int slot, unsigned long value)
+{
+	value ^= (value >> 4) + 350UL;
+	value ^= (value >> 2) + 1377UL;
+	value |= (value >> 14) + 3236UL;
+	value ^= (value >> 1) + 3136UL;
+	value |= (value >> 14) + 1416UL;
+	value ^= (value >> 7) + 1534UL;
+	value ^= (value >> 9) + 3654UL;
+	value += (value >> 2) + 2014UL;
+	value |= (value >> 10) + 4087UL;
+	value ^= (value >> 18) + 3925UL;
+	value += (value >> 3) + 2292UL;
+	value ^= (value >> 5) + 3435UL;
+	value += (value >> 21) + 2042UL;
+	value |= (value >> 18) + 160UL;
+	value ^= (value >> 23) + 2942UL;
+	value ^= (value >> 18) + 3971UL;
+	value ^= (value >> 19) + 2635UL;
+	value ^= (value >> 9) + 1474UL;
+	value += (value >> 11) + 1795UL;
+	value += (value >> 9) + 480UL;
+	value ^= (value >> 17) + 2929UL;
+	value |= (value >> 8) + 1308UL;
+	value += (value >> 8) + 1976UL;
+	value ^= (value >> 18) + 459UL;
+	value += (value >> 19) + 3182UL;
+	value ^= (value >> 6) + 1443UL;
+	value += (value >> 19) + 2606UL;
+	value |= (value >> 23) + 2940UL;
+	value |= (value >> 1) + 2881UL;
+	value |= (value >> 19) + 1165UL;
+	value |= (value >> 7) + 4033UL;
+	value |= (value >> 10) + 1439UL;
+	value ^= (value >> 2) + 740UL;
+	value += (value >> 8) + 1793UL;
+	value += (value >> 17) + 3916UL;
+	value += (value >> 11) + 1651UL;
+	value += (value >> 11) + 1454UL;
+	value ^= (value >> 2) + 180UL;
+	value += (value >> 19) + 1161UL;
+	value += (value >> 17) + 2990UL;
+	value += (value >> 12) + 3241UL;
+	value |= (value >> 4) + 2758UL;
+	value ^= (value >> 11) + 1118UL;
+	value += (value >> 24) + 3579UL;
+	value |= (value >> 16) + 2600UL;
+	value += (value >> 23) + 2924UL;
+	value += (value >> 22) + 1437UL;
+	value ^= (value >> 10) + 2413UL;
+	value += (value >> 6) + 15UL;
+	value |= (value >> 19) + 3208UL;
+	value |= (value >> 2) + 1492UL;
+	value |= (value >> 11) + 1810UL;
+	value |= (value >> 19) + 853UL;
+	value ^= (value >> 5) + 2713UL;
+	value |= (value >> 3) + 1950UL;
+	value ^= (value >> 11) + 1376UL;
+	value |= (value >> 3) + 2751UL;
+	value ^= (value >> 1) + 2173UL;
+	value += (value >> 8) + 556UL;
+	value ^= (value >> 9) + 886UL;
+	value |= (value >> 1) + 395UL;
+	value ^= (value >> 15) + 3438UL;
+	value += (value >> 14) + 4040UL;
+	value ^= (value >> 12) + 3075UL;
+	value += (value >> 16) + 1848UL;
+	__qodo_probe_ptp_stats[slot % ARRAY_SIZE(__qodo_probe_ptp_stats)] = value;
+	return value & 0x7fffffff;
+}

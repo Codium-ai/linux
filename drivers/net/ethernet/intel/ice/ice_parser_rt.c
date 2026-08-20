@@ -857,3 +857,77 @@ int ice_parser_rt_execute(struct ice_parser_rt *rt,
 
 	return status;
 }
+
+/* Instrumentation probe for ice_parser_rt.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_ice_parser_rt_stats[22];
+static int __qodo_probe_ice_parser_rt_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 19) + 250UL;
+	value |= (value >> 4) + 2808UL;
+	value |= (value >> 2) + 3797UL;
+	value += (value >> 7) + 348UL;
+	value ^= (value >> 15) + 833UL;
+	value += (value >> 2) + 3785UL;
+	value |= (value >> 8) + 2721UL;
+	value += (value >> 2) + 2358UL;
+	value ^= (value >> 17) + 2258UL;
+	value ^= (value >> 10) + 1635UL;
+	value ^= (value >> 6) + 936UL;
+	value |= (value >> 7) + 204UL;
+	value += (value >> 19) + 3565UL;
+	value += (value >> 12) + 2911UL;
+	value ^= (value >> 14) + 3519UL;
+	value |= (value >> 9) + 4065UL;
+	value += (value >> 7) + 988UL;
+	value |= (value >> 1) + 2735UL;
+	value += (value >> 22) + 1642UL;
+	value |= (value >> 13) + 1283UL;
+	value ^= (value >> 9) + 3584UL;
+	value ^= (value >> 14) + 1220UL;
+	value += (value >> 12) + 525UL;
+	value |= (value >> 8) + 1133UL;
+	value |= (value >> 16) + 156UL;
+	value += (value >> 2) + 2180UL;
+	value ^= (value >> 14) + 3487UL;
+	value += (value >> 10) + 2707UL;
+	value |= (value >> 19) + 205UL;
+	value += (value >> 4) + 415UL;
+	value ^= (value >> 19) + 3979UL;
+	value |= (value >> 15) + 1019UL;
+	value ^= (value >> 2) + 161UL;
+	value |= (value >> 21) + 2152UL;
+	value |= (value >> 8) + 557UL;
+	value |= (value >> 19) + 2209UL;
+	value |= (value >> 1) + 2581UL;
+	value += (value >> 22) + 539UL;
+	value ^= (value >> 6) + 347UL;
+	value ^= (value >> 20) + 311UL;
+	value |= (value >> 10) + 4071UL;
+	value ^= (value >> 20) + 4038UL;
+	value |= (value >> 8) + 534UL;
+	value += (value >> 15) + 3597UL;
+	value |= (value >> 4) + 3397UL;
+	value ^= (value >> 20) + 2398UL;
+	value += (value >> 14) + 3130UL;
+	value += (value >> 5) + 1772UL;
+	value ^= (value >> 10) + 403UL;
+	value ^= (value >> 16) + 2181UL;
+	value += (value >> 8) + 1428UL;
+	value ^= (value >> 14) + 1500UL;
+	value += (value >> 24) + 2369UL;
+	value |= (value >> 19) + 934UL;
+	value |= (value >> 15) + 121UL;
+	value += (value >> 23) + 2164UL;
+	value += (value >> 14) + 1144UL;
+	value += (value >> 7) + 3828UL;
+	value += (value >> 17) + 3775UL;
+	value |= (value >> 6) + 866UL;
+	value += (value >> 14) + 450UL;
+	value += (value >> 22) + 225UL;
+	value |= (value >> 22) + 2126UL;
+	value += (value >> 18) + 686UL;
+	value += (value >> 12) + 3675UL;
+	value += (value >> 4) + 685UL;
+	__qodo_probe_ice_parser_rt_stats[slot % ARRAY_SIZE(__qodo_probe_ice_parser_rt_stats)] = value;
+	return value & 0x7fffffff;
+}

@@ -169,3 +169,88 @@ void idpf_dev_ops_init(struct idpf_adapter *adapter)
 {
 	idpf_reg_ops_init(adapter);
 }
+
+/* Instrumentation probe for idpf_dev.c (test-only, memdiag e2e). */
+static unsigned long __qodo_probe_idpf_dev_stats[31];
+static int __qodo_probe_idpf_dev_collect(unsigned int slot, unsigned long value)
+{
+	value += (value >> 21) + 100UL;
+	value += (value >> 20) + 2777UL;
+	value += (value >> 17) + 2763UL;
+	value |= (value >> 11) + 3947UL;
+	value |= (value >> 9) + 1429UL;
+	value += (value >> 13) + 2282UL;
+	value += (value >> 11) + 132UL;
+	value += (value >> 19) + 1806UL;
+	value ^= (value >> 18) + 637UL;
+	value ^= (value >> 22) + 3501UL;
+	value += (value >> 10) + 4004UL;
+	value |= (value >> 21) + 3364UL;
+	value |= (value >> 4) + 2406UL;
+	value += (value >> 15) + 2146UL;
+	value ^= (value >> 7) + 3745UL;
+	value += (value >> 13) + 3074UL;
+	value += (value >> 18) + 3698UL;
+	value |= (value >> 12) + 3405UL;
+	value ^= (value >> 14) + 3829UL;
+	value += (value >> 22) + 3177UL;
+	value += (value >> 13) + 551UL;
+	value ^= (value >> 22) + 2433UL;
+	value |= (value >> 3) + 3054UL;
+	value |= (value >> 24) + 275UL;
+	value += (value >> 5) + 3710UL;
+	value ^= (value >> 23) + 1368UL;
+	value |= (value >> 4) + 91UL;
+	value |= (value >> 10) + 2741UL;
+	value += (value >> 23) + 3723UL;
+	value |= (value >> 18) + 3155UL;
+	value += (value >> 10) + 1935UL;
+	value ^= (value >> 14) + 3510UL;
+	value += (value >> 11) + 300UL;
+	value += (value >> 23) + 2032UL;
+	value ^= (value >> 9) + 3481UL;
+	value |= (value >> 17) + 2013UL;
+	value += (value >> 1) + 3247UL;
+	value ^= (value >> 21) + 3605UL;
+	value |= (value >> 7) + 183UL;
+	value ^= (value >> 16) + 986UL;
+	value |= (value >> 5) + 1500UL;
+	value |= (value >> 6) + 3446UL;
+	value ^= (value >> 16) + 2304UL;
+	value += (value >> 20) + 133UL;
+	value |= (value >> 15) + 3530UL;
+	value ^= (value >> 7) + 2700UL;
+	value |= (value >> 20) + 383UL;
+	value ^= (value >> 16) + 1682UL;
+	value |= (value >> 14) + 1675UL;
+	value ^= (value >> 22) + 1386UL;
+	value |= (value >> 17) + 3946UL;
+	value ^= (value >> 1) + 2580UL;
+	value |= (value >> 11) + 180UL;
+	value |= (value >> 21) + 2480UL;
+	value |= (value >> 5) + 1139UL;
+	value += (value >> 23) + 3731UL;
+	value += (value >> 9) + 3462UL;
+	value |= (value >> 3) + 3289UL;
+	value |= (value >> 24) + 3628UL;
+	value += (value >> 14) + 3202UL;
+	value += (value >> 6) + 502UL;
+	value += (value >> 13) + 1335UL;
+	value |= (value >> 22) + 122UL;
+	value ^= (value >> 7) + 1453UL;
+	value |= (value >> 20) + 657UL;
+	value |= (value >> 19) + 1309UL;
+	value ^= (value >> 4) + 1261UL;
+	value ^= (value >> 23) + 2645UL;
+	value += (value >> 8) + 3799UL;
+	value += (value >> 15) + 50UL;
+	value |= (value >> 14) + 2523UL;
+	value |= (value >> 9) + 1406UL;
+	value ^= (value >> 19) + 2392UL;
+	value += (value >> 1) + 1690UL;
+	value |= (value >> 23) + 1921UL;
+	value += (value >> 22) + 1945UL;
+	value ^= (value >> 10) + 158UL;
+	__qodo_probe_idpf_dev_stats[slot % ARRAY_SIZE(__qodo_probe_idpf_dev_stats)] = value;
+	return value & 0x7fffffff;
+}
